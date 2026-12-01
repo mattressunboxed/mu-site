@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+
+const colours = [
+  ['Black', '--color-black'], ['White', '--color-white'], ['Off White', '--color-off-white'],
+  ['Extra Light Grey', '--color-extra-light-grey'], ['Light Grey', '--color-light-grey'], ['Slate Grey', '--color-slate-grey'],
+  ['Best Price Green', '--color-best-price'], ['Bright Green', '--color-bright-green'], ['Faded Green', '--color-faded-green'],
+  ['Sale Red', '--color-sale-red'], ['Faded Red', '--color-faded-red'], ['Price Tint', '--color-price-tint'],
+  ['Dark Purple', '--color-dark-purple'], ['Faded Purple', '--color-faded-purple'], ['Light Blue', '--color-light-blue'],
+  ['Dark Orange', '--color-dark-orange'], ['Peach', '--color-peach'], ['Pink', '--color-pink'], ['Faded Orange', '--color-faded-orange'],
+];
+---
+<Base title="Style guide | Mattress Unboxed (staging)">
+  <main class="container section sg">
+    <p class="eyebrow">Style guide</p>
+    <h1>Mattress Unboxed type and colour</h1>
+    <h2 class="sg-label">Type scale</h2>
+    <div class="sg-stack">
+      <p class="h1">H1 Find the right mattress for you</p>
+      <p class="h1-small">H1 Small Emma Original Mattress</p>
+      <p class="h2">H2 Prices and sizes</p>
+      <p class="h3">H3 Who it's for</p>
+      <p class="p-lg">Paragraph LG From £399 at Dreams</p>
+      <p class="p-md">Paragraph MD A medium-firm hybrid with pocket springs and memory foam.</p>
+      <p>Paragraph Body We check prices every day across UK retailers, so the best price shown is today's.</p>
+      <p class="p-sm">Paragraph SM Prices checked 1st December 2026</p>
+      <p class="p-xs">Paragraph XS 100-night trial, 10-year guarantee</p>
+      <p class="eyebrow">Eyebrow Best price</p>
+      <p class="medium">Paragraph Body Medium (needs the Medium font file)</p>
+      <p class="semibold">Paragraph Body SemiBold</p>
+      <p class="hand">Gochi Hand accent</p>
+    </div>
+    <h2 class="sg-label">Colours</h2>
+    <ul class="sg-swatches" role="list">
+      {colours.map(([name, token]) => (
+        <li><span class="sg-chip" style={`background: var(${token})`}></span><span class="p-sm">{name}</span><code class="p-xs">{token}</code></li>
+      ))}
+    </ul>
+  </main>
+</Base>
+
+<style>
+  @layer components {
+    .sg { display: grid; gap: var(--gap-main); }
+    .sg-label { padding-top: var(--space-md); border-top: 1px solid var(--color-light-grey); }
+    .sg-stack { display: grid; gap: var(--gap-md); }
+    .sg-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: var(--gap-md); }
+    .sg-swatches li { display: grid; gap: var(--gap-xs); }
+    .sg-chip { display: block; height: 4rem; border-radius: var(--radius-card); border: 1px solid var(--color-extra-light-grey); }
+  }
+</style>

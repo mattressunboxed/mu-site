@@ -1,0 +1,14 @@
+@layer utilities {
+  .container { width: 100%; max-width: var(--container-max); margin-inline: auto; padding-inline: var(--gutter); }
+  .section { padding-block: var(--section-pad); }
+  .p-lg { font-size: var(--p-lg-size); line-height: var(--lh-lead); font-weight: var(--weight-semibold); }
+  .p-md { font-size: var(--p-md-size); line-height: var(--lh-body); }
+  .p-sm { font-size: var(--p-sm-size); line-height: var(--lh-body); }
+  .p-xs { font-size: var(--p-xs-size); line-height: var(--lh-xs); }
+  .eyebrow { font-size: var(--eyebrow-size); line-height: var(--lh-lead); letter-spacing: var(--ls-eyebrow); font-weight: var(--weight-medium); }
+  .medium { font-weight: var(--weight-medium); }
+  .semibold { font-weight: var(--weight-semibold); }
+  .hand { font-family: var(--font-hand); }
+  [hidden] { display: none; }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+}
