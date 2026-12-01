@@ -1,25 +1,17 @@
 @font-face {
-  font-family: "PP Neue Montreal";
-  src: url("/fonts/PPNeueMontreal-Regular.woff2") format("woff2");
-  font-weight: 400;
+  font-family: "Geist";
+  src: url("/fonts/Geist-Variable.woff2") format("woff2-variations"), url("/fonts/Geist-Variable.woff2") format("woff2");
+  font-weight: 100 900;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "PP Neue Montreal";
-  src: url("/fonts/PPNeueMontreal-SemiBold.woff2") format("woff2");
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "PP Neue Montreal Fallback";
+  font-family: "Geist Fallback";
   src: local("Arial"), local("Helvetica Neue"), local("Helvetica"), local("Liberation Sans");
-  size-adjust: 96.85%;
-  ascent-override: 98.92%;
-  descent-override: 24.99%;
+  size-adjust: 101.9%;
+  ascent-override: 98.62%;
+  descent-override: 28.95%;
   line-gap-override: 0%;
 }
 
