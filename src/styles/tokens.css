@@ -48,8 +48,8 @@
     --weight-semibold: 600;
     --weight-bold: 700;
 
-    --display-size: clamp(1.75rem, 1.0071rem + 3.0476vw, 3.75rem);
-    --h1-size: clamp(1.5rem, 1.4071rem + 0.381vw, 1.75rem);
+    --display-size: clamp(1.875rem, 1.1786rem + 2.8571vw, 3.75rem);
+    --h1-size: clamp(1.5rem, 1.3607rem + 0.5714vw, 1.875rem);
     --h2-size: clamp(1.25rem, 1.1571rem + 0.381vw, 1.5rem);
     --h3-size: 1rem;
     --p-lg-size: 1.125rem;
@@ -64,7 +64,7 @@
     --lh-body: 1.375;
     --lh-xs: 1.4;
     --ls-display: -0.05em;
-    --ls-h1: -0.04em;
+    --ls-h1: -0.045em;
     --ls-h2: -0.02em;
     --ls-eyebrow: 0.08em;
   }
