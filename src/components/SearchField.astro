@@ -1,0 +1,126 @@
+---
+// Search field (Figma 84:3447) wired to the site search script (src/scripts/search.ts).
+// Small: 39px, SM text (desktop nav). Large: 54px, Body text (mobile menu).
+import Icon from './Icon.astro';
+
+interface Props {
+  size?: 'small' | 'large';
+  id: string;
+  class?: string;
+}
+const { size = 'small', id, class: cls } = Astro.props;
+---
+<div class:list={['search', `search--${size}`, cls]} data-mu-search="root">
+  <form class="search__field" action="/mattresses" method="get" role="search">
+    <label class="visually-hidden" for={id}>Search mattresses, brands and sizes</label>
+    <Icon name="search" class="search__icon" />
+    <input
+      class="search__input"
+      id={id}
+      name="q"
+      type="search"
+      enterkeyhint="search"
+      placeholder="Search mattresses, brands and sizes"
+      data-mu-search="input"
+    />
+  </form>
+  <div class="search__panel" id={`${id}-results`} data-mu-search="panel" hidden></div>
+</div>
+
+<style>
+  @layer components {
+    .search { position: relative; min-width: 0; }
+    .search__field {
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+      height: 2.4375rem;
+      padding-inline: 0.875rem;
+      border-radius: var(--radius-button);
+      background: var(--color-off-white);
+      font-size: var(--p-sm-size);
+      transition: box-shadow 150ms ease;
+    }
+    .search--large .search__field { height: 3.375rem; padding-inline: 1rem; font-size: var(--p-body-size); }
+    .search__field:focus-within { box-shadow: inset 0 0 0 1px var(--color-black); }
+    .search__icon { color: var(--color-slate-grey); }
+    .search__input {
+      flex: 1;
+      min-width: 0;
+      height: 100%;
+      border: 0;
+      background: transparent;
+      font-size: inherit;
+      line-height: var(--lh-body);
+      outline: none;
+    }
+    .search__input::placeholder { color: var(--color-slate-grey); opacity: 1; }
+    .search__input::-webkit-search-cancel-button { -webkit-appearance: none; }
+
+    .search__panel {
+      position: absolute;
+      z-index: 60;
+      top: calc(100% + 0.375rem);
+      left: 0;
+      right: 0;
+      max-height: min(70vh, 34rem);
+      overflow-y: auto;
+      padding: 0.5rem;
+      border-radius: var(--radius-card);
+      background: var(--color-white);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18), 0 0 0 1px rgba(0, 0, 0, 0.06);
+    }
+    .search--large .search__panel { position: static; margin-top: 0.5rem; max-height: none; box-shadow: none; padding: 0; }
+  }
+
+  /* Rows built by the search script (mu-search-* classes). */
+  @layer components {
+    .search__panel :global(.mu-search-heading) {
+      padding: 0.75rem 0.5rem 0.375rem;
+      font-size: var(--eyebrow-size);
+      letter-spacing: var(--ls-eyebrow);
+      font-weight: var(--weight-medium);
+      color: var(--color-slate-grey);
+    }
+    .search__panel :global(.mu-search-heading:first-child) { padding-top: 0.25rem; }
+    .search__panel :global(:is(.mu-search-model, .mu-search-brand, .mu-search-guide, .mu-search-footer)) {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      column-gap: 0.75rem;
+      padding: 0.5rem;
+      border-radius: var(--radius-button);
+      text-decoration: none;
+      color: var(--color-black);
+      font-size: var(--p-sm-size);
+      line-height: var(--lh-body);
+      cursor: pointer;
+    }
+    .search__panel :global(.mu-search-model) { grid-template-columns: auto 1fr auto; }
+    .search__panel :global(.mu-search-model .mu-search-name) { grid-column: 2; grid-row: 1; }
+    .search__panel :global(.is-active) { background: var(--color-off-white); }
+    .search__panel :global(.mu-search-img) {
+      grid-column: 1;
+      grid-row: 1 / span 2;
+      width: 2.5rem;
+      height: 2.5rem;
+      object-fit: contain;
+      border-radius: var(--radius-button);
+      background: var(--color-off-white);
+    }
+    .search__panel :global(.mu-search-name) { font-size: var(--p-body-size); }
+    .search__panel :global(.mu-search-name strong) { font-weight: var(--weight-semibold); }
+    .search__panel :global(.mu-search-meta) { grid-column: 1; color: var(--color-slate-grey); }
+    .search__panel :global(.mu-search-model .mu-search-meta) { grid-column: 2; grid-row: 2; }
+    .search__panel :global(.mu-search-price) { grid-column: 3; grid-row: 1 / span 2; font-weight: var(--weight-semibold); }
+    .search__panel :global(.mu-search-brand .mu-search-meta) { grid-column: 2; grid-row: 1; }
+    .search__panel :global(.mu-search-footer) {
+      margin-top: 0.25rem;
+      border-top: 1px solid var(--color-extra-light-grey);
+      border-radius: 0;
+      font-weight: var(--weight-medium);
+      text-decoration: underline;
+    }
+    .search__panel :global(.mu-search-message) { padding: 0.75rem 0.5rem; font-size: var(--p-sm-size); color: var(--color-slate-grey); }
+  }
+</style>

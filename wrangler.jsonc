@@ -6,5 +6,12 @@
   "compatibility_flags": ["nodejs_compat"],
   "assets": { "directory": "./dist", "binding": "ASSETS" },
   "observability": { "enabled": true },
-  "vars": { "SITE_ENV": "staging" }
+  // SUPABASE_READ_KEY is the project's publishable key: read-only and safe to ship.
+  "vars": {
+    "SITE_ENV": "staging",
+    "SUPABASE_URL": "https://ivfxgyjntkqenwowrvds.supabase.co",
+    "SUPABASE_READ_KEY": "sb_publishable_VswJ6C8p2KIyji22FkbnmQ_RRCLrmth"
+  },
+  // The existing search Worker builds the search index; the site serves it same-origin at /api/search-index.
+  "services": [{ "binding": "MU_SEARCH", "service": "mu-search" }]
 }

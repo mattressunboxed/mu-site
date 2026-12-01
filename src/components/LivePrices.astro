@@ -1,0 +1,22 @@
+---
+import type { SiteStats } from '../lib/site-stats';
+interface Props { stats: SiteStats | null; tone?: 'muted' | 'inverse'; form?: 'comma' | 'brackets'; class?: string }
+const { stats, tone = 'muted', form = 'comma', class: cls } = Astro.props;
+const label = stats
+  ? new Date(stats.updated).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/London' })
+  : '';
+---
+{stats && (
+  <p class:list={['live-prices', tone === 'inverse' && 'live-prices--inverse', cls]}>
+    {form === 'comma' ? (
+      <span>{stats.count} live prices, updated <time datetime={stats.updated} data-mu-updated={stats.updated} title={label}>{label}</time></span>
+    ) : (
+      <span>{stats.count} live prices (updated <time datetime={stats.updated} data-mu-updated={stats.updated} title={label}>{label}</time>)</span>
+    )}
+  </p>
+)}
+<style>
+  @layer components {
+    .live-prices--inverse { color: var(--color-white); }
+  }
+</style>

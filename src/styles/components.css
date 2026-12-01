@@ -1,0 +1,94 @@
+/* Shared components from the Figma Components page: Button (3:4709), Input (18:5559),
+   Search field (84:3447), Chip. Component-specific styles live in each .astro file. */
+@layer components {
+  /* Button. Large 54px (16/24 padding, Body Medium), Small 39px (10/14, SM Medium). */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-xs);
+    min-height: 3.375rem;
+    padding: 1rem 1.5rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius-button);
+    font-size: var(--p-body-size);
+    line-height: var(--lh-body);
+    font-weight: var(--weight-medium);
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+  }
+  .btn--sm { min-height: 2.4375rem; padding: 0.625rem 0.875rem; font-size: var(--p-sm-size); }
+  .btn--primary { background: var(--color-black); color: var(--color-white); }
+  .btn--primary:hover { background: var(--color-slate-grey); }
+  .btn--direct { background: var(--color-dark-purple); color: var(--color-white); }
+  .btn--accent { background: var(--color-bright-green); color: var(--color-black); }
+  .btn--secondary { background: var(--color-white); color: var(--color-black); border-color: var(--color-black); }
+  .btn--secondary:hover { background: var(--color-off-white); }
+  .btn--light { background: var(--color-off-white); color: var(--color-black); }
+  .btn--light:hover { background: var(--color-white); }
+  .btn--text {
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-black);
+    font-weight: var(--weight-regular);
+    text-decoration: underline;
+  }
+  .btn--block { width: 100%; }
+
+  /* Input. 54px, 14/16 padding, light grey border. Dark tone for the footer. */
+  .input {
+    width: 100%;
+    min-height: 3.375rem;
+    padding: 0.875rem 1rem;
+    border: 1px solid var(--color-light-grey);
+    border-radius: var(--radius-button);
+    background: var(--color-white);
+    color: var(--color-black);
+    font-size: var(--p-body-size);
+    line-height: var(--lh-body);
+  }
+  .input::placeholder { color: var(--color-slate-grey); opacity: 1; }
+  .input--dark { background: var(--color-black); color: var(--color-white); }
+  .input--dark::placeholder { color: var(--color-light-grey); }
+
+  /* Chip. Pill, 4/11 padding, SM Medium. */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--gap-xs);
+    padding: 0.25rem 0.6875rem;
+    border: 1px solid var(--color-light-grey);
+    border-radius: var(--radius-pill);
+    background: var(--color-white);
+    font-size: var(--p-sm-size);
+    line-height: var(--lh-body);
+    font-weight: var(--weight-medium);
+    text-decoration: none;
+  }
+  .chip:hover { border-color: var(--color-black); }
+
+  /* Live prices line: green dot + "5,000+ live prices, updated 34 min ago". */
+  .live-prices {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    font-size: var(--p-sm-size);
+    line-height: var(--lh-body);
+    color: var(--color-slate-grey);
+  }
+  .live-prices::before {
+    content: "";
+    flex: none;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--color-bright-green);
+  }
+
+  .icon { flex: none; width: 1rem; height: 1rem; }
+  .icon--lg { width: 1.25rem; height: 1.25rem; }
+}

@@ -1,9 +1,17 @@
 ---
 import Base from '../layouts/Base.astro';
 ---
-<Base title="Mattress Unboxed (staging)">
-  <main>
-    <h1>Mattress Unboxed</h1>
-    <p>Staging build of the new site. Not for public use.</p>
-  </main>
+<Base
+  title="Mattress Unboxed (staging)"
+  description="Staging build of the new Mattress Unboxed site."
+>
+  <section class="container section staging">
+    <p class="eyebrow">Beta</p>
+    <h1 class="display">Upgrade your sleep</h1>
+    <p class="p-lg-regular">This is the staging build of the new site. The header, footer and cookie banner are live; page templates follow.</p>
+  </section>
 </Base>
+
+<style>
+  .staging { display: flex; flex-direction: column; gap: 1rem; max-width: 48rem; min-height: 40vh; }
+</style>

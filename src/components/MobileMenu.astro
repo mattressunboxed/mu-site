@@ -1,0 +1,156 @@
+---
+// Mobile menu (Figma 84:4426): a full-screen sheet with the main list, and one screen per menu
+// that slides in from the right in 200ms. Behaviour in src/scripts/nav.js.
+import { MENUS, NAV_LINKS, POPULAR_CHIPS } from '../config/nav';
+import type { SiteStats } from '../lib/site-stats';
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+import SearchField from './SearchField.astro';
+import LivePrices from './LivePrices.astro';
+
+interface Props { stats: SiteStats | null }
+const { stats } = Astro.props;
+---
+<div class="mmenu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu" data-mobile-menu hidden>
+  <section class="mmenu__screen" data-mobile-screen="main">
+    <div class="mmenu__head">
+      <Logo />
+      <button type="button" class="mmenu__icon" aria-label="Close menu" data-mobile-close><Icon name="close" /></button>
+    </div>
+    <div class="mmenu__body">
+      <SearchField id="mobile-search" size="large" />
+      <ul class="mmenu__rows" role="list">
+        {MENUS.map((menu) => (
+          <li>
+            <button type="button" class="mmenu__row" data-mobile-screen-open={menu.id} aria-controls={`mscreen-${menu.id}`}>
+              <span>{menu.label}</span>
+              <Icon name="chevron-right" />
+            </button>
+          </li>
+        ))}
+        {NAV_LINKS.map((link) => (
+          <li>
+            <a class:list={['mmenu__row', link.sale && 'mmenu__row--sale']} href={link.href}><span>{link.label}</span></a>
+          </li>
+        ))}
+      </ul>
+      <p class="eyebrow mmenu__eyebrow">Popular right now</p>
+      <ul class="mmenu__chips" role="list">
+        {POPULAR_CHIPS.map((chip) => <li><a class="chip" href={chip.href}>{chip.label}</a></li>)}
+      </ul>
+      <a class="btn btn--primary btn--block" href="/mattress-quiz">Find my mattress</a>
+      <LivePrices stats={stats} />
+    </div>
+  </section>
+
+  {MENUS.map((menu) => (
+    <section class="mmenu__screen mmenu__screen--sub" id={`mscreen-${menu.id}`} data-mobile-screen={menu.id} hidden>
+      <div class="mmenu__head">
+        <button type="button" class="mmenu__back" data-mobile-back>
+          <Icon name="chevron-left" />
+          <span>{menu.label}</span>
+        </button>
+        <button type="button" class="mmenu__icon" aria-label="Close menu" data-mobile-close><Icon name="close" /></button>
+      </div>
+      <div class="mmenu__body mmenu__body--sub">
+        {menu.columns.filter((col) => !col.desktopOnly).map((col) => (
+          <div class="mmenu__group">
+            <p class="eyebrow mmenu__eyebrow">{col.heading}</p>
+            <ul class="mmenu__rows" role="list">
+              {col.card ? (
+                <li>
+                  <a class="mmenu__row" href={col.card.cta.href}>
+                    <span class="mmenu__text"><span>{col.card.title}</span></span>
+                    <Icon name="chevron-right" />
+                  </a>
+                </li>
+              ) : (
+                col.links.map((link) => (
+                  <li>
+                    <a class="mmenu__row" href={link.href}>
+                      <span class="mmenu__text">
+                        <span>{link.label}</span>
+                        {link.sub && <span class="mmenu__sub">{link.sub}</span>}
+                      </span>
+                    </a>
+                  </li>
+                ))
+              )}
+            </ul>
+          </div>
+        ))}
+        <a class="mmenu__more" href={menu.mobileMore.href}>{menu.mobileMore.label}</a>
+      </div>
+    </section>
+  ))}
+</div>
+
+<style>
+  @layer components {
+    .mmenu {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      overflow: hidden;
+      background: var(--color-white);
+    }
+    .mmenu__screen {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      background: var(--color-white);
+    }
+    .mmenu__screen--sub { transform: translateX(100%); transition: transform 200ms ease; }
+    .mmenu__screen--sub.is-open { transform: none; }
+    .mmenu__head {
+      flex: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      height: 3.75rem;
+      padding-inline: var(--gutter);
+      border-bottom: 1px solid var(--color-extra-light-grey);
+    }
+    .mmenu__icon { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; margin-right: -0.75rem; }
+    .mmenu__back { display: inline-flex; align-items: center; gap: 0.375rem; min-height: 2.5rem; font-weight: var(--weight-semibold); }
+    .mmenu__body {
+      flex: 1;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      padding: 1rem var(--gutter) calc(1.5rem + env(safe-area-inset-bottom, 0px));
+    }
+    .mmenu__body--sub { gap: 0.5rem; }
+    .mmenu__group { display: flex; flex-direction: column; gap: 0.5rem; padding-bottom: 0.75rem; }
+    .mmenu__rows { padding: 0; list-style: none; }
+    .mmenu__row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      width: 100%;
+      padding-block: 1rem;
+      border-bottom: 1px solid var(--color-extra-light-grey);
+      font-weight: var(--weight-medium);
+      text-align: left;
+      text-decoration: none;
+    }
+    .mmenu__row--sale { color: var(--color-sale-red); }
+    .mmenu__text { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 0.5rem; }
+    .mmenu__sub { font-size: var(--p-xs-size); font-weight: var(--weight-regular); color: var(--color-slate-grey); }
+    .mmenu__eyebrow { color: var(--color-slate-grey); }
+    .mmenu__chips { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0; list-style: none; }
+    .mmenu__more { font-weight: var(--weight-medium); }
+
+    @media (min-width: 992px) {
+      .mmenu { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .mmenu__screen--sub { transition: none; }
+    }
+  }
+</style>

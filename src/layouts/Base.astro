@@ -1,22 +1,105 @@
 ---
+// Base layout: head and SEO tags, site-wide JSON-LD, header, footer and cookie banner.
+// Head tags follow the live site (baseline 1 Dec 2026): title, description, canonical,
+// Open Graph and Twitter tags, verification metas, favicon and touch icon.
 import '../styles/global.css';
+import { env } from 'cloudflare:workers';
+import { SITE } from '../config/site';
+import { siteGraph, ldJson } from '../lib/seo/site-schema';
+import { getSiteStats } from '../lib/site-stats';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import CookieBanner from '../components/CookieBanner.astro';
 
 interface Props {
   title: string;
   description?: string;
+  /** Path or absolute URL. Defaults to this page's path on the www origin. */
+  canonical?: string;
+  /** Absolute image URL for og:image and twitter:image. */
+  image?: string;
+  noindex?: boolean;
+  /** Page nodes added to the site-wide @graph (Product, BreadcrumbList and so on). */
+  schema?: Record<string, unknown>[];
 }
-const { title, description } = Astro.props;
+
+const { title, description, canonical, image = SITE.logoPng, noindex = false, schema = [] } = Astro.props;
+const path = Astro.url.pathname;
+const canonicalUrl = canonical
+  ? new URL(canonical, SITE.origin).toString().replace(/\/$/, '')
+  : path === '/'
+    ? SITE.origin
+    : `${SITE.origin}${path}`;
+const siteEnv = env.SITE_ENV === 'production' ? 'production' : 'staging';
+const stats = await getSiteStats();
+const graph = ldJson([...siteGraph(), ...schema]);
 ---
 <!doctype html>
-<html lang="en-GB">
+<html lang="en-GB" data-env={siteEnv}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
+    <link rel="canonical" href={canonicalUrl} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta property="og:title" content={title} />
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:image" content={image} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:locale" content={SITE.locale} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    {description && <meta name="twitter:description" content={description} />}
+    <meta name="twitter:image" content={image} />
+    <meta name="google-site-verification" content={SITE.googleSiteVerification} />
+    <meta name="verification" content={SITE.verification} />
+    <link rel="icon" type="image/png" href={SITE.favicon} />
+    <link rel="apple-touch-icon" href={SITE.appleTouchIcon} />
     <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
+    <script type="application/ld+json" set:html={graph} />
   </head>
   <body>
-    <slot />
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Nav stats={stats} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer stats={stats} />
+    <CookieBanner />
+    <script>
+      import { initConsent } from '../scripts/consent.js';
+      import { initNav } from '../scripts/nav.js';
+      import { initSearch } from '../scripts/search.js';
+      import { initPromo } from '../scripts/promo.js';
+      import { initRelativeTime } from '../scripts/relative-time.js';
+      import { initUi } from '../scripts/ui.js';
+      initConsent();
+      initNav();
+      initSearch();
+      initPromo();
+      initRelativeTime();
+      initUi();
+    </script>
   </body>
 </html>
+
+<style is:global>
+  @layer components {
+    .skip-link {
+      position: absolute;
+      top: 0.5rem;
+      left: 0.5rem;
+      z-index: 200;
+      padding: 0.5rem 0.75rem;
+      border-radius: var(--radius-button);
+      background: var(--color-black);
+      color: var(--color-white);
+      transform: translateY(-200%);
+    }
+    .skip-link:focus { transform: none; }
+    main:focus { outline: none; }
+  }
+</style>

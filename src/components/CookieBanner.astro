@@ -1,0 +1,61 @@
+---
+// Cookie banner (Figma 18:5686). Shown by src/scripts/consent.js, which ports the live site's
+// consent, analytics and click-counting script. The markup is a template so it costs nothing
+// until it is needed; the ids and classes match the live banner.
+---
+<template id="mu-consent-tpl">
+  <div id="mu-consent" role="region" aria-label="Cookie consent">
+    <button type="button" class="mu-c-close" aria-label="Close cookie settings" hidden><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true"><path d="M4 4L12 12M12 4L4 12" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+    <p class="mu-c-title">We value your privacy</p>
+    <p class="mu-c-text">We use cookies to improve our website and to let retailers know when a visit came from us. <br class="mu-c-br" />Read our <a href="/privacy">Privacy Policy</a>.</p>
+    <p class="mu-c-status" hidden><strong>Your current choice:</strong> <span></span></p>
+    <button type="button" class="btn btn--primary btn--sm btn--block mu-c-accept">That’s ok</button>
+    <button type="button" class="btn btn--text mu-c-decline">Only required</button>
+  </div>
+</template>
+
+<style is:global>
+  @layer components {
+    #mu-consent {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 99999;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      width: min(400px, calc(100vw - 32px));
+      padding: 18px 20px;
+      border-radius: var(--radius-card);
+      background: var(--color-white);
+      color: var(--color-black);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18), 0 0 0 1px rgba(0, 0, 0, 0.06);
+    }
+    #mu-consent .mu-c-title { font-weight: var(--weight-semibold); }
+    #mu-consent .mu-c-text,
+    #mu-consent .mu-c-status { font-size: var(--p-sm-size); text-wrap: pretty; }
+    #mu-consent .mu-c-br { display: none; }
+    #mu-consent .mu-c-decline { align-self: center; font-size: var(--p-sm-size); }
+    #mu-consent.is-reopened .mu-c-title { padding-right: 32px; }
+    #mu-consent .mu-c-close {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+    }
+    #mu-consent .mu-c-close svg { width: 16px; height: 16px; }
+    @media (max-width: 480px) {
+      #mu-consent {
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+        border-radius: var(--radius-card) var(--radius-card) 0 0;
+      }
+      #mu-consent .mu-c-br { display: inline; }
+    }
+  }
+</style>

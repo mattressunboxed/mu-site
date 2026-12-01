@@ -1,0 +1,210 @@
+---
+// Site header: Figma Nav (84:3523), Mega menu (84:3850) and Mobile menu (84:4426).
+// Behaviour lives in src/scripts/nav.js. Desktop from 992px, the live site's breakpoint.
+import { MENUS, NAV_LINKS, NAV_CTA, QUIZ_PROMPT } from '../config/nav';
+import type { SiteStats } from '../lib/site-stats';
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+import SearchField from './SearchField.astro';
+import LivePrices from './LivePrices.astro';
+import PromoBar from './PromoBar.astro';
+import MobileMenu from './MobileMenu.astro';
+
+interface Props { stats: SiteStats | null }
+const { stats } = Astro.props;
+---
+<header class="site-header" data-nav>
+  <PromoBar />
+
+  <div class="nav-desktop">
+    <div class="container nav-row1">
+      <Logo />
+      <SearchField id="nav-search" class="nav-row1__search" />
+      <LivePrices stats={stats} class="nav-row1__stats" />
+      <a class="btn btn--primary btn--sm" href={NAV_CTA.href}>{NAV_CTA.label}</a>
+    </div>
+
+    <nav class="nav-row2" aria-label="Main">
+      <div class="container nav-row2__inner">
+        <ul class="nav-links" role="list">
+          {MENUS.map((menu) => (
+            <li>
+              <button
+                type="button"
+                class="nav-links__item nav-links__toggle"
+                aria-expanded="false"
+                aria-controls={`mega-${menu.id}`}
+                data-mega-toggle={menu.id}
+              >
+                {menu.label}
+                <Icon name="chevron-down" />
+              </button>
+            </li>
+          ))}
+          {NAV_LINKS.map((link) => (
+            <li>
+              <a class:list={['nav-links__item', link.sale && 'nav-links__item--sale']} href={link.href}>{link.label}</a>
+            </li>
+          ))}
+        </ul>
+        <p class="nav-quiz">
+          {QUIZ_PROMPT.lead} <a href={QUIZ_PROMPT.href}>{QUIZ_PROMPT.label}</a>
+        </p>
+      </div>
+
+      <div class="mega" data-mega>
+        {MENUS.map((menu) => (
+          <div class="mega__panel" id={`mega-${menu.id}`} data-mega-panel={menu.id} hidden>
+            <div class="mega__grid" style={`--cols: ${menu.columns.length}`}>
+              {menu.columns.map((col) => (
+                <div class:list={['mega__col', col.accent && 'mega__col--accent']}>
+                  <p class="eyebrow mega__heading">{col.heading}</p>
+                  {col.card ? (
+                    <div class="mega__card">
+                      <p class="mega__title">{col.card.title}</p>
+                      <p class="mega__sub">{col.card.text}</p>
+                      <a class="btn btn--primary btn--sm" href={col.card.cta.href}>{col.card.cta.label}</a>
+                    </div>
+                  ) : (
+                    <ul class="mega__links" role="list">
+                      {col.links.map((link) => (
+                        <li>
+                          <a class="mega__link" href={link.href}>
+                            <span class="mega__title">{link.label}</span>
+                            {link.sub && <span class="mega__sub">{link.sub}</span>}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  {col.more && <a class="mega__more" href={col.more.href}>{col.more.label}</a>}
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </nav>
+  </div>
+
+  <div class="nav-mobile">
+    <Logo />
+    <div class="nav-mobile__icons">
+      <button type="button" class="nav-mobile__btn" aria-label="Search" data-mobile-open="search">
+        <Icon name="search" />
+      </button>
+      <button type="button" class="nav-mobile__btn" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu" data-mobile-open="menu">
+        <Icon name="menu" />
+      </button>
+    </div>
+  </div>
+</header>
+<div class="mega-backdrop" data-mega-backdrop hidden></div>
+<MobileMenu stats={stats} />
+
+<style>
+  @layer components {
+    .site-header { position: relative; z-index: 50; background: var(--color-white); }
+
+    /* Row 1: logo, search, live prices, CTA. 16px vertical padding, 24px gaps. */
+    .nav-row1 { display: flex; align-items: center; gap: var(--gap-md); padding-block: 1rem; }
+    .nav-row1 > :global(.nav-row1__search) { flex: 1; }
+    .nav-row1 > :global(.nav-row1__stats) { flex: none; }
+
+    /* Row 2: 48px, bottom border. */
+    .nav-row2 { position: relative; border-bottom: 1px solid var(--color-extra-light-grey); }
+    .nav-row2__inner { display: flex; align-items: center; justify-content: space-between; gap: var(--gap-md); height: 3rem; }
+    .nav-links { display: flex; align-items: center; gap: 1.75rem; height: 100%; padding: 0; list-style: none; }
+    .nav-links > li { display: flex; height: 100%; }
+    .nav-links__item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--gap-xs);
+      height: 100%;
+      font-weight: var(--weight-medium);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .nav-links__item:hover { text-decoration: underline; }
+    .nav-links__item--sale { color: var(--color-sale-red); }
+    .nav-links__toggle .icon { transition: transform 150ms ease; }
+    .nav-links__toggle[aria-expanded="true"] { text-decoration: underline; }
+    .nav-links__toggle[aria-expanded="true"] .icon { transform: rotate(180deg); }
+    .nav-quiz { font-size: var(--p-sm-size); white-space: nowrap; }
+    .nav-quiz a { font-weight: var(--weight-medium); }
+
+    /* Mega menu: full-width panel under Row 2, 150ms fade only. */
+    .mega { position: absolute; top: 100%; left: 0; right: 0; }
+    .mega__panel {
+      background: var(--color-white);
+      border-bottom: 1px solid var(--color-extra-light-grey);
+      overflow: hidden;
+      opacity: 0;
+      transition: opacity 150ms ease;
+    }
+    .mega__panel.is-open { opacity: 1; }
+    .mega__grid {
+      display: grid;
+      grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-left: var(--gutter);
+    }
+    .mega__col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--gap-md);
+      padding: 2rem 2rem 2.5rem;
+      border-left: 1px solid var(--color-extra-light-grey);
+    }
+    .mega__col:first-child { padding-left: 0; border-left: 0; }
+    .mega__col--accent {
+      padding-right: calc(2rem + var(--gutter));
+      background: var(--color-light-blue);
+      /* Carry the light blue to the screen edge on screens wider than the container. */
+      box-shadow: 100vmax 0 0 var(--color-light-blue);
+    }
+    .mega__heading { color: var(--color-slate-grey); }
+    .mega__links { display: flex; flex-direction: column; gap: 1.125rem; padding: 0; list-style: none; }
+    .mega__link { display: flex; flex-direction: column; gap: 2px; text-decoration: none; }
+    .mega__link:hover .mega__title { text-decoration: underline; }
+    .mega__sub { font-size: var(--p-sm-size); color: var(--color-slate-grey); }
+    .mega__more { font-size: var(--p-sm-size); font-weight: var(--weight-medium); }
+    .mega__card { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+    .mega__card .mega__title { font-weight: var(--weight-medium); }
+    .mega__card .btn { margin-top: 1rem; }
+
+    .mega-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgb(8 8 9 / 0.3);
+      opacity: 0;
+      transition: opacity 150ms ease;
+    }
+    .mega-backdrop.is-open { opacity: 1; }
+
+    /* Mobile header: 60px, logo left, search and menu icons right. */
+    .nav-mobile {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      height: 3.75rem;
+      padding-inline: var(--gutter);
+      border-bottom: 1px solid var(--color-extra-light-grey);
+    }
+    .nav-mobile__icons { display: flex; align-items: center; gap: 0.25rem; margin-right: -0.625rem; }
+    .nav-mobile__btn { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; }
+
+    @media (max-width: 991px) {
+      .nav-desktop { display: none; }
+      .nav-mobile { display: flex; }
+      .mega-backdrop { display: none; }
+    }
+    @media (min-width: 992px) and (max-width: 1199px) {
+      .nav-row1 > :global(.nav-row1__stats) { display: none; }
+    }
+  }
+</style>

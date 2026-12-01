@@ -1,0 +1,145 @@
+---
+// Footer (Figma 18:5564 desktop, 18:5623 mobile, 21:6824 mobile link groups).
+import { FOOTER_COLUMNS } from '../config/nav';
+import { SITE } from '../config/site';
+import type { SiteStats } from '../lib/site-stats';
+import Icon from './Icon.astro';
+import LivePrices from './LivePrices.astro';
+
+interface Props { stats: SiteStats | null }
+const { stats } = Astro.props;
+const [browse, brands, comparisons, guides, useful] = FOOTER_COLUMNS;
+const desktopColumns = [[browse], [brands, comparisons], [guides], [useful]];
+---
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__top">
+      <div class="footer__about">
+        <p class="h2 footer__name">{SITE.name}</p>
+        <p class="medium">{SITE.tagline}</p>
+        <LivePrices stats={stats} tone="inverse" form="brackets" />
+      </div>
+      <form class="footer__news" action="/api/newsletter" method="post" data-newsletter>
+        <label class="semibold" for="footer-email">Get the best mattress deals, weekly</label>
+        <div class="footer__news-row">
+          <input class="input input--dark" id="footer-email" name="email" type="email" autocomplete="email" required placeholder="Your email address…" />
+          <button class="btn btn--light" type="submit">Send me the deals</button>
+        </div>
+        <p class="p-sm footer__news-status" role="status" data-newsletter-status hidden></p>
+      </form>
+    </div>
+
+    <div class="footer__cols">
+      {desktopColumns.map((groups, i) => (
+        <div class="footer__col">
+          {groups.map((group) => (
+            <div class="footer__group">
+              <p class="semibold">{group.heading}</p>
+              <ul class="footer__links" role="list">
+                {group.links.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+              </ul>
+            </div>
+          ))}
+          {i === 3 && (
+            <div class="footer__statement p-sm">
+              <p>{SITE.disclosure}</p>
+              <p>{SITE.legal}</p>
+            </div>
+          )}
+        </div>
+      ))}
+    </div>
+
+    <div class="footer__groups">
+      {FOOTER_COLUMNS.map((group, i) => (
+        <div class="footer__acc">
+          <button
+            type="button"
+            class="footer__acc-toggle accordion-trigger"
+            aria-expanded={i === 0 ? 'true' : 'false'}
+            aria-controls={`footer-group-${i}`}
+          >
+            <span>{group.heading}</span>
+            <Icon name="chevron-down" />
+          </button>
+          <ul class="footer__links footer__acc-panel" id={`footer-group-${i}`} role="list" aria-hidden={i === 0 ? 'false' : 'true'}>
+            {group.links.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+          </ul>
+        </div>
+      ))}
+    </div>
+
+    <div class="footer__statement footer__statement--mobile p-sm">
+      <p>{SITE.disclosure}</p>
+      <p>{SITE.legal}</p>
+    </div>
+
+    <div class="footer__bottom p-sm">
+      <p><a href="https://www.awsm.studio" rel="noopener">Made by A–S</a></p>
+      <div class="footer__legal">
+        <p class="footer__pair"><a href="/privacy">Privacy policy</a><a href="/cookie-policy">Cookie policy</a></p>
+        <p class="footer__prefs"><button type="button" class="footer__cookies" data-mu-cookies>Cookie preferences</button></p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  @layer components {
+    .footer { background: var(--color-black); color: var(--color-white); }
+    .footer__inner { display: flex; flex-direction: column; gap: 4rem; padding-block: 4rem 1.5rem; }
+    .footer a { color: inherit; text-decoration: none; }
+    .footer a:hover { text-decoration: underline; }
+
+    .footer__top { display: grid; grid-template-columns: 1fr 1fr; align-items: start; }
+    .footer__about { display: flex; flex-direction: column; gap: 0.375rem; }
+    .footer__name { margin-bottom: 0; }
+    .footer__news { display: flex; flex-direction: column; gap: 1rem; }
+    .footer__news-row { display: flex; gap: 1rem; }
+    .footer__news-row .input { flex: 1; min-width: 0; }
+
+    .footer__cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .footer__col { display: flex; flex-direction: column; gap: 2.5rem; }
+    .footer__col:last-child { gap: 1.5rem; }
+    .footer__group { display: flex; flex-direction: column; gap: 1rem; }
+    .footer__links { display: flex; flex-direction: column; gap: 1rem; padding: 0; list-style: none; }
+    .footer__statement { display: flex; flex-direction: column; gap: 1.5rem; max-width: 22rem; }
+
+    .footer__bottom { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; padding-top: 2.5rem; }
+    .footer__legal { display: contents; }
+    .footer__pair { display: flex; gap: 1rem; }
+    .footer__prefs { grid-column: 4; }
+    .footer__cookies { color: inherit; }
+    .footer__cookies:hover { text-decoration: underline; }
+
+    .footer__groups, .footer__statement--mobile { display: none; }
+
+    @media (max-width: 991px) {
+      .footer__inner { gap: 2.5rem; }
+      .footer__top { grid-template-columns: 1fr; gap: 2.5rem; }
+      .footer__news-row { flex-direction: column; }
+      .footer__cols { display: none; }
+      .footer__col .footer__statement { display: none; }
+      .footer__groups { display: block; }
+      .footer__statement--mobile { display: flex; gap: 1rem; max-width: none; }
+
+      .footer__acc { border-bottom: 1px solid var(--color-slate-grey); }
+      .footer__acc-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        padding-block: 0.75rem;
+        font-weight: var(--weight-semibold);
+        text-align: left;
+      }
+      .footer__acc-toggle .icon { transition: transform 150ms ease; }
+      .footer__acc-toggle[aria-expanded="true"] .icon { transform: rotate(180deg); }
+      .footer__acc-panel { padding-bottom: 1.25rem; }
+      .footer__acc-panel[aria-hidden="true"] { display: none; }
+
+      .footer__bottom { display: flex; flex-direction: column; gap: 0.75rem; padding-top: 0; }
+      .footer__legal { display: flex; flex-wrap: wrap; gap: 1rem; }
+    }
+  }
+</style>

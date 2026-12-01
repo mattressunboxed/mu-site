@@ -1,0 +1,22 @@
+---
+// Text logo until the new logo lands (#129). Figma: "Logo (SVG in build)", 18px SemiBold, two lines.
+interface Props { class?: string }
+const { class: cls } = Astro.props;
+---
+<a href="/" class:list={['logo', cls]} aria-label="Mattress Unboxed home">
+  <span aria-hidden="true">MATTRESS<br />UNBOXED</span>
+</a>
+<style>
+  @layer components {
+    .logo {
+      display: inline-block;
+      flex: none;
+      font-size: 1.125rem;
+      line-height: 1;
+      font-weight: var(--weight-semibold);
+      letter-spacing: -0.01em;
+      text-decoration: none;
+      color: var(--color-black);
+    }
+  }
+</style>

@@ -1,0 +1,46 @@
+---
+// Promo bar (top of the Nav component). Desktop: all items in a row.
+// Mobile and tablet: one item at a time, sliding every 4 seconds (src/scripts/promo.js).
+import { PROMO } from '../config/promo';
+---
+{PROMO.length > 0 && (
+  <div class="promo" data-promo>
+    <div class="container promo__inner">
+      <ul class="promo__track" role="list" data-promo-track>
+        {PROMO.map((item) => (
+          <li class="promo__item" data-promo-item>
+            <a href={item.href}>{item.label}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+)}
+
+<style>
+  @layer components {
+    .promo {
+      background: var(--color-faded-purple);
+      padding-block: 0.5rem;
+      font-size: var(--p-xs-size);
+      line-height: var(--lh-xs);
+      font-weight: var(--weight-medium);
+    }
+    .promo__track { display: flex; gap: var(--gap-md); }
+    .promo__item a { text-decoration: none; white-space: nowrap; }
+    .promo__item a:hover { text-decoration: underline; }
+
+    @media (max-width: 991px) {
+      .promo__track { display: grid; overflow: hidden; }
+      .promo__item {
+        grid-area: 1 / 1;
+        text-align: center;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .promo__item:not(:first-child) { transform: translateX(100%); }
+    }
+  }
+</style>
