@@ -8,7 +8,7 @@
   .eyebrow { font-size: var(--eyebrow-size); line-height: var(--lh-lead); letter-spacing: var(--ls-eyebrow); font-weight: var(--weight-medium); }
   .medium { font-weight: var(--weight-medium); }
   .semibold { font-weight: var(--weight-semibold); }
-  .hand { font-family: var(--font-hand); }
+  .hand { font-family: var(--font-hand); font-feature-settings: normal; }
   [hidden] { display: none; }
   .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 }
