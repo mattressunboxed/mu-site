@@ -8,8 +8,8 @@
     color: var(--color-black);
     background: var(--color-white);
   }
-  :where(.display) { font-size: var(--display-size); line-height: var(--lh-heading); letter-spacing: var(--ls-heading); font-weight: var(--weight-semibold); text-wrap: balance; }
-  :where(h1, .h1) { font-size: var(--h1-size); line-height: var(--lh-heading); letter-spacing: var(--ls-heading); font-weight: var(--weight-semibold); text-wrap: balance; }
+  :where(.display) { font-size: var(--display-size); line-height: var(--lh-heading); letter-spacing: var(--ls-display); font-weight: var(--weight-bold); text-wrap: balance; }
+  :where(h1, .h1) { font-size: var(--h1-size); line-height: var(--lh-heading); letter-spacing: var(--ls-h1); font-weight: var(--weight-semibold); text-wrap: balance; }
   :where(h2, .h2) { font-size: var(--h2-size); line-height: var(--lh-subheading); letter-spacing: var(--ls-h2); font-weight: var(--weight-semibold); text-wrap: balance; }
   :where(h3, .h3) { font-size: var(--h3-size); line-height: var(--lh-subheading); font-weight: var(--weight-semibold); }
   :where(a) { color: inherit; text-underline-offset: 0.15em; }
