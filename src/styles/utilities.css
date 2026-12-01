@@ -2,7 +2,6 @@
   .container { width: 100%; max-width: var(--container-max); margin-inline: auto; padding-inline: var(--gutter); }
   .section { padding-block: var(--section-pad); }
   .p-lg { font-size: var(--p-lg-size); line-height: var(--lh-lead); font-weight: var(--weight-semibold); }
-  .p-md { font-size: var(--p-md-size); line-height: var(--lh-body); }
   .p-sm { font-size: var(--p-sm-size); line-height: var(--lh-body); }
   .p-xs { font-size: var(--p-xs-size); line-height: var(--lh-xs); }
   .eyebrow { font-size: var(--eyebrow-size); line-height: var(--lh-lead); letter-spacing: var(--ls-eyebrow); font-weight: var(--weight-medium); }

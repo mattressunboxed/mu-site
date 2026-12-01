@@ -1,5 +1,6 @@
-/* Generated from the Figma variables (Colour, Layout, Typography) on 1 Dec 2026.
-   Change a value in Figma first, then here. */
+/* Generated from the Figma variables (Colour, Layout, Typography), 1 Dec 2026.
+   Change a value in Figma first, then here. Sizes that differ between the
+   desktop (1440) and mobile (390) values scale fluidly between the two. */
 @layer tokens {
   :root {
     --color-black: #080809;
@@ -23,8 +24,8 @@
     --color-faded-orange: #fa890026;
 
     --container-max: 1440px;
-    --gutter: 1.8rem;
-    --section-pad: 6rem;
+    --gutter: clamp(1rem, 0.7029rem + 1.219vw, 1.8rem);
+    --section-pad: clamp(4rem, 3.2571rem + 3.0476vw, 6rem);
     --gap-xs: 0.25rem;
     --gap-sm: 0.5rem;
     --gap-button: 1rem;
@@ -36,7 +37,7 @@
     --radius-button: 4px;
     --radius-card: 8px;
     --radius-pill: 999px;
-    --card-pad: 1.5rem;
+    --card-pad: clamp(1rem, 0.8143rem + 0.7619vw, 1.5rem);
     --grid-columns: 12;
 
     --font-primary: "Geist", "Geist Fallback", Arial, sans-serif;
@@ -45,15 +46,14 @@
     --weight-medium: 500;
     --weight-semibold: 600;
 
-    --h1-size: 4rem;
-    --h1-small-size: 2rem;
-    --h2-size: 1.5rem;
-    --h3-size: 1.0625rem;
-    --p-lg-size: 1.25rem;
-    --p-md-size: 1.1875rem;
-    --p-body-size: 1.0625rem;
-    --p-sm-size: 0.9rem;
-    --p-xs-size: 0.8rem;
+    --display-size: clamp(1.75rem, 1.1rem + 2.6667vw, 3.5rem);
+    --h1-size: clamp(1.5rem, 1.4071rem + 0.381vw, 1.75rem);
+    --h2-size: clamp(1.25rem, 1.1571rem + 0.381vw, 1.5rem);
+    --h3-size: 1rem;
+    --p-lg-size: 1.125rem;
+    --p-body-size: 1rem;
+    --p-sm-size: 0.875rem;
+    --p-xs-size: 0.75rem;
     --eyebrow-size: 0.75rem;
 
     --lh-heading: 1.1;
@@ -64,19 +64,5 @@
     --ls-heading: -0.035em;
     --ls-h2: -0.015em;
     --ls-eyebrow: 0.08em;
-  }
-
-  @media (max-width: 767px) {
-    :root {
-      --gutter: 1rem;
-      --section-pad: 4rem;
-      --card-pad: 1rem;
-      --h1-size: 1.75rem;
-      --h1-small-size: 1.53125rem;
-      --h2-size: 1.26875rem;
-      --h3-size: 1.00625rem;
-      --p-md-size: 1.13125rem;
-      --p-body-size: 1.00625rem;
-    }
   }
 }
