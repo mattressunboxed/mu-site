@@ -39,7 +39,7 @@ check(!!ogRes && ogRes.ok && og.startsWith('https://images.mattressunboxed.co.uk
 const sp = await get('/mattresses/simba-hybrid-mattress-uk-king');
 const spHtml = await sp.text();
 check(sp.status === 200, `size page returns 200 (${sp.status}${sp.status !== 200 ? ': ' + spHtml.slice(0, 200) : ''})`);
-check(/<h1>Simba Hybrid King Size Mattress<\/h1>|<h1>[^<]*Simba Hybrid[^<]*<\/h1>/.test(spHtml), 'size page has its H1');
+check((spHtml.match(/<h1[\s>]/g) || []).length === 1 && /<h1[^>]*>[^<]*Simba Hybrid[^<]*<\/h1>/.test(spHtml), 'size page has one H1, the mattress name');
 check(/<title>[^<]*Simba Hybrid[^<]*<\/title>/.test(spHtml), 'size page title is the mattress name');
 check(/name="description" content="Shop the Simba Hybrid Mattress in UK King\./.test(spHtml), 'size page description follows the Webflow pattern');
 check(/"@type":"Product"/.test(spHtml) && /"@type":"AggregateOffer"/.test(spHtml) && /"@type":"BreadcrumbList"/.test(spHtml), 'size page has Product, AggregateOffer and BreadcrumbList schema');
