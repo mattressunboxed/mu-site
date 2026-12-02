@@ -2,6 +2,11 @@ name: Record live baseline
 
 on:
   workflow_dispatch:
+    inputs:
+      pages:
+        description: Also save the live HTML of these paths (comma-separated)
+        type: string
+        default: ''
 
 permissions:
   contents: write
@@ -16,6 +21,10 @@ jobs:
         with:
           node-version: 22
       - run: node scripts/baseline/live.mjs
+      - run: node scripts/baseline/pages.mjs
+        if: ${{ inputs.pages != '' }}
+        env:
+          PAGES: ${{ inputs.pages }}
       - name: Commit the baseline
         run: |
           git config user.name "mu-baseline"
@@ -23,4 +32,5 @@ jobs:
           git add data/baseline
           git diff --cached --quiet && echo "No changes" && exit 0
           git commit -m "Live baseline $(date -u +%Y-%m-%dT%H:%MZ)"
+          git pull --rebase
           git push
