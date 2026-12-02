@@ -225,7 +225,7 @@ comment on table public.contact_messages is 'Messages from the contact form. Ser
 
 -- ---------------------------------------------------------------------------------------------
 -- Safety net: a raw copy of every Webflow item in every collection (all 31, including the nine
--- retiring ones), every field exactly as Webflow holds it, plus form submissions. Nothing the
+-- retiring ones), every field exactly as Webflow holds it. Nothing the
 -- export maps into the tables above can be lost, because the original stays here.
 -- ---------------------------------------------------------------------------------------------
 
@@ -245,16 +245,6 @@ create table public.webflow_archive (
   primary key (collection_id, item_id)
 );
 comment on table public.webflow_archive is 'Every Webflow CMS item, raw, as exported before the switch. Read-only reference; never read by the site.';
-
-create table public.webflow_form_submissions (
-  id text primary key,
-  form_name text,
-  page text,
-  data jsonb not null,
-  submitted_at timestamptz,
-  exported_at timestamptz not null default now()
-);
-comment on table public.webflow_form_submissions is 'Every Webflow form submission (contact form, newsletter sign-ups), exported before the switch.';
 
 -- ---------------------------------------------------------------------------------------------
 -- Webflow-only fields on existing tables (all new columns start empty)
@@ -358,8 +348,7 @@ begin
 
   foreach t in array array['authors', 'categories', 'tags', 'articles', 'article_tags', 'article_related',
                            'article_models', 'article_brands', 'glossary_terms', 'glossary_related', 'policies',
-                           'mattress_of_the_week', 'redirects', 'contact_messages', 'webflow_archive',
-                           'webflow_form_submissions']
+                           'mattress_of_the_week', 'redirects', 'contact_messages', 'webflow_archive']
   loop
     execute format('alter table public.%I enable row level security', t);
     execute format('revoke all on table public.%I from anon, authenticated', t);
