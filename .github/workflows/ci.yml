@@ -23,3 +23,6 @@ jobs:
           for i in $(seq 1 60); do curl -sf -o /dev/null http://localhost:4329/robots.txt && exit 0; sleep 1; done
           cat preview.log; exit 1
       - run: node tests/smoke.mjs http://localhost:4329
+      - name: Preview log
+        if: failure()
+        run: cat preview.log | tail -60
