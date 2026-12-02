@@ -1,0 +1,89 @@
+---
+// Cost per night (Figma "Cost per night"; live: "MU Cost Per Night" v3). The price spread over the
+// mattress's life: its guarantee when that's 5 to 12 years, 12 years for longer guarantees,
+// otherwise a typical 8. The visitor can change the price; the figures are rendered on the
+// server so they show without script.
+import WidgetCard from './WidgetCard.astro';
+interface Props { name: string; price: number | null | undefined; guaranteeYears: number | null | undefined }
+const { name, price, guaranteeYears: g } = Astro.props;
+let years = 8;
+let basis = 'a typical lifespan';
+if (g && g > 12) { years = 12; basis = 'a realistic lifespan'; }
+else if (g && g >= 5) { years = g; basis = 'the length of its guarantee'; }
+const nights = years * 365;
+const fmt = (p: number) => (p >= 1 ? `£${p.toFixed(2)}` : `${Math.round(p * 100)}p`);
+const gbp = (p: number) => `£${p.toLocaleString('en-GB', { maximumFractionDigits: 2 })}`;
+const start = price && price > 0 ? Math.round(price) : 0;
+// Everyday costs per day. Review yearly; the note is built from the same values.
+const CMP = [
+  { n: 'Takeaway coffee', p: 3.5, d: 'a £3.50 coffee bought daily' },
+  { n: 'Gym membership', p: 33.5 / 30, d: 'a £33.50 monthly gym membership' },
+  { n: 'Streaming subscription', p: 12.99 / 30, d: 'a £12.99 monthly streaming subscription' },
+];
+const note = `Most quality mattresses last 7 to 10 years with basic care. The everyday comparisons are per day: ${CMP[0].d}, ${CMP[1].d} and ${CMP[2].d}, with monthly costs spread over 30 days.`;
+---
+<WidgetCard eyebrow="Cost per night" title={`What does the ${name} really cost?`} intro="A good way to think about the price: what it costs you per night of sleep." note={note}>
+  <div class="cpn" data-cpn data-nights={nights}>
+    <div class="cpn__field">
+      <label class="p-sm grey" for="cpn-price">Mattress price</label>
+      <span class="cpn__input">
+        <span class="p-sm">£</span>
+        <input id="cpn-price" type="number" min="0" inputmode="numeric" value={start || undefined} data-cpn-input />
+      </span>
+    </div>
+    <div class="cpn__figure" aria-live="polite">
+      <p class="cpn__big" data-cpn-big>{start ? fmt(start / nights) : '–'}</p>
+      <p class="p-sm grey">per night over {years} years, {basis}</p>
+      <p class="p-sm grey" data-cpn-total>{start ? `That is ${nights.toLocaleString('en-GB')} nights of sleep for ${gbp(start)}.` : 'Enter a price above to see the cost per night.'}</p>
+    </div>
+    <div class="cpn__spend">
+      <p class="p-sm semibold">Against everyday spending</p>
+      <dl>
+        {CMP.map((c) => (
+          <div class="cpn__row"><dt class="semibold">{c.n}</dt><dd>{fmt(c.p)} a day</dd></div>
+        ))}
+      </dl>
+    </div>
+    <div class="cpn__call">
+      <p class="semibold">Look at the cost per night, not just the price</p>
+      <p class="p-sm">A £250 mattress that needs replacing after 4 years works out at 17p a night. A £600 mattress that lasts 10 years is a similar cost per night, but stays supportive for longer, so you're not sleeping on one that's wearing out sooner.</p>
+    </div>
+  </div>
+</WidgetCard>
+<script>
+  const fmt = (p: number) => (p >= 1 ? `£${p.toFixed(2)}` : `${Math.round(p * 100)}p`);
+  for (const root of document.querySelectorAll<HTMLElement>('[data-cpn]')) {
+    const nights = Number(root.dataset.nights) || 2920;
+    const input = root.querySelector<HTMLInputElement>('[data-cpn-input]');
+    const big = root.querySelector<HTMLElement>('[data-cpn-big]');
+    const total = root.querySelector<HTMLElement>('[data-cpn-total]');
+    if (!input || !big || !total) continue;
+    input.addEventListener('input', () => {
+      const p = parseFloat(input.value) || 0;
+      big.textContent = p > 0 ? fmt(p / nights) : '–';
+      total.textContent = p > 0
+        ? `That is ${nights.toLocaleString('en-GB')} nights of sleep for £${p.toLocaleString('en-GB')}.`
+        : 'Enter a price above to see the cost per night.';
+    });
+  }
+</script>
+<style>
+  .cpn { display: flex; flex-direction: column; gap: 1.5rem; }
+  .cpn p { margin: 0; }
+  .cpn__field { display: flex; flex-direction: column; align-items: flex-start; gap: 0.375rem; }
+  .cpn__input { display: inline-flex; align-items: center; gap: 0.25rem; width: 15rem; max-width: 100%; padding: 0.875rem 1rem; border: 1px solid var(--color-light-grey); border-radius: var(--radius-button); background: var(--color-white); }
+  .cpn__input:focus-within { border-color: var(--color-black); }
+  .cpn__input input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: inherit; font-size: var(--p-sm-size); color: var(--color-black); }
+  .cpn__figure { display: flex; flex-direction: column; gap: 0.25rem; }
+  .cpn__big { font-size: 3.75rem; line-height: 1.1; font-weight: var(--weight-bold); letter-spacing: -0.03em; }
+  .grey { color: var(--color-slate-grey); }
+  .cpn__spend dl { margin: 0; }
+  .cpn__row { display: flex; gap: 1rem; padding: 0.625rem 0; border-bottom: 1px solid var(--color-extra-light-grey); }
+  .cpn__row dt { flex: 0 0 15rem; }
+  .cpn__row dd { margin: 0; }
+  .cpn__call { display: flex; flex-direction: column; gap: 0.5rem; padding: 1rem; border-radius: var(--radius-card); background: var(--color-off-white); }
+  @media (max-width: 767px) {
+    .cpn__big { font-size: 2.75rem; }
+    .cpn__row dt { flex-basis: 50%; }
+  }
+</style>

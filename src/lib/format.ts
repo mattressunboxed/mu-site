@@ -23,3 +23,14 @@ export function gbp(n: number | null | undefined): string {
   const pence = Math.round(n * 100) % 100 !== 0;
   return '£' + n.toLocaleString('en-GB', { minimumFractionDigits: pence ? 2 : 0, maximumFractionDigits: 2 });
 }
+
+const escapeHtml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+/** A CMS field that may be rich text or plain text: rich text is cleaned, plain text is escaped
+ * and split into paragraphs on blank lines. */
+export function richOrText(value: string | null | undefined): string {
+  const s = (value ?? '').trim();
+  if (!s) return '';
+  if (s.startsWith('<')) return cleanHtml(s);
+  return s.split(/\n\s*\n/).map((p) => `<p>${escapeHtml(p.trim()).replace(/\n/g, '<br>')}</p>`).join('');
+}

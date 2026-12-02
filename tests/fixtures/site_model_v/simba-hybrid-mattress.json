@@ -1,0 +1,879 @@
+[
+ {
+  "id": "b47e74c5-abe1-4879-9a8d-b3ddef6f9f26",
+  "slug": "simba-hybrid-mattress",
+  "name": "Simba Hybrid Mattress",
+  "short_name": "Simba Hybrid",
+  "brand": {
+   "name": "Simba",
+   "slug": "simba",
+   "logo_alt": "Simba logo",
+   "logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff4a3fca5f09f8591115ea4_simba-400x400.jpg"
+  },
+  "mattress_type": {
+   "name": "Hybrid",
+   "slug": "hybrid"
+  },
+  "firmness": {
+   "name": "Medium Firm",
+   "slug": "medium-firm",
+   "order": 5
+  },
+  "firmness_text": "Medium Firm",
+  "depth_cm": 25,
+  "layers_count": 5,
+  "short_summary": "Underneath, the Simba Hybrid has a foam base with nine support zones, giving heavier areas like hips and shoulders extra support. Simba rates the feel medium-firm. It comes in UK Single to Super King plus EU sizes, with a 200-night trial and a 10-year guarantee. Lighter side sleepers may find it a little firm at the shoulder.",
+  "hero_intro": "The Simba Hybrid is a 25cm hybrid that pairs up to 1,900 Aerocoil® conical microsprings with graphite-infused Simbatex® foam, which means springy, responsive support with the graphite there to draw heat away as you sleep.",
+  "hero_highlights": "<ul><li>Minimises partner disturbance</li><li>Graphite foam keeps you cooler</li><li>200-night trial &amp; 10-year guarantee</li></ul>",
+  "why_choose_summary": "The Simba Hybrid is designed to do a bit of everything well. Its microsprings compress individually, which means a partner's movement stays on their side of the bed, while the graphite infused Simbatex layer draws heat away: a pairing that suits couples and warm sleepers in particular. A nine zoned base adds firmer support where hips and shoulders need it. The 200 night trial and 10 year guarantee leave time to be sure.",
+  "best_for": "<p><strong>Couples</strong><br>The microsprings compress individually, which means a partner's movement stays on their side of the bed.</p><p><strong>Warm sleepers</strong><br>The graphite-infused Simbatex layer is built to draw heat away as you sleep.</p><p><strong>Back sleepers</strong><br>A medium-firm feel over a nine-zone base gives firmer support where the hips and shoulders press in.</p><p><strong>Combination sleepers</strong><br>Springy, responsive microsprings make changing position easy.</p>",
+  "not_right_for": "Lighter weight sleepers, who Tom's Guide noted may find it a little too firm, and committed front sleepers, whose position the same reviewers found less well supported.",
+  "layer_details": "<p><strong>Breathable knitted cover</strong><br>A soft knitted cover with a zip off top layer you can machine wash.</p><p><strong>Simbatex comfort layer</strong><br>An extra deep, open structure foam infused with graphite, designed to cushion while moving heat away from the body.</p><p><strong>Aerocoil microspring layer</strong><br>Up to 1,900 conical titanium alloy microsprings, made in Leeds, that compress individually, which means support that follows your body and less movement felt across the bed.</p><p><strong>Stabilising core foam</strong><br>A thick, open structure CertiPUR certified foam layer that aids structural support and airflow.</p><p><strong>Nine zoned support base</strong><br>A zoned CertiPUR foam base giving firmer support where heavier areas like hips and shoulders need it.</p><p><em>Specification: Simba, September 2026.</em></p>",
+  "assessment_basis": "<p>Assessed from Simba's published specification for this mattress, captured September 2026, and from regular price comparison across our UK retail partners.</p>",
+  "mu_score": null,
+  "comfort_score": null,
+  "support_score": null,
+  "cooling_score": null,
+  "value_score": null,
+  "trial_nights": 200,
+  "guarantee_years": 10,
+  "certifications_display": "CertiPUR",
+  "image_url": "https://images.mattressunboxed.co.uk/mattresses/simba/c6a7beeb017d09b9c783.webp",
+  "image_alt": "Image of Simba Hybrid Mattress",
+  "updated_at": "2026-12-02T20:32:41.173388+00:00",
+  "is_available": true,
+  "from_price": 699.0,
+  "from_price_text": "£699",
+  "from_price_before_sale_text": null,
+  "from_price_saving_text": null,
+  "on_sale": false,
+  "sale_sizes_text": null,
+  "more_sizes_text": "View all 8 sizes",
+  "price_range_text": "£699 to £1,099",
+  "sizes_available_count": 8,
+  "price_band_label": "£601-£800",
+  "prices_checked_label": "2 December 2026",
+  "buy_url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL2NyZWFkLnBocD9hd2lubWlkPTY4NzgmYXdpbmFmZmlkPTgwNzgzOSZ1ZWQ9aHR0cHMlM0ElMkYlMkZzaW1iYXNsZWVwLmNvbSUyRnByb2R1Y3RzJTJGbWF0dHJlc3MlM0Z2YXJpYW50JTNEMzAzNjA4MTUxNDA5NTA",
+  "best_retailer_name": "Simba",
+  "best_retailer_slug": "simba",
+  "best_retailer_logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff4a3fca5f09f8591115ea4_simba-400x400.jpg",
+  "best_price_size_short_name": "Single",
+  "best_price_variant_slug": "simba-hybrid-mattress-uk-single",
+  "direct_url": null,
+  "direct_price_text": null,
+  "direct_size_short_name": null,
+  "last_price_label": null,
+  "schema_price": 699.0,
+  "schema_high_price": 1099.99,
+  "schema_offer_count": 16,
+  "schema_availability": "https://schema.org/InStock",
+  "gallery": [
+   {
+    "url": "https://images.mattressunboxed.co.uk/mattresses/simba/c6a7beeb017d09b9c783.webp",
+    "width": 1600,
+    "height": 1600,
+    "url_small": "https://images.mattressunboxed.co.uk/mattresses/simba/c6a7beeb017d09b9c783-800.webp"
+   },
+   {
+    "url": "https://images.mattressunboxed.co.uk/mattresses/simba/bbdb9c13292f3fac1dbb.webp",
+    "width": 1600,
+    "height": 1149,
+    "url_small": "https://images.mattressunboxed.co.uk/mattresses/simba/bbdb9c13292f3fac1dbb-800.webp"
+   },
+   {
+    "url": "https://images.mattressunboxed.co.uk/mattresses/simba/5c5f4dfefc8b4ed2c1ff.webp",
+    "width": 1600,
+    "height": 1149,
+    "url_small": "https://images.mattressunboxed.co.uk/mattresses/simba/5c5f4dfefc8b4ed2c1ff-800.webp"
+   },
+   {
+    "url": "https://images.mattressunboxed.co.uk/mattresses/simba/4f57002626426dae59f5.webp",
+    "width": 1600,
+    "height": 1150,
+    "url_small": "https://images.mattressunboxed.co.uk/mattresses/simba/4f57002626426dae59f5-800.webp"
+   },
+   {
+    "url": "https://images.mattressunboxed.co.uk/mattresses/simba/383e7685df8c6d51900d.webp",
+    "width": 1600,
+    "height": 1150,
+    "url_small": "https://images.mattressunboxed.co.uk/mattresses/simba/383e7685df8c6d51900d-800.webp"
+   },
+   {
+    "url": "https://images.mattressunboxed.co.uk/mattresses/simba/7feac20eeba6c2f3d218.webp",
+    "width": 1600,
+    "height": 1150,
+    "url_small": "https://images.mattressunboxed.co.uk/mattresses/simba/7feac20eeba6c2f3d218-800.webp"
+   },
+   {
+    "url": "https://images.mattressunboxed.co.uk/mattresses/simba/09330ba2737b4cc6372c.webp",
+    "width": 1600,
+    "height": 1150,
+    "url_small": "https://images.mattressunboxed.co.uk/mattresses/simba/09330ba2737b4cc6372c-800.webp"
+   }
+  ],
+  "sizes": [
+   {
+    "size": "Single",
+    "slug": "simba-hybrid-mattress-uk-single",
+    "on_sale": false,
+    "dimensions": "3ft x 6ft 3in",
+    "price_text": "£699",
+    "is_available": true,
+    "before_sale_text": null
+   },
+   {
+    "size": "Small Double",
+    "slug": "simba-hybrid-mattress-uk-small-double",
+    "on_sale": false,
+    "dimensions": "4ft x 6ft 3in",
+    "price_text": "£899",
+    "is_available": true,
+    "before_sale_text": null
+   },
+   {
+    "size": "Double",
+    "slug": "simba-hybrid-mattress-uk-double",
+    "on_sale": false,
+    "dimensions": "4ft 6in x 6ft 3in",
+    "price_text": "£899",
+    "is_available": true,
+    "before_sale_text": null
+   },
+   {
+    "size": "King Size",
+    "slug": "simba-hybrid-mattress-uk-king",
+    "on_sale": false,
+    "dimensions": "5ft x 6ft 6in",
+    "price_text": "£999",
+    "is_available": true,
+    "before_sale_text": null
+   },
+   {
+    "size": "Super King",
+    "slug": "simba-hybrid-mattress-uk-super-king",
+    "on_sale": false,
+    "dimensions": "6ft x 6ft 6in",
+    "price_text": "£1,099",
+    "is_available": true,
+    "before_sale_text": null
+   },
+   {
+    "size": "EU Single",
+    "slug": "simba-hybrid-mattress-eu-single",
+    "on_sale": false,
+    "dimensions": "3ft x 6ft 6in",
+    "price_text": "£699",
+    "is_available": true,
+    "before_sale_text": null
+   },
+   {
+    "size": "EU Double",
+    "slug": "simba-hybrid-mattress-eu-double",
+    "on_sale": false,
+    "dimensions": "4ft 7in x 6ft 6in",
+    "price_text": "£999",
+    "is_available": true,
+    "before_sale_text": null
+   },
+   {
+    "size": "EU King",
+    "slug": "simba-hybrid-mattress-eu-king",
+    "on_sale": false,
+    "dimensions": "5ft 3in x 6ft 6in",
+    "price_text": "£1,099",
+    "is_available": true,
+    "before_sale_text": null
+   }
+  ],
+  "faqs": [
+   {
+    "a": "You get 200 nights from delivery to decide. If it is not right, Simba collects it free of charge and refunds you, and the trial applies however you pay, including on finance.",
+    "q": "How does the 200 night trial work?"
+   },
+   {
+    "a": "It is built with them in mind: the Simbatex layer is infused with graphite and designed for more airflow than standard memory foam, and owner reviews regularly mention temperature regulation as a strength.",
+    "q": "Is the Simba Hybrid good for hot sleepers?"
+   },
+   {
+    "a": "Simba rates all its mattresses medium-firm, with a cradled feel in the top layers over a firmer base. Owner reviews broadly agree, with some noting it feels firmer than expected at first.",
+    "q": "How firm is the Simba Hybrid?"
+   },
+   {
+    "a": "A 10 year guarantee covers manufacturing faults. One thing to check before you buy: Simba requires a mattress protector to be used for the guarantee to stay valid.",
+    "q": "What is the guarantee, and is there any small print?"
+   },
+   {
+    "a": "From a UK single up to a super king, with EU single, double and king sizes for European bed frames. Every size carries the same trial and guarantee.",
+    "q": "What sizes does it come in?"
+   }
+  ],
+  "sleeping_positions": [
+   {
+    "name": "Back Sleeping",
+    "slug": "back-sleeping"
+   },
+   {
+    "name": "Combination Sleeping",
+    "slug": "combination-sleeping"
+   }
+  ],
+  "related_articles": [
+   {
+    "slug": "black-friday-mattress-deals-uk",
+    "title": "Black Friday mattress deals 2026: which savings are real",
+    "image_alt": "A 50% off Black Friday sale tag",
+    "image_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/6ad651d2fee06d455900b365_black-friday-mattress-deals.webp"
+   },
+   {
+    "slug": "where-to-buy-mattress-online-vs-in-store",
+    "title": "Should you buy a mattress online or in store?",
+    "image_alt": "A row of mattresses on upholstered divan bases with fabric headboards in a quiet, daylit showroom",
+    "image_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/6ad64a299b172659f107a2b2_buying-a-mattress-in-store-v-online.webp"
+   },
+   {
+    "slug": "best-mattress-in-a-box-uk",
+    "title": "Best mattress in a box",
+    "image_alt": "Cutaway of an Emma Hybrid mattress with its cover and foam layers peeled back above a pocket spring core",
+    "image_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/6ad64f77d670fcde7ee074b5_best-mattress-in-a-box.webp"
+   },
+   {
+    "slug": "mattress-retailers-discounts-uk",
+    "title": "UK mattress deals and retailers compared",
+    "image_alt": "Five modern mattresses with different covers and depths stacked on top of each other against a pale green background",
+    "image_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/6ad64ccdfb1607d2eba90ddc_uk-mattress-deals.webp"
+   },
+   {
+    "slug": "mattress-in-a-box",
+    "title": "Mattress in a box: what to know before you buy",
+    "image_alt": "An illustration of a mattress showing different layers",
+    "image_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/6acfb7d9489a49362cf03670_mattress-illustration.webp"
+   },
+   {
+    "slug": "best-mattress-for-back-pain-uk",
+    "title": "Best mattress for back pain",
+    "image_alt": "Medium-firm hybrid mattress with zoned support on a bed, chosen for back pain",
+    "image_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/6acfbdfaca00ef913f77c3da_orthopaedic-bed.webp"
+   },
+   {
+    "slug": "best-mattress-brands-uk",
+    "title": "The best mattress in the UK: top 10 brands compared",
+    "image_alt": "Ten mattresses from leading UK brands lined up side by side for comparison",
+    "image_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/670cbb1a0c2d2d95eaf33447_better-sleep.jpg"
+   }
+  ],
+  "comparisons": [
+   {
+    "slug": "firm-vs-medium-firm-mattress",
+    "title": "Firm vs Medium Firm Mattress: Which Should You Choose?",
+    "logo_1": null,
+    "logo_2": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff4a3fca5f09f8591115ea4_simba-400x400.jpg",
+    "image_1": "https://cdn.mattressonline.co.uk/content/products/full/sleepeezee-mo-deluxe-1000-lifestyle-new.webp",
+    "image_2": "https://images.mattressunboxed.co.uk/mattresses/simba/c6a7beeb017d09b9c783.webp"
+   },
+   {
+    "slug": "hybrid-vs-memory-foam-mattress",
+    "title": "Hybrid vs Memory Foam Mattress: Differences and Which to Buy",
+    "logo_1": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff4a3fca5f09f8591115ea4_simba-400x400.jpg",
+    "logo_2": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff4cb971355560ccf041d3e_nectar-400x400.jpg",
+    "image_1": "https://images.mattressunboxed.co.uk/mattresses/simba/c6a7beeb017d09b9c783.webp",
+    "image_2": "https://images.mattressunboxed.co.uk/mattresses/nectar/a29a10a06ae35e415a8f.webp"
+   },
+   {
+    "slug": "simba-vs-emma",
+    "title": "Simba vs Emma Mattress: Simba Sleeps Cooler, Emma Costs Less",
+    "logo_1": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff4a3fca5f09f8591115ea4_simba-400x400.jpg",
+    "logo_2": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff716a19bcaab36ac33f04a_emma-400x400.png",
+    "image_1": "https://images.mattressunboxed.co.uk/mattresses/simba/c6a7beeb017d09b9c783.webp",
+    "image_2": "https://eu-images.contentstack.com/v3/assets/blt167b24547e5b1906/bltdfec61ae7f8c5a31/698b9e9779da86820d82283b/EmmaOriginalUK_Feed_2.jpg"
+   },
+   {
+    "slug": "simba-vs-eve",
+    "title": "Simba vs Eve Mattress: Simba for Value, Eve for a Foam Feel",
+    "logo_1": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff4a3fca5f09f8591115ea4_simba-400x400.jpg",
+    "logo_2": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff4cb648ca8250b5dddd5e3_eve-400x400.jpg",
+    "image_1": "https://images.mattressunboxed.co.uk/mattresses/simba/c6a7beeb017d09b9c783.webp",
+    "image_2": "https://images.mattressunboxed.co.uk/mattresses/eve/7ff20a672ce086ac9c52.webp"
+   },
+   {
+    "slug": "simba-vs-nectar-mattress-review",
+    "title": "Simba vs Nectar Mattress: Nectar Wins on Value",
+    "logo_1": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff4a3fca5f09f8591115ea4_simba-400x400.jpg",
+    "logo_2": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff4cb971355560ccf041d3e_nectar-400x400.jpg",
+    "image_1": "https://images.mattressunboxed.co.uk/mattresses/simba/c6a7beeb017d09b9c783.webp",
+    "image_2": "https://images.mattressunboxed.co.uk/mattresses/nectar/a29a10a06ae35e415a8f.webp"
+   },
+   {
+    "slug": "simba-vs-otty-mattress-review",
+    "title": "Simba vs Otty Mattress Comparison",
+    "logo_1": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff4a3fca5f09f8591115ea4_simba-400x400.jpg",
+    "logo_2": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff70afdc48750b8c4e4ea05_otty-400x400.jpg",
+    "image_1": "https://images.mattressunboxed.co.uk/mattresses/simba/c6a7beeb017d09b9c783.webp",
+    "image_2": "https://images.mattressunboxed.co.uk/mattresses/otty/c64fc429ff746aa3b89f.webp"
+   },
+   {
+    "slug": "simba-vs-panda",
+    "title": "Simba vs Panda Mattress: Simba for Support, Panda for Allergies",
+    "logo_1": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff4a3fca5f09f8591115ea4_simba-400x400.jpg",
+    "logo_2": null,
+    "image_1": "https://images.mattressunboxed.co.uk/mattresses/simba/c6a7beeb017d09b9c783.webp",
+    "image_2": "https://images.mattressunboxed.co.uk/mattresses/panda/5514232222cc040acce8.webp"
+   },
+   {
+    "slug": "simba-vs-silentnight",
+    "title": "Simba vs Silentnight Mattress: Simba Is the Better Buy",
+    "logo_1": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff4a3fca5f09f8591115ea4_simba-400x400.jpg",
+    "logo_2": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/609ea185ff409fa0c29599f8_silentnight-logo.jpg",
+    "image_1": "https://images.mattressunboxed.co.uk/mattresses/simba/c6a7beeb017d09b9c783.webp",
+    "image_2": "https://cdn.mattressonline.co.uk/content/products/full/ortho-dream-star-mattress-2015-divan-top-25.jpg"
+   },
+   {
+    "slug": "simba-vs-tempur-mattress-review",
+    "title": "Simba vs Tempur Mattress: Why the Simba Hybrid Wins",
+    "logo_1": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff4a3fca5f09f8591115ea4_simba-400x400.jpg",
+    "logo_2": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff709cc991bba47fb5c25c0_tempur-400x400.jpg",
+    "image_1": "https://images.mattressunboxed.co.uk/mattresses/simba/c6a7beeb017d09b9c783.webp",
+    "image_2": "https://images.mattressunboxed.co.uk/mattresses/tempur/ee02694f3b9a60ed2ca4.webp"
+   }
+  ],
+  "previous_models": [],
+  "price_sizes": [
+   {
+    "best": true,
+    "size": "Single",
+    "slug": "simba-hybrid-mattress-uk-single",
+    "prices": [
+     {
+      "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL2NyZWFkLnBocD9hd2lubWlkPTY4NzgmYXdpbmFmZmlkPTgwNzgzOSZ1ZWQ9aHR0cHMlM0ElMkYlMkZzaW1iYXNsZWVwLmNvbSUyRnByb2R1Y3RzJTJGbWF0dHJlc3MlM0Z2YXJpYW50JTNEMzAzNjA4MTUxNDA5NTA",
+      "best": true,
+      "price": 699.0,
+      "direct": true,
+      "logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff4a3fca5f09f8591115ea4_simba-400x400.jpg",
+      "retailer": "Simba",
+      "price_text": "£699",
+      "saving_text": null,
+      "retailer_slug": "simba",
+      "before_sale_text": null,
+      "direct_link_only": false
+     },
+     {
+      "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly9pb24uYmVuc29uc2ZvcmJlZHMuY28udWsvdC90P2E9MjEyNzA4ODAyNSZhcz0yMTA4Mzg3NTk1JnQ9MiZ0az0xJmN1cGFfc2t1PVM4Njg2MDAwMDEmZmlkPTMzMDImdXJsPWh0dHBzOi8vd3d3LmJlbnNvbnNmb3JiZWRzLmNvLnVrL3Byb2R1Y3RzL3NpbWJhLXNsZWVwLWh5YnJpZC1tYXR0cmVzcy9TODY4NjAwMDAxLw",
+      "best": false,
+      "price": 699.99,
+      "direct": false,
+      "logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff704b71c767e991f6289a4_bensons-for-beds-400x400.jpeg",
+      "retailer": "Bensons For Beds",
+      "price_text": "£699.99",
+      "saving_text": null,
+      "retailer_slug": "bensons-for-beds",
+      "before_sale_text": null,
+      "direct_link_only": false
+     }
+    ],
+    "width_cm": 90,
+    "length_cm": 190,
+    "size_name": "UK Single"
+   },
+   {
+    "best": false,
+    "size": "Small Double",
+    "slug": "simba-hybrid-mattress-uk-small-double",
+    "prices": [
+     {
+      "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL2NyZWFkLnBocD9hd2lubWlkPTY4NzgmYXdpbmFmZmlkPTgwNzgzOSZ1ZWQ9aHR0cHMlM0ElMkYlMkZzaW1iYXNsZWVwLmNvbSUyRnByb2R1Y3RzJTJGbWF0dHJlc3MlM0Z2YXJpYW50JTNEMzAzNjA4MTUzMzc1NTg",
+      "best": true,
+      "price": 899.0,
+      "direct": true,
+      "logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff4a3fca5f09f8591115ea4_simba-400x400.jpg",
+      "retailer": "Simba",
+      "price_text": "£899",
+      "saving_text": null,
+      "retailer_slug": "simba",
+      "before_sale_text": null,
+      "direct_link_only": false
+     },
+     {
+      "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly9pb24uYmVuc29uc2ZvcmJlZHMuY28udWsvdC90P2E9MjEyNzA4ODAyNSZhcz0yMTA4Mzg3NTk1JnQ9MiZ0az0xJmN1cGFfc2t1PVM4Njg2MDAwMDImZmlkPTMzMDImdXJsPWh0dHBzOi8vd3d3LmJlbnNvbnNmb3JiZWRzLmNvLnVrL3Byb2R1Y3RzL3NpbWJhLXNsZWVwLWh5YnJpZC1tYXR0cmVzcy9TODY4NjAwMDAyLw",
+      "best": false,
+      "price": 899.99,
+      "direct": false,
+      "logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff704b71c767e991f6289a4_bensons-for-beds-400x400.jpeg",
+      "retailer": "Bensons For Beds",
+      "price_text": "£899.99",
+      "saving_text": null,
+      "retailer_slug": "bensons-for-beds",
+      "before_sale_text": null,
+      "direct_link_only": false
+     }
+    ],
+    "width_cm": 120,
+    "length_cm": 190,
+    "size_name": "UK Small Double"
+   },
+   {
+    "best": false,
+    "size": "Double",
+    "slug": "simba-hybrid-mattress-uk-double",
+    "prices": [
+     {
+      "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL3BjbGljay5waHA_cD0zMTM1Mjc5ODI2NyZhPTgwNzgzOSZtPTE4Njc",
+      "best": true,
+      "price": 899.0,
+      "direct": false,
+      "logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/60057f813c9a4b3bcd48caa1_mattress-online-400x400.png",
+      "retailer": "Mattress Online",
+      "price_text": "£899",
+      "saving_text": null,
+      "retailer_slug": "mattress-online",
+      "before_sale_text": null,
+      "direct_link_only": false
+     },
+     {
+      "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL2NyZWFkLnBocD9hd2lubWlkPTY4NzgmYXdpbmFmZmlkPTgwNzgzOSZ1ZWQ9aHR0cHMlM0ElMkYlMkZzaW1iYXNsZWVwLmNvbSUyRnByb2R1Y3RzJTJGbWF0dHJlc3MlM0Z2YXJpYW50JTNEMzAzNjA4MTUyMDY0ODY",
+      "best": false,
+      "price": 899.0,
+      "direct": true,
+      "logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff4a3fca5f09f8591115ea4_simba-400x400.jpg",
+      "retailer": "Simba",
+      "price_text": "£899",
+      "saving_text": null,
+      "retailer_slug": "simba",
+      "before_sale_text": null,
+      "direct_link_only": false
+     },
+     {
+      "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly9pb24uYmVuc29uc2ZvcmJlZHMuY28udWsvdC90P2E9MjEyNzA4ODAyNSZhcz0yMTA4Mzg3NTk1JnQ9MiZ0az0xJmN1cGFfc2t1PVM4Njg2MDAwMDMmZmlkPTMzMDImdXJsPWh0dHBzOi8vd3d3LmJlbnNvbnNmb3JiZWRzLmNvLnVrL3Byb2R1Y3RzL3NpbWJhLXNsZWVwLWh5YnJpZC1tYXR0cmVzcy9TODY4NjAwMDAzLw",
+      "best": false,
+      "price": 899.99,
+      "direct": false,
+      "logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff704b71c767e991f6289a4_bensons-for-beds-400x400.jpeg",
+      "retailer": "Bensons For Beds",
+      "price_text": "£899.99",
+      "saving_text": null,
+      "retailer_slug": "bensons-for-beds",
+      "before_sale_text": null,
+      "direct_link_only": false
+     }
+    ],
+    "width_cm": 135,
+    "length_cm": 190,
+    "size_name": "UK Double"
+   },
+   {
+    "best": false,
+    "size": "King Size",
+    "slug": "simba-hybrid-mattress-uk-king",
+    "prices": [
+     {
+      "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL3BjbGljay5waHA_cD0zMTM1Mjc5ODI3MSZhPTgwNzgzOSZtPTE4Njc",
+      "best": true,
+      "price": 999.0,
+      "direct": false,
+      "logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/60057f813c9a4b3bcd48caa1_mattress-online-400x400.png",
+      "retailer": "Mattress Online",
+      "price_text": "£999",
+      "saving_text": null,
+      "retailer_slug": "mattress-online",
+      "before_sale_text": null,
+      "direct_link_only": false
+     },
+     {
+      "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL2NyZWFkLnBocD9hd2lubWlkPTY4NzgmYXdpbmFmZmlkPTgwNzgzOSZ1ZWQ9aHR0cHMlM0ElMkYlMkZzaW1iYXNsZWVwLmNvbSUyRnByb2R1Y3RzJTJGbWF0dHJlc3MlM0Z2YXJpYW50JTNEMzAzNjA4MTUyNzIwMjI",
+      "best": false,
+      "price": 999.0,
+      "direct": true,
+      "logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff4a3fca5f09f8591115ea4_simba-400x400.jpg",
+      "retailer": "Simba",
+      "price_text": "£999",
+      "saving_text": null,
+      "retailer_slug": "simba",
+      "before_sale_text": null,
+      "direct_link_only": false
+     },
+     {
+      "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly9pb24uYmVuc29uc2ZvcmJlZHMuY28udWsvdC90P2E9MjEyNzA4ODAyNSZhcz0yMTA4Mzg3NTk1JnQ9MiZ0az0xJmN1cGFfc2t1PVM4Njg2MDAwMDQmZmlkPTMzMDImdXJsPWh0dHBzOi8vd3d3LmJlbnNvbnNmb3JiZWRzLmNvLnVrL3Byb2R1Y3RzL3NpbWJhLXNsZWVwLWh5YnJpZC1tYXR0cmVzcy9TODY4NjAwMDA0Lw",
+      "best": false,
+      "price": 999.99,
+      "direct": false,
+      "logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff704b71c767e991f6289a4_bensons-for-beds-400x400.jpeg",
+      "retailer": "Bensons For Beds",
+      "price_text": "£999.99",
+      "saving_text": null,
+      "retailer_slug": "bensons-for-beds",
+      "before_sale_text": null,
+      "direct_link_only": false
+     }
+    ],
+    "width_cm": 150,
+    "length_cm": 200,
+    "size_name": "UK King"
+   },
+   {
+    "best": false,
+    "size": "Super King",
+    "slug": "simba-hybrid-mattress-uk-super-king",
+    "prices": [
+     {
+      "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL2NyZWFkLnBocD9hd2lubWlkPTY4NzgmYXdpbmFmZmlkPTgwNzgzOSZ1ZWQ9aHR0cHMlM0ElMkYlMkZzaW1iYXNsZWVwLmNvbSUyRnByb2R1Y3RzJTJGbWF0dHJlc3MlM0Z2YXJpYW50JTNEMzAzNjA4MTUzMDQ3OTA",
+      "best": true,
+      "price": 1099.0,
+      "direct": true,
+      "logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff4a3fca5f09f8591115ea4_simba-400x400.jpg",
+      "retailer": "Simba",
+      "price_text": "£1,099",
+      "saving_text": null,
+      "retailer_slug": "simba",
+      "before_sale_text": null,
+      "direct_link_only": false
+     },
+     {
+      "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL3BjbGljay5waHA_cD0zMTM1Mjc5ODI3NSZhPTgwNzgzOSZtPTE4Njc",
+      "best": false,
+      "price": 1099.0,
+      "direct": false,
+      "logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/60057f813c9a4b3bcd48caa1_mattress-online-400x400.png",
+      "retailer": "Mattress Online",
+      "price_text": "£1,099",
+      "saving_text": null,
+      "retailer_slug": "mattress-online",
+      "before_sale_text": null,
+      "direct_link_only": false
+     },
+     {
+      "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly9pb24uYmVuc29uc2ZvcmJlZHMuY28udWsvdC90P2E9MjEyNzA4ODAyNSZhcz0yMTA4Mzg3NTk1JnQ9MiZ0az0xJmN1cGFfc2t1PVM4Njg2MDAwMDUmZmlkPTMzMDImdXJsPWh0dHBzOi8vd3d3LmJlbnNvbnNmb3JiZWRzLmNvLnVrL3Byb2R1Y3RzL3NpbWJhLXNsZWVwLWh5YnJpZC1tYXR0cmVzcy9TODY4NjAwMDA1Lw",
+      "best": false,
+      "price": 1099.99,
+      "direct": false,
+      "logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff704b71c767e991f6289a4_bensons-for-beds-400x400.jpeg",
+      "retailer": "Bensons For Beds",
+      "price_text": "£1,099.99",
+      "saving_text": null,
+      "retailer_slug": "bensons-for-beds",
+      "before_sale_text": null,
+      "direct_link_only": false
+     }
+    ],
+    "width_cm": 180,
+    "length_cm": 200,
+    "size_name": "UK Super King"
+   },
+   {
+    "best": false,
+    "size": "EU Single",
+    "slug": "simba-hybrid-mattress-eu-single",
+    "prices": [
+     {
+      "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL2NyZWFkLnBocD9hd2lubWlkPTY4NzgmYXdpbmFmZmlkPTgwNzgzOSZ1ZWQ9aHR0cHMlM0ElMkYlMkZzaW1iYXNsZWVwLmNvbSUyRnByb2R1Y3RzJTJGbWF0dHJlc3MlM0Z2YXJpYW50JTNEMzAzNjA4MTU0MDMwOTQ",
+      "best": true,
+      "price": 699.0,
+      "direct": true,
+      "logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff4a3fca5f09f8591115ea4_simba-400x400.jpg",
+      "retailer": "Simba",
+      "price_text": "£699",
+      "saving_text": null,
+      "retailer_slug": "simba",
+      "before_sale_text": null,
+      "direct_link_only": false
+     }
+    ],
+    "width_cm": 90,
+    "length_cm": 200,
+    "size_name": "EU Single"
+   },
+   {
+    "best": false,
+    "size": "EU Double",
+    "slug": "simba-hybrid-mattress-eu-double",
+    "prices": [
+     {
+      "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL2NyZWFkLnBocD9hd2lubWlkPTY4NzgmYXdpbmFmZmlkPTgwNzgzOSZ1ZWQ9aHR0cHMlM0ElMkYlMkZzaW1iYXNsZWVwLmNvbSUyRnByb2R1Y3RzJTJGbWF0dHJlc3MlM0Z2YXJpYW50JTNEMzAzNjA4MTU0Njg2MzA",
+      "best": true,
+      "price": 999.0,
+      "direct": true,
+      "logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff4a3fca5f09f8591115ea4_simba-400x400.jpg",
+      "retailer": "Simba",
+      "price_text": "£999",
+      "saving_text": null,
+      "retailer_slug": "simba",
+      "before_sale_text": null,
+      "direct_link_only": false
+     }
+    ],
+    "width_cm": 140,
+    "length_cm": 200,
+    "size_name": "EU Double"
+   },
+   {
+    "best": false,
+    "size": "EU King",
+    "slug": "simba-hybrid-mattress-eu-king",
+    "prices": [
+     {
+      "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL2NyZWFkLnBocD9hd2lubWlkPTY4NzgmYXdpbmFmZmlkPTgwNzgzOSZ1ZWQ9aHR0cHMlM0ElMkYlMkZzaW1iYXNsZWVwLmNvbSUyRnByb2R1Y3RzJTJGbWF0dHJlc3MlM0Z2YXJpYW50JTNEMzAzNjA4MTU1MDEzOTg",
+      "best": true,
+      "price": 1099.0,
+      "direct": true,
+      "logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff4a3fca5f09f8591115ea4_simba-400x400.jpg",
+      "retailer": "Simba",
+      "price_text": "£1,099",
+      "saving_text": null,
+      "retailer_slug": "simba",
+      "before_sale_text": null,
+      "direct_link_only": false
+     }
+    ],
+    "width_cm": 160,
+    "length_cm": 200,
+    "size_name": "EU King"
+   }
+  ],
+  "brand_cards": [
+   {
+    "name": "Simba Premium Seven-Zoned Foam Mattress",
+    "size": "Single",
+    "slug": "simba-premium-seven-zoned-foam-mattress",
+    "brand": "Simba",
+    "offers": [
+     {
+      "best": true,
+      "direct": true,
+      "retailer": "Simba",
+      "price_text": "£279",
+      "before_sale_text": null
+     }
+    ],
+    "on_sale": false,
+    "depth_cm": null,
+    "firmness": null,
+    "image_alt": null,
+    "image_url": "https://cdn.shopify.com/s/files/1/1059/4836/products/simbapremz2.jpg?v=1582113322&width=500",
+    "best_price": 279.0,
+    "saving_text": null,
+    "trial_nights": 200,
+    "variant_slug": "simba-premium-seven-zoned-foam-mattress-uk-single",
+    "mattress_type": "Foam",
+    "brand_logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff4a3fca5f09f8591115ea4_simba-400x400.jpg",
+    "retailer_count": 1,
+    "direct_price_text": null
+   },
+   {
+    "name": "Simba Hybrid 1500 Pocket Kids Bunk Mattress",
+    "size": "Single",
+    "slug": "simba-hybrid-1500-pocket-kids-bunk-mattress",
+    "brand": "Simba",
+    "offers": [
+     {
+      "best": true,
+      "direct": false,
+      "retailer": "Mattress Online",
+      "price_text": "£399",
+      "before_sale_text": null
+     }
+    ],
+    "on_sale": false,
+    "depth_cm": 16,
+    "firmness": "Medium Firm",
+    "image_alt": null,
+    "image_url": "https://cdn.mattressonline.co.uk/content/products/full/simba-kids-mattress-new-image-2024-lifestyle-shot.jpg",
+    "best_price": 399.0,
+    "saving_text": null,
+    "trial_nights": 100,
+    "variant_slug": "simba-hybrid-1500-pocket-kids-bunk-mattress-uk-single",
+    "mattress_type": "Hybrid",
+    "brand_logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff4a3fca5f09f8591115ea4_simba-400x400.jpg",
+    "retailer_count": 1,
+    "direct_price_text": null
+   },
+   {
+    "name": "Simba Hybrid Essential Mattress",
+    "size": "Single",
+    "slug": "simba-hybrid-essential-mattress",
+    "brand": "Simba",
+    "offers": [
+     {
+      "best": true,
+      "direct": true,
+      "retailer": "Simba",
+      "price_text": "£549",
+      "before_sale_text": null
+     },
+     {
+      "best": false,
+      "direct": false,
+      "retailer": "Mattress Online",
+      "price_text": "£549",
+      "before_sale_text": null
+     },
+     {
+      "best": false,
+      "direct": false,
+      "retailer": "Bensons For Beds",
+      "price_text": "£549.99",
+      "before_sale_text": null
+     }
+    ],
+    "on_sale": false,
+    "depth_cm": 20,
+    "firmness": "Medium Firm",
+    "image_alt": "Image of Simba Hybrid Essential Mattress",
+    "image_url": "https://images.mattressunboxed.co.uk/mattresses/simba/f5da69f04fe8cde02343.webp",
+    "best_price": 549.0,
+    "saving_text": null,
+    "trial_nights": null,
+    "variant_slug": "simba-hybrid-essential-mattress-uk-single",
+    "mattress_type": "Hybrid",
+    "brand_logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff4a3fca5f09f8591115ea4_simba-400x400.jpg",
+    "retailer_count": 3,
+    "direct_price_text": null
+   },
+   {
+    "name": "Simba Hybrid Pro Core Mattress",
+    "size": "Single",
+    "slug": "simba-hybrid-pro-core-mattress",
+    "brand": "Simba",
+    "offers": [
+     {
+      "best": true,
+      "direct": true,
+      "retailer": "Simba",
+      "price_text": "£561.75",
+      "before_sale_text": "£749"
+     }
+    ],
+    "on_sale": true,
+    "depth_cm": 28,
+    "firmness": "Medium Firm",
+    "image_alt": null,
+    "image_url": "https://cdn.shopify.com/s/files/1/1059/4836/files/Pro_Core_Gallery_1.png?v=1792154141&width=500",
+    "best_price": 561.75,
+    "saving_text": "Save £187.25",
+    "trial_nights": 200,
+    "variant_slug": "simba-hybrid-pro-core-mattress-uk-single",
+    "mattress_type": "Hybrid",
+    "brand_logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff4a3fca5f09f8591115ea4_simba-400x400.jpg",
+    "retailer_count": 1,
+    "direct_price_text": null
+   }
+  ],
+  "similar_cards": [
+   {
+    "name": "Emma Helix Hybrid Deluxe Mattress",
+    "size": "Single",
+    "slug": "emma-helix-hybrid-deluxe-mattress",
+    "brand": "Emma",
+    "offers": [
+     {
+      "best": true,
+      "direct": false,
+      "retailer": "Furniture Village",
+      "price_text": "£699",
+      "before_sale_text": null
+     },
+     {
+      "best": false,
+      "direct": false,
+      "retailer": "Mattress Online",
+      "price_text": "£799",
+      "before_sale_text": "£1,079"
+     }
+    ],
+    "on_sale": false,
+    "depth_cm": 27,
+    "firmness": "Medium Soft",
+    "image_alt": null,
+    "image_url": "https://media.furniturevillage.co.uk/i/fv/PRODZFRSP000000000062246_helix-hybrid-deluxe_mattress_3ft?$large$",
+    "best_price": 699.0,
+    "saving_text": null,
+    "trial_nights": 200,
+    "variant_slug": "emma-helix-hybrid-deluxe-mattress-uk-single",
+    "mattress_type": "Hybrid",
+    "brand_logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff716a19bcaab36ac33f04a_emma-400x400.png",
+    "retailer_count": 2,
+    "direct_price_text": null
+   },
+   {
+    "name": "Hyde & Sleep Hybrid Lime Mattress",
+    "size": "Single",
+    "slug": "hyde-sleep-hybrid-lime-mattress",
+    "brand": "Hyde & Sleep",
+    "offers": [
+     {
+      "best": true,
+      "direct": false,
+      "retailer": "Dreams",
+      "price_text": "£699",
+      "before_sale_text": null
+     }
+    ],
+    "on_sale": false,
+    "depth_cm": null,
+    "firmness": "Medium",
+    "image_alt": null,
+    "image_url": "https://img.dreams.co.uk/i/dreams/135-01825_cut-out_01_hyde-sleep-lime?.jpg",
+    "best_price": 699.0,
+    "saving_text": null,
+    "trial_nights": 100,
+    "variant_slug": "hyde-sleep-hybrid-lime-mattress-uk-single",
+    "mattress_type": "Hybrid",
+    "brand_logo_url": "https://uploads-ssl.webflow.com/5db6ec436711da5d3cff367e/5ff70e016fb00b43027582cf_hyde-and-sleep-400x400.png",
+    "retailer_count": 1,
+    "direct_price_text": null
+   },
+   {
+    "name": "Hyde & Sleep Lime Hybrid Serene Foam Mattress",
+    "size": "Single",
+    "slug": "hyde-sleep-lime-hybrid-serene-foam-mattress",
+    "brand": "Hyde & Sleep",
+    "offers": [
+     {
+      "best": true,
+      "direct": false,
+      "retailer": "Dreams",
+      "price_text": "£699",
+      "before_sale_text": null
+     }
+    ],
+    "on_sale": false,
+    "depth_cm": 27,
+    "firmness": "Medium",
+    "image_alt": null,
+    "image_url": "https://img.dreams.co.uk/i/dreams/135-01825_cut-out_01_hyde-sleep-lime?.jpg",
+    "best_price": 699.0,
+    "saving_text": null,
+    "trial_nights": 100,
+    "variant_slug": "hyde-sleep-lime-hybrid-serene-foam-mattress-uk-single",
+    "mattress_type": "Hybrid",
+    "brand_logo_url": "https://uploads-ssl.webflow.com/5db6ec436711da5d3cff367e/5ff70e016fb00b43027582cf_hyde-and-sleep-400x400.png",
+    "retailer_count": 1,
+    "direct_price_text": null
+   },
+   {
+    "name": "Mlily Hybrid Gel Firm Mattress",
+    "size": "Double",
+    "slug": "mlily-hybrid-gel-firm-mattress",
+    "brand": "Mlily",
+    "offers": [
+     {
+      "best": true,
+      "direct": false,
+      "retailer": "Furniture Village",
+      "price_text": "£699",
+      "before_sale_text": null
+     }
+    ],
+    "on_sale": false,
+    "depth_cm": 25,
+    "firmness": "Firm",
+    "image_alt": null,
+    "image_url": "https://media.furniturevillage.co.uk/i/fv/PRODZFRSP000000000073491_hybrid-gel-firm_mattress_4ft6?$large$",
+    "best_price": 699.0,
+    "saving_text": null,
+    "trial_nights": null,
+    "variant_slug": "mlily-hybrid-gel-firm-mattress-uk-double",
+    "mattress_type": "Hybrid",
+    "brand_logo_url": null,
+    "retailer_count": 1,
+    "direct_price_text": null
+   }
+  ]
+ }
+]

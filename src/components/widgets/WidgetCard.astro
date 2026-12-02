@@ -1,0 +1,28 @@
+---
+// Widget card (Figma "Firmness", "Feel profile", "Cost per night"): white card with a light blue
+// edge. Eyebrow, question, one-line answer, the widget itself, then a divider and a note.
+interface Props { eyebrow: string; title: string; intro?: string; note?: string; id?: string }
+const { eyebrow, title, intro, note, id } = Astro.props;
+---
+<section class="widget" id={id}>
+  <div class="widget__head">
+    <p class="p-sm">{eyebrow}</p>
+    <h3 class="widget__title">{title}</h3>
+    {intro && <p>{intro}</p>}
+  </div>
+  <div class="widget__body"><slot /></div>
+  {note && (
+    <div class="widget__foot">
+      <p class="p-sm">{note}</p>
+    </div>
+  )}
+</section>
+<style>
+  .widget { display: flex; flex-direction: column; gap: 1.5rem; padding: 2rem; border: 1px solid var(--color-light-blue); border-radius: var(--radius-card); background: var(--color-white); }
+  .widget__head { display: flex; flex-direction: column; gap: 0.5rem; }
+  .widget__head p, .widget__foot p { margin: 0; }
+  .widget__title { margin: 0; font-size: var(--p-lg-size); line-height: var(--lh-body); font-weight: var(--weight-semibold); letter-spacing: 0; }
+  .widget__foot { display: flex; flex-direction: column; gap: 1rem; color: var(--color-slate-grey); }
+  .widget__foot::before { content: ''; height: 1px; background: var(--color-extra-light-grey); }
+  @media (max-width: 767px) { .widget { padding: 1rem; } }
+</style>

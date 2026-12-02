@@ -51,6 +51,23 @@ check(nope.status === 404, 'unknown size page returns 404');
 const old = await get('/mattresses/leesa-premium-foam-mattress-uk-single');
 check(old.status === 301 && old.headers.get('location') === '/mattresses', 'retired size page redirects by its rule');
 
+// Model page (real Supabase data)
+const mp = await get('/mattress/simba-hybrid-mattress');
+const mpHtml = await mp.text();
+check(mp.status === 200, `model page returns 200 (${mp.status}${mp.status !== 200 ? ': ' + mpHtml.slice(0, 200) : ''})`);
+check((mpHtml.match(/<h1[\s>]/g) || []).length === 1 && /<h1[^>]*>Simba Hybrid Mattress<\/h1>/.test(mpHtml), 'model page has one H1, the mattress name');
+check(/<title>Simba Hybrid Mattress: Prices &amp; Features<\/title>/.test(mpHtml), 'model page title follows the Webflow pattern');
+check(/name="description" content="See Simba Hybrid Mattress latest prices, key features, best retailers and available sizes\."/.test(mpHtml), 'model page description follows the Webflow pattern');
+check(/"@type":"Product"/.test(mpHtml) && /"@type":"AggregateOffer"/.test(mpHtml) && /"@type":"BreadcrumbList"/.test(mpHtml), 'model page has Product, AggregateOffer and BreadcrumbList schema');
+check(/href="https:\/\/go\.mattressunboxed\.co\.uk\/r\/[^"]+"[^>]*rel="sponsored noopener"/.test(mpHtml), 'model page buy links are go links with rel=sponsored');
+check((mpHtml.match(/role="tabpanel"/g) || []).length >= 2, 'model page has a price panel for each size');
+check(/How firm does it feel\?/.test(mpHtml) && /typically feels/.test(mpHtml) && /really cost\?/.test(mpHtml), 'model page has the firmness, feel and cost-per-night widgets');
+check(/Other mattresses from Simba/.test(mpHtml) && /Similar mattresses to the Simba Hybrid Mattress/.test(mpHtml), 'model page has brand and similar mattress cards');
+check(!/(cdn\.prod\.website-files\.com|uploads-ssl\.webflow\.com)\//.test(mpHtml), 'model page loads nothing from Webflow');
+check(!/FAQPage/.test(mpHtml), 'model page has no FAQPage schema');
+const mnope = await get('/mattress/this-mattress-does-not-exist');
+check(mnope.status === 404, 'unknown model page returns 404');
+
 // Redirects (rules from Supabase; fire only where the page doesn't exist)
 const r1 = await get('/glossary/firm?utm_source=test');
 check(r1.status === 301 && r1.headers.get('location') === '/firmness/firm?utm_source=test', 'redirect rule fires, keeping the query');

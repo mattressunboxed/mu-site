@@ -1,0 +1,337 @@
+---
+// Model page: /mattress/[slug]. Layout from Figma "Model page / Desktop" (18:5704) and "/ Mobile"
+// (23:6856); content, headings and SEO tags as the live Webflow template. Reuses the size page's
+// components; the firmness, feel and cost-per-night widgets are rendered on the server.
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/product/Breadcrumbs.astro';
+import Gallery from '../../components/product/Gallery.astro';
+import HeroPrice from '../../components/product/HeroPrice.astro';
+import BuyBox from '../../components/product/BuyBox.astro';
+import SizeTiles from '../../components/product/SizeTiles.astro';
+import Accordion from '../../components/product/Accordion.astro';
+import Panel from '../../components/product/Panel.astro';
+import ListingCard from '../../components/product/ListingCard.astro';
+import PriceSwitcher from '../../components/product/PriceSwitcher.astro';
+import ComparisonCard from '../../components/product/ComparisonCard.astro';
+import MobilePriceBar from '../../components/product/MobilePriceBar.astro';
+import FirmnessScale from '../../components/widgets/FirmnessScale.astro';
+import FeelProfile from '../../components/widgets/FeelProfile.astro';
+import CostPerNight from '../../components/widgets/CostPerNight.astro';
+import Icon from '../../components/Icon.astro';
+import { getModel } from '../../lib/data/model';
+import type { SizeLink } from '../../lib/data/variant';
+import { SupabaseError } from '../../lib/supabase';
+import { modelSchema } from '../../lib/seo/model-schema';
+import { asset, assetsInHtml } from '../../lib/assets';
+import { cleanHtml, richOrText } from '../../lib/format';
+
+const slug = Astro.params.slug ?? '';
+let m;
+try {
+  m = await getModel(slug);
+} catch (e) {
+  if (e instanceof SupabaseError) {
+    return new Response('Prices are being refreshed. Please try again in a minute.', { status: 503, headers: { 'Retry-After': '60', 'Content-Type': 'text/plain; charset=utf-8' } });
+  }
+  throw e;
+}
+if (!m) return new Response('Not found', { status: 404, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+
+const name = m.name;
+const short = m.short_name || name.replace(/\s+mattress$/i, '');
+const title = `${name}: Prices & Features`;
+const description = `See ${name} latest prices, key features, best retailers and available sizes.`;
+const image = asset(m.image_url) ?? undefined;
+
+const gallery = (m.gallery.length ? m.gallery.map((g) => g.url) : [m.image_url])
+  .filter((u): u is string => Boolean(u))
+  .map((url) => ({ url, alt: m.image_alt || name }));
+const available = m.is_available && Boolean(m.from_price_text);
+const bestIsDirect = Boolean(m.brand.slug && m.best_retailer_slug === m.brand.slug);
+const sizeNote = m.best_price_size_short_name ? `Size: ${m.best_price_size_short_name}.` : '';
+const availableNote = m.best_retailer_name
+  ? `${sizeNote} Available at <a href="/retailers/${m.best_retailer_slug}">${m.best_retailer_name}</a>`.trim()
+  : sizeNote;
+// Size tiles link to each size page; on the model page no size is "current".
+const tiles: SizeLink[] = m.sizes.map((s) => ({ ...s, size_name: s.size, last_price_label: null, current: false }));
+const sizeCount = m.price_sizes.length;
+
+const positions = m.sleeping_positions.map((p) => `<a href="/sleeping-positions/${p.slug}">${p.name}</a>`).join(', ');
+const specs: [string, string][] = [
+  ['Firmness', m.firmness?.name ?? m.firmness_text ?? ''],
+  ['Type', m.mattress_type ? `<a href="/mattress-type/${m.mattress_type.slug}">${m.mattress_type.name}</a>` : ''],
+  ['Depth (cm)', m.depth_cm ? String(m.depth_cm) : ''],
+  ['Number of Layers', m.layers_count ? String(m.layers_count) : ''],
+  ['Trial Period (nights)', m.trial_nights ? String(m.trial_nights) : ''],
+  ['Warranty (years)', m.guarantee_years ? String(m.guarantee_years) : ''],
+  ['Price Range', m.price_range_text ?? ''],
+  ['Best Sleeping Position(s)', positions],
+  ['Certifications', m.certifications_display ?? ''],
+];
+const highlights = cleanHtml(m.hero_highlights);
+const assessment = richOrText(m.assessment_basis);
+const why = assetsInHtml(richOrText(m.why_choose_summary));
+const layers = assetsInHtml(richOrText(m.layer_details));
+const bestFor = assetsInHtml(richOrText(m.best_for));
+const notFor = assetsInHtml(richOrText(m.not_right_for));
+---
+<Base title={title} description={description} image={image} schema={modelSchema(m)}>
+  <div class="container product">
+    <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Mattresses', href: '/mattresses' }, { name }]} />
+
+    <section class="hero">
+      <div class="hero__media"><Gallery images={gallery} /></div>
+      <div class="hero__content">
+        <div class="hero__title">
+          {m.brand.name && <a class="eyebrow brand" href={`/brands/${m.brand.slug}`}>{m.brand.name}</a>}
+          <h1>{name}</h1>
+        </div>
+        {m.hero_intro && <p class="intro">{m.hero_intro}</p>}
+        {highlights && <div class="ticks p-sm" set:html={highlights} />}
+
+        {available ? (
+          <>
+            <HeroPrice price={m.from_price_text} beforeSale={m.from_price_before_sale_text} saving={m.from_price_saving_text} onSale={m.on_sale} note={availableNote} />
+            <BuyBox retailer={m.best_retailer_name} logo={m.best_retailer_logo_url} buyUrl={m.buy_url} brand={m.brand.name} directUrl={m.direct_url} mattress={name} bestIsDirect={bestIsDirect} />
+          </>
+        ) : (
+          <div class="gone">
+            {m.last_price_label && <p class="p-sm semibold">{m.last_price_label}</p>}
+            <p class="p-sm">This mattress has been discontinued.</p>
+            {m.similar_cards.length > 0 && <a class="btn btn--secondary" href="#similar">View similar mattresses</a>}
+          </div>
+        )}
+
+        <SizeTiles sizes={tiles} />
+        {sizeCount > 0 && <a class="p-sm all-sizes" href="#prices-sizes">View all sizes &amp; retailers</a>}
+      </div>
+    </section>
+
+    <div class="body">
+      <div class="content">
+        <section class="block" id="overview">
+          <h2>{short} overview</h2>
+          {m.short_summary && <p class="summary">{m.short_summary}</p>}
+          <div class="accordions">
+            <Accordion title="Mattress specifications">
+              <h2 class="sub">{short} specs</h2>
+              <table class="specs p-sm">
+                {specs.filter(([, val]) => val).map(([k, val]) => (
+                  <tr><th scope="row">{k}</th><td set:html={val} /></tr>
+                ))}
+              </table>
+              {assessment && <div class="rich p-sm grey basis" set:html={assessment} />}
+            </Accordion>
+            {why && (
+              <Accordion title="Why should you choose this mattress?">
+                <h2 class="sub">Why should you choose the {name}?</h2>
+                <div class="rich p-sm" set:html={why} />
+              </Accordion>
+            )}
+            {layers && (
+              <Accordion title="Key features & layer details">
+                <div class="rich p-sm" set:html={layers} />
+              </Accordion>
+            )}
+            {(bestFor || notFor) && (
+              <Accordion title="Best suited for?">
+                <h2 class="sub">Who is the {name} best suited for?</h2>
+                {bestFor && (
+                  <>
+                    <h3 class="sub3">The {short} is best suited for:</h3>
+                    <div class="rich p-sm" set:html={bestFor} />
+                  </>
+                )}
+                {notFor && (
+                  <>
+                    <h3 class="sub3">The {short} is not suited for:</h3>
+                    <div class="rich p-sm" set:html={notFor} />
+                  </>
+                )}
+              </Accordion>
+            )}
+          </div>
+        </section>
+
+        {m.previous_models.length > 0 && (
+          <section class="block" id="previous-prices">
+            <div class="block__head">
+              <h2>Save on an earlier or ex-display model</h2>
+              <p>Some retailers still sell the earlier version of this mattress, or ex-display and returned stock at a lower price. These are the sizes where it costs less than the current model's best price.</p>
+            </div>
+            <ul class="prev">
+              {m.previous_models.map((p) => (
+                <li class="prev__row">
+                  <span class="prev__info">
+                    <span class="pill">{p.saving_text}</span>
+                    {p.label && <span class="p-xs medium grey">{p.label}</span>}
+                    <span class="p-sm semibold">{short} {p.size}</span>
+                  </span>
+                  <span class="prev__buy">
+                    <span class="prev__price">
+                      <span class="p-lg-regular">{p.price_text}</span>
+                      {p.retailer && <span class="p-xs grey">At {p.retailer}</span>}
+                    </span>
+                    <a class="btn btn--primary btn--sm" href={p.url} target="_blank" rel="sponsored noopener" data-retailer={p.retailer} data-mattress={`${name} ${p.size} (previous model)`}>Get deal</a>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {sizeCount > 0 && (
+          <section class="block" id="prices-sizes">
+            <div class="block__head">
+              <h2>Prices and sizes for the {name}</h2>
+              <p>The {name} is available in <strong>{sizeCount}</strong> size{sizeCount === 1 ? '' : 's'}. Choose a size to see the latest prices and where to buy.</p>
+            </div>
+            <PriceSwitcher sizes={m.price_sizes} mattress={name} />
+            {m.prices_checked_label && <p class="checked p-sm"><Icon name="calendar" /> Prices last checked: {m.prices_checked_label}</p>}
+          </section>
+        )}
+
+        <div class="widgets">
+          <FirmnessScale name={name} firmness={m.firmness?.name} />
+          <FeelProfile name={name} type={m.mattress_type?.name} />
+          {available && <CostPerNight name={name} price={m.from_price} guaranteeYears={m.guarantee_years} />}
+        </div>
+
+        <section class="block" id="comparisons">
+          <div class="block__head">
+            <h2>How does the {short} compare to other mattresses on the market?</h2>
+            <p>Select a comparison article below or choose to compare this mattress side by side with up to 2 other mattresses.</p>
+            <a class="p-sm link" href={`/comparisons/compare?m=${m.slug}`}>Compare side by side</a>
+          </div>
+          {m.comparisons.length > 0 && (
+            <div class="cmp-grid">
+              {m.comparisons.map((c) => <ComparisonCard item={c} />)}
+            </div>
+          )}
+        </section>
+
+        {m.brand_cards.length > 0 && m.brand.name && (
+          <section class="block" id="more-from-brand">
+            <div class="block__head">
+              <h2>Other mattresses from {m.brand.name}</h2>
+              <p>More from the same brand, each with the best price we can find.</p>
+            </div>
+            <div class="cards">
+              {m.brand_cards.map((card) => <ListingCard card={card} link="model" />)}
+            </div>
+            <a class="p-sm link" href={`/brands/${m.brand.slug}`}>View all {m.brand.name} mattresses</a>
+          </section>
+        )}
+
+        {m.similar_cards.length > 0 && (
+          <section class="block" id="similar">
+            <div class="block__head">
+              <h2>Similar mattresses to the {name}</h2>
+              <p>Before you make a decision on the {short} we've handpicked a selection of similar mattresses based on specifications and price.</p>
+            </div>
+            <div class="cards">
+              {m.similar_cards.map((card) => <ListingCard card={card} link="model" />)}
+            </div>
+          </section>
+        )}
+
+        <Panel title="Did you know?" tone="peach" compact>
+          <p>On Mattress Unboxed we have over 1,000 different mattresses to suit all types of sleepers. View <a href="/mattresses">all mattresses</a>.</p>
+        </Panel>
+
+        {m.faqs.length > 0 && (
+          <Accordion title="FAQs" id="faqs">
+            <h2 class="sub">Frequently asked questions from customers about the {short}</h2>
+            <div class="faqs">
+              {m.faqs.map((f) => (
+                <div class="faq">
+                  <h3 class="faq__q">{f.q}</h3>
+                  <div class="rich p-sm" set:html={assetsInHtml(richOrText(f.a))} />
+                </div>
+              ))}
+            </div>
+            <p class="p-sm ask">Couldn't find an answer to your question? <a href="/contact-us">Send us a message</a></p>
+          </Accordion>
+        )}
+      </div>
+
+      {available && (
+        <aside class="sidebar" aria-label="Price summary">
+          <div class="sidebar__inner">
+            <p class="eyebrow grey">Best price</p>
+            <HeroPrice price={m.from_price_text} beforeSale={m.from_price_before_sale_text} saving={m.from_price_saving_text} onSale={m.on_sale} note={availableNote} />
+            <BuyBox retailer={m.best_retailer_name} logo={m.best_retailer_logo_url} buyUrl={m.buy_url} brand={m.brand.name} directUrl={m.direct_url} mattress={name} bestIsDirect={bestIsDirect} />
+          </div>
+        </aside>
+      )}
+    </div>
+  </div>
+  {available && m.buy_url && <MobilePriceBar price={m.from_price_text!} retailer={m.best_retailer_name} logo={m.best_retailer_logo_url} url={m.buy_url} mattress={name} />}
+</Base>
+
+<style>
+  .product { display: flex; flex-direction: column; gap: 1rem; padding-top: 1rem; padding-bottom: 6rem; }
+  .hero { display: grid; grid-template-columns: minmax(0, 809fr) minmax(0, 521fr); gap: 3.25rem; align-items: start; }
+  .hero__content { display: flex; flex-direction: column; gap: 1rem; }
+  .hero__title { display: flex; flex-direction: column; gap: 0.25rem; }
+  .hero__title h1 { margin: 0; }
+  .brand { text-transform: uppercase; color: var(--color-slate-grey); text-decoration: none; }
+  .intro { margin: 0; }
+  .ticks :global(ul) { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.375rem; }
+  .ticks :global(li) { position: relative; padding-left: 1.75rem; min-height: 1.25rem; }
+  .ticks :global(li)::before { content: ''; position: absolute; left: 0; top: 0; width: 1.25rem; height: 1.25rem; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%23027a48' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M33.65 12.17A17 17 0 1 0 39.24 22.05' stroke-width='3'/%3E%3Cpath d='M15 25.5 21 31.5 42.3 11.8' stroke-width='3.45'/%3E%3C/svg%3E") no-repeat 0 0 / 100% 100%; }
+  .gone { display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; padding: 1rem 1.25rem; border-radius: var(--radius-card); background: var(--color-off-white); }
+  .gone p { margin: 0; }
+  .all-sizes, .link { align-self: flex-start; text-decoration: underline; }
+
+  .body { display: grid; grid-template-columns: minmax(0, 809fr) minmax(0, 521fr); gap: 3.25rem; padding-top: 4rem; align-items: start; }
+  .content { display: flex; flex-direction: column; gap: 3.5rem; min-width: 0; }
+  .block { display: flex; flex-direction: column; gap: 1rem; }
+  .block > h2, .block__head h2 { margin: 0; }
+  .block__head { display: flex; flex-direction: column; gap: 0.5rem; }
+  .block__head p { margin: 0; }
+  .summary { margin: 0; }
+  .checked { display: flex; align-items: center; gap: 0.375rem; margin: 0; }
+  .grey { color: var(--color-slate-grey); }
+
+  .accordions { display: flex; flex-direction: column; }
+  .sub { margin: 0 0 1rem; font-size: var(--p-body-size); font-weight: var(--weight-semibold); letter-spacing: 0; }
+  .sub3 { margin: 1.25rem 0 0.5rem; font-size: var(--p-sm-size); font-weight: var(--weight-semibold); letter-spacing: 0; }
+  .sub + .sub3 { margin-top: 0; }
+  .specs { width: 100%; border-collapse: collapse; }
+  .specs th, .specs td { padding: 0.625rem 0; border-bottom: 1px solid var(--color-extra-light-grey); text-align: left; vertical-align: top; }
+  .specs th { width: 40%; font-weight: var(--weight-semibold); }
+  .basis { margin-top: 1rem; }
+  .rich :global(p) { margin: 0 0 0.75rem; }
+  .rich :global(p:last-child) { margin-bottom: 0; }
+  .rich :global(ul) { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; }
+  .rich :global(a), .specs :global(a) { text-decoration: underline; }
+
+  .prev { display: flex; flex-direction: column; gap: 0.5rem; list-style: none; margin: 0; padding: 0; }
+  .prev__row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem; border: 1px solid var(--color-extra-light-grey); border-radius: var(--radius-card); }
+  .prev__info { display: flex; flex-direction: column; align-items: flex-start; gap: 0.25rem; min-width: 0; }
+  .prev__buy { display: flex; align-items: center; gap: 1rem; }
+  .prev__price { display: flex; flex-direction: column; align-items: flex-end; }
+  .pill { padding: 0.125rem 0.375rem; border-radius: var(--radius-button); background: var(--color-best-price); color: var(--color-white); font-size: var(--p-xs-size); font-weight: var(--weight-medium); }
+
+  .widgets { display: flex; flex-direction: column; gap: 1.5rem; }
+  .cmp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 1.5rem; }
+  .faqs { display: flex; flex-direction: column; gap: 1.25rem; }
+  .faq__q { margin: 0 0 0.25rem; font-size: var(--p-body-size); font-weight: var(--weight-semibold); letter-spacing: 0; }
+  .ask { margin: 1.5rem 0 0; }
+  .ask a { text-decoration: underline; }
+
+  .sidebar__inner { position: sticky; top: 6rem; display: flex; flex-direction: column; gap: 1rem; }
+  .sidebar__inner > .eyebrow { margin: 0 0 -0.75rem; }
+
+  @media (max-width: 991px) {
+    .hero, .body { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+    .sidebar { display: none; }
+  }
+  @media (max-width: 767px) {
+    .body { padding-top: 2rem; }
+    .content { gap: 2.5rem; }
+    .cards, .cmp-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

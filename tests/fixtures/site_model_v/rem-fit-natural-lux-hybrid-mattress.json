@@ -1,0 +1,598 @@
+[
+ {
+  "id": "91e268d5-ad0d-4df8-9b9f-5153e4e280b2",
+  "slug": "rem-fit-natural-lux-hybrid-mattress",
+  "name": "Rem-Fit Natural Lux Hybrid Mattress",
+  "short_name": "Rem-Fit Natural Lux Hybrid",
+  "brand": {
+   "name": "Rem-Fit",
+   "slug": "rem-fit",
+   "logo_alt": "Rem-Fit logo",
+   "logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff70ac1bac2d59dc950cca2_rem-fit-400x400.jpg"
+  },
+  "mattress_type": {
+   "name": "Hybrid",
+   "slug": "hybrid"
+  },
+  "firmness": {
+   "name": "Medium Firm",
+   "slug": "medium-firm",
+   "order": 5
+  },
+  "firmness_text": "Medium Firm",
+  "depth_cm": 28,
+  "layers_count": 2,
+  "short_summary": "Rem-Fit describes the Natural Lux Hybrid as a med-firm tension (7/10), so it suits most sleepers, although lightweight side sleepers may find it a little too firm. At 28cm deep it has a reassuringly substantial feel. You also get a 100-night trial and a 15-year guarantee from Rem-Fit, which gives you plenty of room to change your mind.",
+  "hero_intro": "The Rem-Fit Natural Lux Hybrid pairs Hampshire wool comfort layers with 1000 full-height pocket springs, which means a naturally breathable surface over responsive, zoned support.",
+  "hero_highlights": "<ul><li>Hampshire wool keeps you cool</li><li>Zoned support where you need it</li><li>100-night trial &amp; 15-year guarantee</li></ul>",
+  "why_choose_summary": "If you're a hot sleeper, the Hampshire wool is the headline here: it's naturally cooling, moisture-wicking and hypoallergenic, which means less of that clammy feeling foam-heavy mattresses can cause. The 1000 full-height pocket springs are zoned, so different areas of your body get support where they need it, and the springs respond individually to movement. Rem-Fit sells it directly with free next-day delivery, old mattress removal available at checkout, a 100-night trial and a 15-year guarantee, which is longer than many brands offer. Yes, the starting price isn't cheap, but the natural materials and generous aftercare terms go some way to justifying it. It also picked up an Expert Reviews 'Best Mattress 2026' award.",
+  "best_for": "<p><strong>Warm sleepers</strong><br>The Hampshire wool top layer is naturally cooling and moisture-wicking, which means a fresher, drier surface than foam-heavy mattresses that can feel clammy overnight.</p><p><strong>Couples</strong><br>Each of the 1000 full-height pocket springs moves independently, so you should feel less disturbance when your partner shifts position during the night.</p><p><strong>Allergy sufferers</strong><br>Hampshire wool is described as hypoallergenic, which makes the top of this mattress a sensible choice if you want a natural, low-irritant sleeping surface.</p><p><strong>Back sleepers</strong><br>Zoned pocket springs give firmer support where your body carries more weight, and the med-firm 7/10 tension keeps you supported without feeling harsh.</p><p><strong>Eco-conscious buyers</strong><br>Natural Hampshire wool forms the comfort layers, so you get a mattress built around a natural material rather than relying mainly on foam.</p>",
+  "not_right_for": "At a med-firm 7/10 tension, this isn't the best pick if you're a lightweight side sleeper who needs a softer surface to relieve pressure at the shoulder and hip. And if you prefer the slow, cradling sink of memory foam, the springy, breathable feel here will seem quite different.",
+  "layer_details": "<p><strong>Hampshire wool comfort layers</strong><br>Hampshire wool sits at the top, and it's naturally cooling, moisture-wicking and hypoallergenic. In practice that means a fresher, drier sleeping surface, particularly welcome if you tend to overheat at night.</p><p><strong>Pocket springs</strong><br>Beneath the wool are 1000 full-height pocket springs, zoned to give firmer support where your body carries more weight. Because each spring moves independently, you should feel less disturbance when a partner shifts position.</p><p><em>Layer details from rem-fit.co.uk product page, September 2026.</em></p>",
+  "assessment_basis": "<p>Assessed from Rem-Fit's published specification for this mattress, captured September 2026, and from regular price comparison across our UK retail partners.</p>",
+  "mu_score": null,
+  "comfort_score": null,
+  "support_score": null,
+  "cooling_score": null,
+  "value_score": null,
+  "trial_nights": 100,
+  "guarantee_years": 15,
+  "certifications_display": null,
+  "image_url": "https://images.mattressunboxed.co.uk/mattresses/rem-fit/997942e60e2c5e715292.webp",
+  "image_alt": null,
+  "updated_at": "2026-12-02T18:13:31.009441+00:00",
+  "is_available": true,
+  "from_price": 629.99,
+  "from_price_text": "£629.99",
+  "from_price_before_sale_text": "£699.99",
+  "from_price_saving_text": "Save £70",
+  "on_sale": true,
+  "sale_sizes_text": "All sizes on sale",
+  "more_sizes_text": "View all 7 sizes",
+  "price_range_text": "£629 to £999",
+  "sizes_available_count": 7,
+  "price_band_label": "£601-£800",
+  "prices_checked_label": "2 December 2026",
+  "buy_url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly9hc3NldHMuaWtobmFpZS5saW5rL2NsaWNrLmh0bWw_d2djYW1wYWlnbmlkPTE1MDExMzEmd2dwcm9ncmFtaWQ9MjY3NTA1JndndGFyZ2V0PWh0dHBzJTNBJTJGJTJGd3d3LnJlbS1maXQuY28udWslMkZwcm9kdWN0cyUyRnJlbS1maXQtbmF0dXJhbC1sdXgtaHlicmlkLW1hdHRyZXNzJTNGdmFyaWFudCUzRDU1NDI3MDE2Mjk0Nzgw",
+  "best_retailer_name": "Rem-Fit",
+  "best_retailer_slug": "rem-fit",
+  "best_retailer_logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff70ac1bac2d59dc950cca2_rem-fit-400x400.jpg",
+  "best_price_size_short_name": "Small Single",
+  "best_price_variant_slug": "rem-fit-natural-lux-hybrid-mattress-uk-small-single",
+  "direct_url": null,
+  "direct_price_text": null,
+  "direct_size_short_name": null,
+  "last_price_label": null,
+  "schema_price": 629.99,
+  "schema_high_price": 998.99,
+  "schema_offer_count": 7,
+  "schema_availability": "https://schema.org/InStock",
+  "gallery": [
+   {
+    "url": "https://images.mattressunboxed.co.uk/mattresses/rem-fit/997942e60e2c5e715292.webp",
+    "width": 1200,
+    "height": 1200,
+    "url_small": "https://images.mattressunboxed.co.uk/mattresses/rem-fit/997942e60e2c5e715292-800.webp"
+   },
+   {
+    "url": "https://images.mattressunboxed.co.uk/mattresses/rem-fit/4dc42935e5e323969d29.webp",
+    "width": 1200,
+    "height": 1200,
+    "url_small": "https://images.mattressunboxed.co.uk/mattresses/rem-fit/4dc42935e5e323969d29-800.webp"
+   },
+   {
+    "url": "https://images.mattressunboxed.co.uk/mattresses/rem-fit/c7f4413890ff9813cfd9.webp",
+    "width": 1200,
+    "height": 1200,
+    "url_small": "https://images.mattressunboxed.co.uk/mattresses/rem-fit/c7f4413890ff9813cfd9-800.webp"
+   },
+   {
+    "url": "https://images.mattressunboxed.co.uk/mattresses/rem-fit/09d081fea638929371e2.webp",
+    "width": 1200,
+    "height": 1200,
+    "url_small": "https://images.mattressunboxed.co.uk/mattresses/rem-fit/09d081fea638929371e2-800.webp"
+   },
+   {
+    "url": "https://images.mattressunboxed.co.uk/mattresses/rem-fit/39add45a1531074ccfb7.webp",
+    "width": 1200,
+    "height": 1200,
+    "url_small": "https://images.mattressunboxed.co.uk/mattresses/rem-fit/39add45a1531074ccfb7-800.webp"
+   }
+  ],
+  "sizes": [
+   {
+    "size": "Single",
+    "slug": "rem-fit-natural-lux-hybrid-mattress-uk-single",
+    "on_sale": true,
+    "dimensions": "3ft x 6ft 3in",
+    "price_text": "£629.99",
+    "is_available": true,
+    "before_sale_text": "£699.99"
+   },
+   {
+    "size": "Small Double",
+    "slug": "rem-fit-natural-lux-hybrid-mattress-uk-small-double",
+    "on_sale": true,
+    "dimensions": "4ft x 6ft 3in",
+    "price_text": "£836.99",
+    "is_available": true,
+    "before_sale_text": "£929.99"
+   },
+   {
+    "size": "Double",
+    "slug": "rem-fit-natural-lux-hybrid-mattress-uk-double",
+    "on_sale": true,
+    "dimensions": "4ft 6in x 6ft 3in",
+    "price_text": "£854.99",
+    "is_available": true,
+    "before_sale_text": "£949.99"
+   },
+   {
+    "size": "King Size",
+    "slug": "rem-fit-natural-lux-hybrid-mattress-uk-king",
+    "on_sale": true,
+    "dimensions": "5ft x 6ft 6in",
+    "price_text": "£989.99",
+    "is_available": true,
+    "before_sale_text": "£1,099.99"
+   },
+   {
+    "size": "Super King",
+    "slug": "rem-fit-natural-lux-hybrid-mattress-uk-super-king",
+    "on_sale": true,
+    "dimensions": "6ft x 6ft 6in",
+    "price_text": "£998.99",
+    "is_available": true,
+    "before_sale_text": "£1,109.99"
+   },
+   {
+    "size": "Small Single",
+    "slug": "rem-fit-natural-lux-hybrid-mattress-uk-small-single",
+    "on_sale": true,
+    "dimensions": "2ft 6in x 6ft 3in",
+    "price_text": "£629.99",
+    "is_available": true,
+    "before_sale_text": "£699.99"
+   },
+   {
+    "size": "EU Single",
+    "slug": "rem-fit-natural-lux-hybrid-mattress-eu-single",
+    "on_sale": true,
+    "dimensions": "3ft x 6ft 6in",
+    "price_text": "£629.99",
+    "is_available": true,
+    "before_sale_text": "£699.99"
+   }
+  ],
+  "faqs": [
+   {
+    "a": "Rem-Fit rates it as a med-firm tension, 7/10. That sits on the firmer side of medium, which suits back and front sleepers well, although lighter side sleepers may find it slightly too firm for comfortable pressure relief.",
+    "q": "How firm is the Rem-Fit Natural Lux Hybrid mattress?"
+   },
+   {
+    "a": "Yes. Rem-Fit offers a 100-night trial when you buy from them, so you can sleep on it at home before committing. It's also backed by a 15-year guarantee.",
+    "q": "Does the Rem-Fit Natural Lux Hybrid come with a trial?"
+   },
+   {
+    "a": "It's available in UK Small Single, Single, Small Double, Double, King and Super King, plus an EU Single.",
+    "q": "What sizes does the Rem-Fit Natural Lux Hybrid come in?"
+   },
+   {
+    "a": "It combines Hampshire wool comfort layers with 1000 full-height, zoned pocket springs, and measures 28cm deep. The wool is naturally cooling, moisture-wicking and hypoallergenic, while the springs provide responsive support.",
+    "q": "What is the Rem-Fit Natural Lux Hybrid made of?"
+   },
+   {
+    "a": "Yes, Rem-Fit offers free next-day delivery on this mattress, and you can add old mattress removal at checkout if you need your current one taken away.",
+    "q": "Does Rem-Fit deliver the Natural Lux Hybrid quickly?"
+   }
+  ],
+  "sleeping_positions": [
+   {
+    "name": "Back Sleeping",
+    "slug": "back-sleeping"
+   },
+   {
+    "name": "Stomach Sleeping",
+    "slug": "stomach-sleeping"
+   },
+   {
+    "name": "Combination Sleeping",
+    "slug": "combination-sleeping"
+   }
+  ],
+  "related_articles": [],
+  "comparisons": [],
+  "previous_models": [],
+  "price_sizes": [
+   {
+    "best": false,
+    "size": "Single",
+    "slug": "rem-fit-natural-lux-hybrid-mattress-uk-single",
+    "prices": [
+     {
+      "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly9hc3NldHMuaWtobmFpZS5saW5rL2NsaWNrLmh0bWw_d2djYW1wYWlnbmlkPTE1MDExMzEmd2dwcm9ncmFtaWQ9MjY3NTA1JndndGFyZ2V0PWh0dHBzJTNBJTJGJTJGd3d3LnJlbS1maXQuY28udWslMkZwcm9kdWN0cyUyRnJlbS1maXQtbmF0dXJhbC1sdXgtaHlicmlkLW1hdHRyZXNzJTNGdmFyaWFudCUzRDU1NDI3MDE2MzYwMzE2",
+      "best": true,
+      "price": 629.99,
+      "direct": true,
+      "logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff70ac1bac2d59dc950cca2_rem-fit-400x400.jpg",
+      "retailer": "Rem-Fit",
+      "price_text": "£629.99",
+      "saving_text": "Save £70",
+      "retailer_slug": "rem-fit",
+      "before_sale_text": "£699.99",
+      "direct_link_only": false
+     }
+    ],
+    "width_cm": 90,
+    "length_cm": 190,
+    "size_name": "UK Single"
+   },
+   {
+    "best": false,
+    "size": "Small Double",
+    "slug": "rem-fit-natural-lux-hybrid-mattress-uk-small-double",
+    "prices": [
+     {
+      "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly9hc3NldHMuaWtobmFpZS5saW5rL2NsaWNrLmh0bWw_d2djYW1wYWlnbmlkPTE1MDExMzEmd2dwcm9ncmFtaWQ9MjY3NTA1JndndGFyZ2V0PWh0dHBzJTNBJTJGJTJGd3d3LnJlbS1maXQuY28udWslMkZwcm9kdWN0cyUyRnJlbS1maXQtbmF0dXJhbC1sdXgtaHlicmlkLW1hdHRyZXNzJTNGdmFyaWFudCUzRDU1NDI3MDE2MTk2NDc2",
+      "best": true,
+      "price": 836.99,
+      "direct": true,
+      "logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff70ac1bac2d59dc950cca2_rem-fit-400x400.jpg",
+      "retailer": "Rem-Fit",
+      "price_text": "£836.99",
+      "saving_text": "Save £93",
+      "retailer_slug": "rem-fit",
+      "before_sale_text": "£929.99",
+      "direct_link_only": false
+     }
+    ],
+    "width_cm": 120,
+    "length_cm": 190,
+    "size_name": "UK Small Double"
+   },
+   {
+    "best": false,
+    "size": "Double",
+    "slug": "rem-fit-natural-lux-hybrid-mattress-uk-double",
+    "prices": [
+     {
+      "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly9hc3NldHMuaWtobmFpZS5saW5rL2NsaWNrLmh0bWw_d2djYW1wYWlnbmlkPTE1MDExMzEmd2dwcm9ncmFtaWQ9MjY3NTA1JndndGFyZ2V0PWh0dHBzJTNBJTJGJTJGd3d3LnJlbS1maXQuY28udWslMkZwcm9kdWN0cyUyRnJlbS1maXQtbmF0dXJhbC1sdXgtaHlicmlkLW1hdHRyZXNzJTNGdmFyaWFudCUzRDU1NDI3MDE2MTMwOTQw",
+      "best": true,
+      "price": 854.99,
+      "direct": true,
+      "logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff70ac1bac2d59dc950cca2_rem-fit-400x400.jpg",
+      "retailer": "Rem-Fit",
+      "price_text": "£854.99",
+      "saving_text": "Save £95",
+      "retailer_slug": "rem-fit",
+      "before_sale_text": "£949.99",
+      "direct_link_only": false
+     }
+    ],
+    "width_cm": 135,
+    "length_cm": 190,
+    "size_name": "UK Double"
+   },
+   {
+    "best": false,
+    "size": "King Size",
+    "slug": "rem-fit-natural-lux-hybrid-mattress-uk-king",
+    "prices": [
+     {
+      "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly9hc3NldHMuaWtobmFpZS5saW5rL2NsaWNrLmh0bWw_d2djYW1wYWlnbmlkPTE1MDExMzEmd2dwcm9ncmFtaWQ9MjY3NTA1JndndGFyZ2V0PWh0dHBzJTNBJTJGJTJGd3d3LnJlbS1maXQuY28udWslMkZwcm9kdWN0cyUyRnJlbS1maXQtbmF0dXJhbC1sdXgtaHlicmlkLW1hdHRyZXNzJTNGdmFyaWFudCUzRDU1NDI3MDE2MDk4MTcy",
+      "best": true,
+      "price": 989.99,
+      "direct": true,
+      "logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff70ac1bac2d59dc950cca2_rem-fit-400x400.jpg",
+      "retailer": "Rem-Fit",
+      "price_text": "£989.99",
+      "saving_text": "Save £110",
+      "retailer_slug": "rem-fit",
+      "before_sale_text": "£1,099.99",
+      "direct_link_only": false
+     }
+    ],
+    "width_cm": 150,
+    "length_cm": 200,
+    "size_name": "UK King"
+   },
+   {
+    "best": false,
+    "size": "Super King",
+    "slug": "rem-fit-natural-lux-hybrid-mattress-uk-super-king",
+    "prices": [
+     {
+      "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly9hc3NldHMuaWtobmFpZS5saW5rL2NsaWNrLmh0bWw_d2djYW1wYWlnbmlkPTE1MDExMzEmd2dwcm9ncmFtaWQ9MjY3NTA1JndndGFyZ2V0PWh0dHBzJTNBJTJGJTJGd3d3LnJlbS1maXQuY28udWslMkZwcm9kdWN0cyUyRnJlbS1maXQtbmF0dXJhbC1sdXgtaHlicmlkLW1hdHRyZXNzJTNGdmFyaWFudCUzRDU1NDI3MDE2MTYzNzA4",
+      "best": true,
+      "price": 998.99,
+      "direct": true,
+      "logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff70ac1bac2d59dc950cca2_rem-fit-400x400.jpg",
+      "retailer": "Rem-Fit",
+      "price_text": "£998.99",
+      "saving_text": "Save £111",
+      "retailer_slug": "rem-fit",
+      "before_sale_text": "£1,109.99",
+      "direct_link_only": false
+     }
+    ],
+    "width_cm": 180,
+    "length_cm": 200,
+    "size_name": "UK Super King"
+   },
+   {
+    "best": true,
+    "size": "Small Single",
+    "slug": "rem-fit-natural-lux-hybrid-mattress-uk-small-single",
+    "prices": [
+     {
+      "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly9hc3NldHMuaWtobmFpZS5saW5rL2NsaWNrLmh0bWw_d2djYW1wYWlnbmlkPTE1MDExMzEmd2dwcm9ncmFtaWQ9MjY3NTA1JndndGFyZ2V0PWh0dHBzJTNBJTJGJTJGd3d3LnJlbS1maXQuY28udWslMkZwcm9kdWN0cyUyRnJlbS1maXQtbmF0dXJhbC1sdXgtaHlicmlkLW1hdHRyZXNzJTNGdmFyaWFudCUzRDU1NDI3MDE2Mjk0Nzgw",
+      "best": true,
+      "price": 629.99,
+      "direct": true,
+      "logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff70ac1bac2d59dc950cca2_rem-fit-400x400.jpg",
+      "retailer": "Rem-Fit",
+      "price_text": "£629.99",
+      "saving_text": "Save £70",
+      "retailer_slug": "rem-fit",
+      "before_sale_text": "£699.99",
+      "direct_link_only": false
+     }
+    ],
+    "width_cm": 75,
+    "length_cm": 190,
+    "size_name": "UK Small Single"
+   },
+   {
+    "best": false,
+    "size": "EU Single",
+    "slug": "rem-fit-natural-lux-hybrid-mattress-eu-single",
+    "prices": [
+     {
+      "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly9hc3NldHMuaWtobmFpZS5saW5rL2NsaWNrLmh0bWw_d2djYW1wYWlnbmlkPTE1MDExMzEmd2dwcm9ncmFtaWQ9MjY3NTA1JndndGFyZ2V0PWh0dHBzJTNBJTJGJTJGd3d3LnJlbS1maXQuY28udWslMkZwcm9kdWN0cyUyRnJlbS1maXQtbmF0dXJhbC1sdXgtaHlicmlkLW1hdHRyZXNzJTNGdmFyaWFudCUzRDU2MjYzMjkwMjU3Nzg4",
+      "best": true,
+      "price": 629.99,
+      "direct": true,
+      "logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff70ac1bac2d59dc950cca2_rem-fit-400x400.jpg",
+      "retailer": "Rem-Fit",
+      "price_text": "£629.99",
+      "saving_text": "Save £70",
+      "retailer_slug": "rem-fit",
+      "before_sale_text": "£699.99",
+      "direct_link_only": false
+     }
+    ],
+    "width_cm": 90,
+    "length_cm": 200,
+    "size_name": "EU Single"
+   }
+  ],
+  "brand_cards": [
+   {
+    "name": "Rem-Fit Remy Kidz Eco Mattress",
+    "size": "Single",
+    "slug": "rem-fit-remy-kidz-eco-mattress",
+    "brand": "Rem-Fit",
+    "offers": [
+     {
+      "best": true,
+      "direct": true,
+      "retailer": "Rem-Fit",
+      "price_text": "£299.99",
+      "before_sale_text": null
+     }
+    ],
+    "on_sale": false,
+    "depth_cm": 15,
+    "firmness": "Medium Firm",
+    "image_alt": null,
+    "image_url": "https://images.mattressunboxed.co.uk/mattresses/rem-fit/9a453721a2d732c39914.webp",
+    "best_price": 299.99,
+    "saving_text": null,
+    "trial_nights": null,
+    "variant_slug": "rem-fit-remy-kidz-eco-mattress-uk-single",
+    "mattress_type": "Foam",
+    "brand_logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff70ac1bac2d59dc950cca2_rem-fit-400x400.jpg",
+    "retailer_count": 1,
+    "direct_price_text": null
+   },
+   {
+    "name": "Rem-Fit Pocket 1000 Hybrid Mattress",
+    "size": "Single",
+    "slug": "rem-fit-pocket-1000-hybrid-mattress",
+    "brand": "Rem-Fit",
+    "offers": [
+     {
+      "best": true,
+      "direct": true,
+      "retailer": "Rem-Fit",
+      "price_text": "£314.99",
+      "before_sale_text": "£349.99"
+     }
+    ],
+    "on_sale": true,
+    "depth_cm": 20,
+    "firmness": "Medium Firm",
+    "image_alt": null,
+    "image_url": "https://images.mattressunboxed.co.uk/mattresses/rem-fit/4fa2e990d2fad4e7846e.webp",
+    "best_price": 314.99,
+    "saving_text": "Save £35",
+    "trial_nights": 100,
+    "variant_slug": "rem-fit-pocket-1000-hybrid-mattress-uk-single",
+    "mattress_type": "Hybrid",
+    "brand_logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff70ac1bac2d59dc950cca2_rem-fit-400x400.jpg",
+    "retailer_count": 1,
+    "direct_price_text": null
+   },
+   {
+    "name": "Rem-Fit 3000 Supreme Hybrid Mattress",
+    "size": "Small Single",
+    "slug": "rem-fit-3000-supreme-hybrid-mattress",
+    "brand": "Rem-Fit",
+    "offers": [
+     {
+      "best": true,
+      "direct": true,
+      "retailer": "Rem-Fit",
+      "price_text": "£359.99",
+      "before_sale_text": "£399.99"
+     }
+    ],
+    "on_sale": true,
+    "depth_cm": 25,
+    "firmness": "Medium",
+    "image_alt": null,
+    "image_url": "https://images.mattressunboxed.co.uk/mattresses/rem-fit/a995628a5c307462a245.webp",
+    "best_price": 359.99,
+    "saving_text": "Save £40",
+    "trial_nights": 100,
+    "variant_slug": "rem-fit-3000-supreme-hybrid-mattress-uk-small-single",
+    "mattress_type": "Hybrid",
+    "brand_logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff70ac1bac2d59dc950cca2_rem-fit-400x400.jpg",
+    "retailer_count": 1,
+    "direct_price_text": null
+   },
+   {
+    "name": "Rem-Fit 4000 Ortho Elite Hybrid Mattress",
+    "size": "Small Single",
+    "slug": "rem-fit-4000-ortho-elite-hybrid-mattress",
+    "brand": "Rem-Fit",
+    "offers": [
+     {
+      "best": true,
+      "direct": true,
+      "retailer": "Rem-Fit",
+      "price_text": "£449.99",
+      "before_sale_text": "£499.99"
+     }
+    ],
+    "on_sale": true,
+    "depth_cm": 25,
+    "firmness": "Firm",
+    "image_alt": null,
+    "image_url": "https://images.mattressunboxed.co.uk/mattresses/rem-fit/113efccac8056c658de1.webp",
+    "best_price": 449.99,
+    "saving_text": "Save £50",
+    "trial_nights": 100,
+    "variant_slug": "rem-fit-4000-ortho-elite-hybrid-mattress-uk-small-single",
+    "mattress_type": "Hybrid",
+    "brand_logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff70ac1bac2d59dc950cca2_rem-fit-400x400.jpg",
+    "retailer_count": 1,
+    "direct_price_text": null
+   }
+  ],
+  "similar_cards": [
+   {
+    "name": "Silentnight Revitalise Ortho 1400 Mattress",
+    "size": "Single",
+    "slug": "silentnight-revitalise-ortho-1400-mattress",
+    "brand": "Silentnight",
+    "offers": [
+     {
+      "best": true,
+      "direct": false,
+      "retailer": "Furniture Village",
+      "price_text": "£629",
+      "before_sale_text": null
+     }
+    ],
+    "on_sale": false,
+    "depth_cm": 26,
+    "firmness": "Extra Firm",
+    "image_alt": null,
+    "image_url": "https://media.furniturevillage.co.uk/i/fv/PRODZFRSP000000000055095_revitalise-ortho-1400_mattress_3ft?$large$",
+    "best_price": 629.0,
+    "saving_text": null,
+    "trial_nights": null,
+    "variant_slug": "silentnight-revitalise-ortho-1400-mattress-uk-single",
+    "mattress_type": "Hybrid",
+    "brand_logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/609ea185ff409fa0c29599f8_silentnight-logo.jpg",
+    "retailer_count": 1,
+    "direct_price_text": null
+   },
+   {
+    "name": "Sleepeezee SmartTemp Ortho Mattress",
+    "size": "Single",
+    "slug": "sleepeezee-smarttemp-ortho-mattress",
+    "brand": "Sleepeezee",
+    "offers": [
+     {
+      "best": true,
+      "direct": false,
+      "retailer": "Furniture Village",
+      "price_text": "£629",
+      "before_sale_text": null
+     }
+    ],
+    "on_sale": false,
+    "depth_cm": 25,
+    "firmness": "Firm",
+    "image_alt": null,
+    "image_url": "https://media.furniturevillage.co.uk/i/fv/PRODZFRSP000000000054397_smarttemp_ortho-mattress_3ft?$large$",
+    "best_price": 629.0,
+    "saving_text": null,
+    "trial_nights": null,
+    "variant_slug": "sleepeezee-smarttemp-ortho-mattress-uk-single",
+    "mattress_type": "Hybrid",
+    "brand_logo_url": null,
+    "retailer_count": 1,
+    "direct_price_text": null
+   },
+   {
+    "name": "Dunlopillo Meya 1050 Pocket Latex Mattress",
+    "size": "Single",
+    "slug": "dunlopillo-meya-1050-pocket-latex-mattress",
+    "brand": "Dunlopillo",
+    "offers": [
+     {
+      "best": true,
+      "direct": false,
+      "retailer": "Mattress Online",
+      "price_text": "£614",
+      "before_sale_text": "£1,055"
+     }
+    ],
+    "on_sale": true,
+    "depth_cm": 32,
+    "firmness": "Medium Firm",
+    "image_alt": null,
+    "image_url": "https://cdn.mattressonline.co.uk/content/products/full/dunlopillo-meya-mattress-lifestyle.jpg",
+    "best_price": 614.0,
+    "saving_text": "Save £441",
+    "trial_nights": 100,
+    "variant_slug": "dunlopillo-meya-1050-pocket-latex-mattress-uk-single",
+    "mattress_type": "Hybrid",
+    "brand_logo_url": null,
+    "retailer_count": 1,
+    "direct_price_text": null
+   },
+   {
+    "name": "Sleepeezee Luxury Cool 3000 Pocket Pillow Top Mattress",
+    "size": "Single",
+    "slug": "sleepeezee-luxury-cool-3000-pocket-pillow-top-mattress",
+    "brand": "Sleepeezee",
+    "offers": [
+     {
+      "best": true,
+      "direct": false,
+      "retailer": "Mattress Online",
+      "price_text": "£646",
+      "before_sale_text": "£1,199"
+     }
+    ],
+    "on_sale": true,
+    "depth_cm": 30,
+    "firmness": "Medium Soft",
+    "image_alt": null,
+    "image_url": "https://cdn.mattressonline.co.uk/content/products/full/sleepeezee-luxury-cool-3000-lifestyle.jpg",
+    "best_price": 646.0,
+    "saving_text": "Save £553",
+    "trial_nights": null,
+    "variant_slug": "sleepeezee-luxury-cool-3000-pocket-pillow-top-mattress-uk-single",
+    "mattress_type": "Hybrid",
+    "brand_logo_url": null,
+    "retailer_count": 1,
+    "direct_price_text": null
+   }
+  ]
+ }
+]

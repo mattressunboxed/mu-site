@@ -1,0 +1,33 @@
+---
+// Comparison card (Figma "Comparison card"): the two mattresses side by side with their brand
+// logos and a VS badge, then the article title.
+import { asset } from '../../lib/assets';
+import type { ComparisonLink } from '../../lib/data/model';
+interface Props { item: ComparisonLink }
+const { item } = Astro.props;
+const href = `/comparisons/mattress-comparisons/${item.slug}`;
+---
+<a class="cmp" href={href}>
+  <span class="cmp__images" aria-hidden="true">
+    <span class="cmp__side">
+      {item.image_1 && <img src={asset(item.image_1)} alt="" width="198" height="167" loading="lazy" decoding="async" />}
+      {item.logo_1 && <img class="cmp__logo" src={asset(item.logo_1)} alt="" width="24" height="24" loading="lazy" />}
+    </span>
+    <span class="cmp__side">
+      {item.image_2 && <img src={asset(item.image_2)} alt="" width="198" height="167" loading="lazy" decoding="async" />}
+      {item.logo_2 && <img class="cmp__logo" src={asset(item.logo_2)} alt="" width="24" height="24" loading="lazy" />}
+    </span>
+    <span class="cmp__vs">VS</span>
+  </span>
+  <span class="cmp__title p-sm medium">{item.title}</span>
+</a>
+<style>
+  .cmp { display: flex; flex-direction: column; border: 1px solid var(--color-extra-light-grey); border-radius: var(--radius-card); overflow: hidden; background: var(--color-white); text-decoration: none; color: inherit; }
+  .cmp:hover { border-color: var(--color-light-grey); }
+  .cmp__images { position: relative; display: grid; grid-template-columns: 1fr 1fr; aspect-ratio: 394 / 167; }
+  .cmp__side { position: relative; display: block; min-width: 0; background: var(--color-white); }
+  .cmp__side > img:first-child { width: 100%; height: 100%; object-fit: contain; }
+  .cmp__logo { position: absolute; left: 0.75rem; bottom: 0.75rem; width: 1.5rem; height: 1.5rem; border-radius: 50%; object-fit: cover; }
+  .cmp__vs { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--color-pink); font-weight: var(--weight-semibold); }
+  .cmp__title { padding: 1rem 0.75rem; }
+</style>

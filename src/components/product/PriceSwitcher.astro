@@ -1,0 +1,65 @@
+---
+// Prices and sizes (Figma "Prices and sizes"): size chips, then every retailer's price for the
+// chosen size. All sizes are in the HTML; the chips only show and hide them, so it works without
+// a call to the price API. Starts on the size with the best price.
+import RetailerList from './RetailerList.astro';
+import type { PriceSize } from '../../lib/data/model';
+interface Props { sizes: PriceSize[]; mattress: string }
+const { sizes, mattress } = Astro.props;
+const start = Math.max(0, sizes.findIndex((s) => s.best));
+const label = (s: PriceSize) => (s.width_cm && s.length_cm ? `${s.size} (${s.width_cm} x ${s.length_cm}cm)` : s.size);
+---
+{sizes.length > 0 && (
+  <div class="switcher" data-switcher>
+    <div class="chips" role="tablist" aria-label="Sizes">
+      {sizes.map((s, i) => (
+        <button type="button" class:list={['chip', i === start && 'is-selected']} role="tab" id={`size-tab-${s.slug}`} aria-controls={`size-panel-${s.slug}`} aria-selected={i === start ? 'true' : 'false'} tabindex={i === start ? 0 : -1} data-switcher-tab>
+          {s.size}
+        </button>
+      ))}
+    </div>
+    {sizes.map((s, i) => (
+      <div class="panel" role="tabpanel" id={`size-panel-${s.slug}`} aria-labelledby={`size-tab-${s.slug}`} hidden={i !== start} data-switcher-panel>
+        <p class="p-sm semibold"><a href={`/mattresses/${s.slug}`}>{label(s)}</a></p>
+        <RetailerList prices={s.prices} mattress={`${mattress} ${s.size_name}`} />
+      </div>
+    ))}
+  </div>
+)}
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-switcher]')) {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-switcher-tab]')];
+    const panels = [...root.querySelectorAll<HTMLElement>('[data-switcher-panel]')];
+    const select = (i: number, focus = false) => {
+      tabs.forEach((t, j) => {
+        const on = i === j;
+        t.classList.toggle('is-selected', on);
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        panels[j].hidden = !on;
+      });
+      if (focus) tabs[i].focus();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(i));
+      t.addEventListener('keydown', (e) => {
+        const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (!step) return;
+        e.preventDefault();
+        select((i + step + tabs.length) % tabs.length, true);
+      });
+    });
+  }
+</script>
+<style>
+  .switcher { display: flex; flex-direction: column; gap: 1rem; }
+  .chips { display: flex; gap: 0.375rem; overflow-x: auto; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chips .chip { flex: none; cursor: pointer; font-family: inherit; color: var(--color-black); }
+  .chips .chip.is-selected { background: var(--color-light-grey); }
+  .panel { display: flex; flex-direction: column; gap: 0.75rem; }
+  .panel[hidden] { display: none; }
+  .panel > p { margin: 0; }
+  .panel > p a { text-decoration: none; }
+  .panel > p a:hover { text-decoration: underline; }
+</style>

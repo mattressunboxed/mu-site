@@ -1,0 +1,708 @@
+[
+ {
+  "id": "4cd9151d-5afe-4b93-8294-a2b611eba4c2",
+  "slug": "emma-original-classic-mattress",
+  "name": "Emma Original Classic Mattress",
+  "short_name": "Emma Original Classic",
+  "brand": {
+   "name": "Emma",
+   "slug": "emma",
+   "logo_alt": "Emma Logo",
+   "logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff716a19bcaab36ac33f04a_emma-400x400.png"
+  },
+  "mattress_type": {
+   "name": "Memory Foam",
+   "slug": "memory-foam"
+  },
+  "firmness": {
+   "name": "Medium Firm",
+   "slug": "medium-firm",
+   "order": 5
+  },
+  "firmness_text": "Medium Firm",
+  "depth_cm": 25,
+  "layers_count": 6,
+  "short_summary": "The Emma Original Classic's MemoryAdapt Foam moulds to your shape, which means pressure on your hips and shoulders eases as you settle in, while the springs beneath are split into 5 targeted zones for head-to-toe support. Emma backs it with a 200-night trial and a 10-year guarantee, which gives you a full stretch of seasons to be sure. It comes in eight sizes, including EU options, so continental bed frames aren't a problem.",
+  "hero_intro": "The Emma Original Classic is a medium firm mattress that combines foams with a zoned spring system, standing 25cm deep.",
+  "hero_highlights": "<ul><li>Five-zone support head to toe</li><li>Removable cover washes at 40°C</li><li>200-night trial &amp; 10-year guarantee</li></ul>",
+  "why_choose_summary": "The main draw here is low-risk comfort at a fair price. You get a 25cm mattress with pressure-relieving foam over a 5-zone spring system, plus a comfort foam edge for improved support near the sides. The cover is completely removable and machine washable at 40°C, a practical touch if you deal with allergies or spills. Emma's 200-night trial is longer than most brands offer, so you can test it through a proper stretch of real nights rather than a quick shop-floor lie-down. Delivery is free within 2 to 7 working days. It's a medium firm feel, which suits most sleepers, although anyone wanting a plush, sink-in surface may find it slightly firmer than they'd like.",
+  "best_for": "<p><strong>European bed frames</strong><br>Eight sizes including EU options mean the mattress fits continental bed frames, so you aren't forced to pick a frame around the mattress.</p><p><strong>Allergy sufferers</strong><br>The cover is completely removable and machine washable at 40°C, which makes it easy to keep the sleep surface fresh after spills or sweaty nights.</p><p><strong>Back sleepers</strong><br>A medium firm feel with a spring system split into 5 targeted zones gives head-to-toe support, so your body stays comfortably level through the night.</p><p><strong>Combination sleepers</strong><br>A soft foam layer adapts from the first moment and the bottom cover grips the frame, which makes changing position less of a fuss.</p><p><strong>Couples</strong><br>A comfort foam edge improves support towards the sides, and the bottom cover grips the frame, so sharing the bed feels steadier.</p>",
+  "not_right_for": "If you want a noticeably soft, cradling feel, the medium firm tension here may feel a little unyielding, particularly for lightweight side sleepers. And if you prefer the springy, traditional feel of a fully sprung mattress with no foam surface, the foam-forward comfort layers won't be for you.",
+  "layer_details": "<p><strong>Emma cover</strong><br>A cover that's gentle on your skin and completely removable. It machine washes at 40°C, which means keeping the sleep surface fresh is genuinely easy.</p><p><strong>MemoryAdapt Foam</strong><br>This enhanced foam moulds to your body's unique shape and distributes your weight evenly. In practice, that eases pressure points and keeps you comfortably supported.</p><p><strong>Soft foam layer</strong><br>An upgraded soft foam that gently adapts to your body from the very first moment. It helps ease pressure points and makes it easier to settle into a comfortable position.</p><p><strong>SupportBase</strong><br>SupportBase cushions your body and eases strain on sensitive pressure points. It also creates a smooth transition to the core layers, so you shouldn't feel any abrupt change in firmness as you sink in.</p><p><strong>Spring system</strong><br>The springs are divided into 5 targeted zones that adapt to you head-to-toe. A new comfort foam edge improves support towards the sides of the mattress.</p><p><strong>Bottom cover</strong><br>This layer anchors the mattress and grips your bed frame. That means less sliding about when you change the sheets or shift position at night.</p><p><em>Layer details from emma-sleep.co.uk product page, September 2026.</em></p>",
+  "assessment_basis": "<p>Assessed from Emma's published specification for this mattress, captured September 2026, and from regular price comparison across our UK retail partners.</p>",
+  "mu_score": null,
+  "comfort_score": null,
+  "support_score": null,
+  "cooling_score": null,
+  "value_score": null,
+  "trial_nights": 200,
+  "guarantee_years": 10,
+  "certifications_display": null,
+  "image_url": "https://sirv.mattressnextday.co.uk/catalog/1277997.jpg?profile=product_main",
+  "image_alt": null,
+  "updated_at": "2026-12-02T18:13:44.240481+00:00",
+  "is_available": true,
+  "from_price": 247.0,
+  "from_price_text": "£247",
+  "from_price_before_sale_text": "£359",
+  "from_price_saving_text": "Save £112",
+  "on_sale": true,
+  "sale_sizes_text": "5 sizes on sale",
+  "more_sizes_text": "View all 8 sizes",
+  "price_range_text": "£247 to £679",
+  "sizes_available_count": 7,
+  "price_band_label": "£201-£300",
+  "prices_checked_label": "2 December 2026",
+  "buy_url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL3BjbGljay5waHA_cD00NDkzNTY2MjE1OCZhPTgwNzgzOSZtPTE4Njc",
+  "best_retailer_name": "Mattress Online",
+  "best_retailer_slug": "mattress-online",
+  "best_retailer_logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/60057f813c9a4b3bcd48caa1_mattress-online-400x400.png",
+  "best_price_size_short_name": "Single",
+  "best_price_variant_slug": "emma-original-classic-mattress-uk-single",
+  "direct_url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL3BjbGljay5waHA_cD00NjEyNDk4OTY0NiZhPTgwNzgzOSZtPTE5Nzkw",
+  "direct_price_text": "£359",
+  "direct_size_short_name": "Single",
+  "last_price_label": null,
+  "schema_price": 247.0,
+  "schema_high_price": 719.0,
+  "schema_offer_count": 13,
+  "schema_availability": "https://schema.org/InStock",
+  "gallery": [],
+  "sizes": [
+   {
+    "size": "Single",
+    "slug": "emma-original-classic-mattress-uk-single",
+    "on_sale": true,
+    "dimensions": "3ft x 6ft 3in",
+    "price_text": "£247",
+    "is_available": true,
+    "before_sale_text": "£359"
+   },
+   {
+    "size": "Small Double",
+    "slug": "emma-original-classic-mattress-uk-small-double",
+    "on_sale": true,
+    "dimensions": "4ft x 6ft 3in",
+    "price_text": "£313",
+    "is_available": true,
+    "before_sale_text": "£480"
+   },
+   {
+    "size": "Double",
+    "slug": "emma-original-classic-mattress-uk-double",
+    "on_sale": true,
+    "dimensions": "4ft 6in x 6ft 3in",
+    "price_text": "£333",
+    "is_available": true,
+    "before_sale_text": "£528"
+   },
+   {
+    "size": "King Size",
+    "slug": "emma-original-classic-mattress-uk-king",
+    "on_sale": true,
+    "dimensions": "5ft x 6ft 6in",
+    "price_text": "£377",
+    "is_available": true,
+    "before_sale_text": "£593"
+   },
+   {
+    "size": "Super King",
+    "slug": "emma-original-classic-mattress-uk-super-king",
+    "on_sale": true,
+    "dimensions": "6ft x 6ft 6in",
+    "price_text": "£407",
+    "is_available": true,
+    "before_sale_text": "£681"
+   },
+   {
+    "size": "EU Single",
+    "slug": "emma-original-classic-mattress-eu-single",
+    "on_sale": false,
+    "dimensions": "3ft x 6ft 6in",
+    "price_text": null,
+    "is_available": false,
+    "before_sale_text": null
+   },
+   {
+    "size": "EU Double",
+    "slug": "emma-original-classic-mattress-eu-double",
+    "on_sale": false,
+    "dimensions": "4ft 7in x 6ft 6in",
+    "price_text": "£609",
+    "is_available": true,
+    "before_sale_text": null
+   },
+   {
+    "size": "EU King",
+    "slug": "emma-original-classic-mattress-eu-king",
+    "on_sale": false,
+    "dimensions": "5ft 3in x 6ft 6in",
+    "price_text": "£679",
+    "is_available": true,
+    "before_sale_text": null
+   }
+  ],
+  "faqs": [
+   {
+    "a": "Emma describes it as medium firm. The MemoryAdapt Foam and soft foam layers ease pressure points, so it feels supportive rather than hard, although lightweight side sleepers who prefer a softer surface may find it slightly too firm.",
+    "q": "Is the Emma Original Classic mattress firm or soft?"
+   },
+   {
+    "a": "Yes. Emma offers a 200-night trial when you buy from its own site, which gives you months of real sleep to decide. It's also covered by a 10-year guarantee.",
+    "q": "Does the Emma Original Classic come with a trial period?"
+   },
+   {
+    "a": "Yes. The top cover is completely removable and machine washable at 40°C, which makes it a practical choice if you're prone to allergies or worried about spills.",
+    "q": "Can you wash the Emma Original Classic mattress cover?"
+   },
+   {
+    "a": "It depends on the size you choose, and the price table on this page shows the current price for each size. It comes in eight sizes, from UK Single up to Super King, plus EU Single, Double and King for continental frames.",
+    "q": "How much does the Emma Original Classic mattress cost?"
+   },
+   {
+    "a": "It's 25cm deep, built from foam comfort layers over a zoned spring system with a comfort foam edge. Standard fitted sheets should work fine at this depth.",
+    "q": "How deep is the Emma Original Classic mattress?"
+   }
+  ],
+  "sleeping_positions": [
+   {
+    "name": "Back Sleeping",
+    "slug": "back-sleeping"
+   },
+   {
+    "name": "Stomach Sleeping",
+    "slug": "stomach-sleeping"
+   },
+   {
+    "name": "Combination Sleeping",
+    "slug": "combination-sleeping"
+   }
+  ],
+  "related_articles": [],
+  "comparisons": [],
+  "previous_models": [
+   {
+    "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL3BjbGljay5waHA_cD00NjM5NjY3ODY2NiZhPTgwNzgzOSZtPTE5Nzkw",
+    "size": "Single",
+    "label": "Refurbished",
+    "retailer": "Emma",
+    "price_text": "£229.76",
+    "saving_text": "Save £17.24",
+    "variant_slug": "emma-original-classic-mattress-uk-single",
+    "retailer_slug": "emma",
+    "before_sale_text": null
+   }
+  ],
+  "price_sizes": [
+   {
+    "best": true,
+    "size": "Single",
+    "slug": "emma-original-classic-mattress-uk-single",
+    "prices": [
+     {
+      "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL3BjbGljay5waHA_cD00NDkzNTY2MjE1OCZhPTgwNzgzOSZtPTE4Njc",
+      "best": true,
+      "price": 247.0,
+      "direct": false,
+      "logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/60057f813c9a4b3bcd48caa1_mattress-online-400x400.png",
+      "retailer": "Mattress Online",
+      "price_text": "£247",
+      "saving_text": "Save £112",
+      "retailer_slug": "mattress-online",
+      "before_sale_text": "£359",
+      "direct_link_only": false
+     },
+     {
+      "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL3BjbGljay5waHA_cD00NjEyNDk4OTY0NiZhPTgwNzgzOSZtPTE5Nzkw",
+      "best": false,
+      "price": 359.0,
+      "direct": true,
+      "logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff716a19bcaab36ac33f04a_emma-400x400.png",
+      "retailer": "Emma",
+      "price_text": "£359",
+      "saving_text": null,
+      "retailer_slug": "emma",
+      "before_sale_text": null,
+      "direct_link_only": false
+     }
+    ],
+    "width_cm": 90,
+    "length_cm": 190,
+    "size_name": "UK Single"
+   },
+   {
+    "best": false,
+    "size": "Small Double",
+    "slug": "emma-original-classic-mattress-uk-small-double",
+    "prices": [
+     {
+      "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL3BjbGljay5waHA_cD00NDkzNTY2MjE1OSZhPTgwNzgzOSZtPTE4Njc",
+      "best": true,
+      "price": 313.0,
+      "direct": false,
+      "logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/60057f813c9a4b3bcd48caa1_mattress-online-400x400.png",
+      "retailer": "Mattress Online",
+      "price_text": "£313",
+      "saving_text": "Save £167",
+      "retailer_slug": "mattress-online",
+      "before_sale_text": "£480",
+      "direct_link_only": false
+     },
+     {
+      "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL3BjbGljay5waHA_cD00NjEyNDk4OTY0NyZhPTgwNzgzOSZtPTE5Nzkw",
+      "best": false,
+      "price": 469.0,
+      "direct": true,
+      "logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff716a19bcaab36ac33f04a_emma-400x400.png",
+      "retailer": "Emma",
+      "price_text": "£469",
+      "saving_text": null,
+      "retailer_slug": "emma",
+      "before_sale_text": null,
+      "direct_link_only": false
+     }
+    ],
+    "width_cm": 120,
+    "length_cm": 190,
+    "size_name": "UK Small Double"
+   },
+   {
+    "best": false,
+    "size": "Double",
+    "slug": "emma-original-classic-mattress-uk-double",
+    "prices": [
+     {
+      "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL3BjbGljay5waHA_cD00NDkzNTY2MjE2MCZhPTgwNzgzOSZtPTE4Njc",
+      "best": true,
+      "price": 333.0,
+      "direct": false,
+      "logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/60057f813c9a4b3bcd48caa1_mattress-online-400x400.png",
+      "retailer": "Mattress Online",
+      "price_text": "£333",
+      "saving_text": "Save £195",
+      "retailer_slug": "mattress-online",
+      "before_sale_text": "£528",
+      "direct_link_only": false
+     },
+     {
+      "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL3BjbGljay5waHA_cD00MzIxNDA0MjgyMiZhPTgwNzgzOSZtPTEyOTg",
+      "best": false,
+      "price": 509.0,
+      "direct": false,
+      "logo_url": null,
+      "retailer": "Mattress Man",
+      "price_text": "£509",
+      "saving_text": null,
+      "retailer_slug": "mattress-man",
+      "before_sale_text": null,
+      "direct_link_only": false
+     },
+     {
+      "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL3BjbGljay5waHA_cD00NjEyNDk4OTY0OCZhPTgwNzgzOSZtPTE5Nzkw",
+      "best": false,
+      "price": 539.0,
+      "direct": true,
+      "logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff716a19bcaab36ac33f04a_emma-400x400.png",
+      "retailer": "Emma",
+      "price_text": "£539",
+      "saving_text": null,
+      "retailer_slug": "emma",
+      "before_sale_text": null,
+      "direct_link_only": false
+     }
+    ],
+    "width_cm": 135,
+    "length_cm": 190,
+    "size_name": "UK Double"
+   },
+   {
+    "best": false,
+    "size": "King Size",
+    "slug": "emma-original-classic-mattress-uk-king",
+    "prices": [
+     {
+      "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL3BjbGljay5waHA_cD00NDkzNTY2MjE2MSZhPTgwNzgzOSZtPTE4Njc",
+      "best": true,
+      "price": 377.0,
+      "direct": false,
+      "logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/60057f813c9a4b3bcd48caa1_mattress-online-400x400.png",
+      "retailer": "Mattress Online",
+      "price_text": "£377",
+      "saving_text": "Save £216",
+      "retailer_slug": "mattress-online",
+      "before_sale_text": "£593",
+      "direct_link_only": false
+     },
+     {
+      "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL3BjbGljay5waHA_cD00NjEyNDk4OTY0OSZhPTgwNzgzOSZtPTE5Nzkw",
+      "best": false,
+      "price": 609.0,
+      "direct": true,
+      "logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff716a19bcaab36ac33f04a_emma-400x400.png",
+      "retailer": "Emma",
+      "price_text": "£609",
+      "saving_text": null,
+      "retailer_slug": "emma",
+      "before_sale_text": null,
+      "direct_link_only": false
+     }
+    ],
+    "width_cm": 150,
+    "length_cm": 200,
+    "size_name": "UK King"
+   },
+   {
+    "best": false,
+    "size": "Super King",
+    "slug": "emma-original-classic-mattress-uk-super-king",
+    "prices": [
+     {
+      "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL3BjbGljay5waHA_cD00NDkzNTY2MjE2MiZhPTgwNzgzOSZtPTE4Njc",
+      "best": true,
+      "price": 407.0,
+      "direct": false,
+      "logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/60057f813c9a4b3bcd48caa1_mattress-online-400x400.png",
+      "retailer": "Mattress Online",
+      "price_text": "£407",
+      "saving_text": "Save £274",
+      "retailer_slug": "mattress-online",
+      "before_sale_text": "£681",
+      "direct_link_only": false
+     },
+     {
+      "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL3BjbGljay5waHA_cD00NjEyNDk4OTY1MCZhPTgwNzgzOSZtPTE5Nzkw",
+      "best": false,
+      "price": 719.0,
+      "direct": true,
+      "logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff716a19bcaab36ac33f04a_emma-400x400.png",
+      "retailer": "Emma",
+      "price_text": "£719",
+      "saving_text": null,
+      "retailer_slug": "emma",
+      "before_sale_text": null,
+      "direct_link_only": false
+     }
+    ],
+    "width_cm": 180,
+    "length_cm": 200,
+    "size_name": "UK Super King"
+   },
+   {
+    "best": false,
+    "size": "EU Double",
+    "slug": "emma-original-classic-mattress-eu-double",
+    "prices": [
+     {
+      "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL3BjbGljay5waHA_cD00NjEyNDk4OTY1MSZhPTgwNzgzOSZtPTE5Nzkw",
+      "best": true,
+      "price": 609.0,
+      "direct": true,
+      "logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff716a19bcaab36ac33f04a_emma-400x400.png",
+      "retailer": "Emma",
+      "price_text": "£609",
+      "saving_text": null,
+      "retailer_slug": "emma",
+      "before_sale_text": null,
+      "direct_link_only": false
+     }
+    ],
+    "width_cm": 140,
+    "length_cm": 200,
+    "size_name": "EU Double"
+   },
+   {
+    "best": false,
+    "size": "EU King",
+    "slug": "emma-original-classic-mattress-eu-king",
+    "prices": [
+     {
+      "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL3BjbGljay5waHA_cD00NjEyNDk4OTY1MiZhPTgwNzgzOSZtPTE5Nzkw",
+      "best": true,
+      "price": 679.0,
+      "direct": true,
+      "logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff716a19bcaab36ac33f04a_emma-400x400.png",
+      "retailer": "Emma",
+      "price_text": "£679",
+      "saving_text": null,
+      "retailer_slug": "emma",
+      "before_sale_text": null,
+      "direct_link_only": false
+     }
+    ],
+    "width_cm": 160,
+    "length_cm": 200,
+    "size_name": "EU King"
+   }
+  ],
+  "brand_cards": [
+   {
+    "name": "Emma Original Lite Mattress",
+    "size": "Single",
+    "slug": "emma-original-lite-mattress",
+    "brand": "Emma",
+    "offers": [
+     {
+      "best": true,
+      "direct": false,
+      "retailer": "Mattress Online",
+      "price_text": "£156",
+      "before_sale_text": null
+     },
+     {
+      "best": false,
+      "direct": true,
+      "retailer": "Emma",
+      "price_text": "£219",
+      "before_sale_text": null
+     }
+    ],
+    "on_sale": false,
+    "depth_cm": 22,
+    "firmness": "Medium Firm",
+    "image_alt": null,
+    "image_url": "https://sirv.mattressnextday.co.uk/catalog/1278661.jpg?profile=product_main",
+    "best_price": 156.0,
+    "saving_text": null,
+    "trial_nights": 200,
+    "variant_slug": "emma-original-lite-mattress-uk-single",
+    "mattress_type": "Hybrid",
+    "brand_logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff716a19bcaab36ac33f04a_emma-400x400.png",
+    "retailer_count": 2,
+    "direct_price_text": "£219"
+   },
+   {
+    "name": "Emma Original Mattress",
+    "size": "Single",
+    "slug": "emma-original-mattress",
+    "brand": "Emma",
+    "offers": [
+     {
+      "best": true,
+      "direct": false,
+      "retailer": "Mattress Online",
+      "price_text": "£230",
+      "before_sale_text": "£349"
+     },
+     {
+      "best": false,
+      "direct": false,
+      "retailer": "Mattress Man",
+      "price_text": "£339",
+      "before_sale_text": null
+     },
+     {
+      "best": false,
+      "direct": true,
+      "retailer": "Emma",
+      "price_text": "£369",
+      "before_sale_text": null
+     }
+    ],
+    "on_sale": true,
+    "depth_cm": 25,
+    "firmness": "Medium",
+    "image_alt": "Image of Emma Original Mattress",
+    "image_url": "https://eu-images.contentstack.com/v3/assets/blt167b24547e5b1906/bltdfec61ae7f8c5a31/698b9e9779da86820d82283b/EmmaOriginalUK_Feed_2.jpg",
+    "best_price": 230.0,
+    "saving_text": "Save £119",
+    "trial_nights": 200,
+    "variant_slug": "emma-original-mattress-uk-single",
+    "mattress_type": "Hybrid",
+    "brand_logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff716a19bcaab36ac33f04a_emma-400x400.png",
+    "retailer_count": 3,
+    "direct_price_text": "£369"
+   },
+   {
+    "name": "Emma Original Pro Mattress",
+    "size": "Single",
+    "slug": "emma-original-pro-mattress",
+    "brand": "Emma",
+    "offers": [
+     {
+      "best": true,
+      "direct": false,
+      "retailer": "Mattress Online",
+      "price_text": "£283",
+      "before_sale_text": "£499"
+     },
+     {
+      "best": false,
+      "direct": true,
+      "retailer": "Emma",
+      "price_text": "£579",
+      "before_sale_text": null
+     }
+    ],
+    "on_sale": true,
+    "depth_cm": 27,
+    "firmness": "Medium Firm",
+    "image_alt": null,
+    "image_url": "https://eu-images.contentstack.com/v3/assets/blt167b24547e5b1906/bltf34d863903174a48/698b9e79feba44e074be5e2a/EmmaOriginalProUK_Feed_2.jpg",
+    "best_price": 283.0,
+    "saving_text": "Save £216",
+    "trial_nights": 200,
+    "variant_slug": "emma-original-pro-mattress-uk-single",
+    "mattress_type": "Hybrid",
+    "brand_logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff716a19bcaab36ac33f04a_emma-400x400.png",
+    "retailer_count": 2,
+    "direct_price_text": "£579"
+   },
+   {
+    "name": "Emma Original Elite Mattress",
+    "size": "Single",
+    "slug": "emma-original-elite-mattress",
+    "brand": "Emma",
+    "offers": [
+     {
+      "best": true,
+      "direct": false,
+      "retailer": "Mattress Online",
+      "price_text": "£323",
+      "before_sale_text": "£649"
+     },
+     {
+      "best": false,
+      "direct": true,
+      "retailer": "Emma",
+      "price_text": "£699",
+      "before_sale_text": null
+     }
+    ],
+    "on_sale": true,
+    "depth_cm": 27,
+    "firmness": "Medium Soft",
+    "image_alt": null,
+    "image_url": "https://sirv.mattressnextday.co.uk/catalog/1278662.jpg?profile=product_main",
+    "best_price": 323.0,
+    "saving_text": "Save £326",
+    "trial_nights": 200,
+    "variant_slug": "emma-original-elite-mattress-uk-single",
+    "mattress_type": "Hybrid",
+    "brand_logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff716a19bcaab36ac33f04a_emma-400x400.png",
+    "retailer_count": 2,
+    "direct_price_text": "£699"
+   }
+  ],
+  "similar_cards": [
+   {
+    "name": "Dreams Core Memory Foam 3 Zoned Mattress",
+    "size": "Single",
+    "slug": "dreams-core-memory-foam-3-zoned-mattress",
+    "brand": "Dreams",
+    "offers": [
+     {
+      "best": true,
+      "direct": true,
+      "retailer": "Dreams",
+      "price_text": "£249",
+      "before_sale_text": null
+     }
+    ],
+    "on_sale": false,
+    "depth_cm": null,
+    "firmness": null,
+    "image_alt": "Image of Dreams Core Memory Foam 3 Zoned Mattress",
+    "image_url": "https://img.dreams.co.uk/i/dreams/161-00202_cut-out_01_core-memory-foam-rolled-mattress?.jpg",
+    "best_price": 249.0,
+    "saving_text": null,
+    "trial_nights": 100,
+    "variant_slug": "dreams-core-memory-foam-3-zoned-mattress-uk-single",
+    "mattress_type": "Memory Foam",
+    "brand_logo_url": null,
+    "retailer_count": 1,
+    "direct_price_text": null
+   },
+   {
+    "name": "Silentnight 7 Zone Memory Foam Mattress",
+    "size": "Single",
+    "slug": "silentnight-7-zone-memory-foam-mattress",
+    "brand": "Silentnight",
+    "offers": [
+     {
+      "best": true,
+      "direct": false,
+      "retailer": "Archers Sleepcentre",
+      "price_text": "£236.66",
+      "before_sale_text": null
+     },
+     {
+      "best": false,
+      "direct": true,
+      "retailer": "Silentnight",
+      "price_text": "£249",
+      "before_sale_text": null
+     }
+    ],
+    "on_sale": false,
+    "depth_cm": 20,
+    "firmness": "Medium Firm",
+    "image_alt": null,
+    "image_url": "https://sirv.mattressnextday.co.uk/catalog/1276303.jpg?profile=product_main",
+    "best_price": 236.66,
+    "saving_text": null,
+    "trial_nights": null,
+    "variant_slug": "silentnight-7-zone-memory-foam-mattress-uk-single",
+    "mattress_type": "Memory Foam",
+    "brand_logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/609ea185ff409fa0c29599f8_silentnight-logo.jpg",
+    "retailer_count": 2,
+    "direct_price_text": "£249"
+   },
+   {
+    "name": "Highgrove Stratus Memory Euro IKEA Size Mattress",
+    "size": "EU Single",
+    "slug": "highgrove-stratus-memory-euro-ikea-size-mattress",
+    "brand": "Highgrove",
+    "offers": [
+     {
+      "best": true,
+      "direct": false,
+      "retailer": "Archers Sleepcentre",
+      "price_text": "£233.76",
+      "before_sale_text": null
+     }
+    ],
+    "on_sale": false,
+    "depth_cm": null,
+    "firmness": "Medium",
+    "image_alt": null,
+    "image_url": "https://www.archerssleepcentre.co.uk/images/products/standard/highgrove-stratus-memory-90-x-200-euro-ikea-size-single-mattress_34222.jpg",
+    "best_price": 233.76,
+    "saving_text": null,
+    "trial_nights": null,
+    "variant_slug": "highgrove-stratus-memory-euro-ikea-size-mattress-eu-single",
+    "mattress_type": "Memory Foam",
+    "brand_logo_url": null,
+    "retailer_count": 1,
+    "direct_price_text": null
+   },
+   {
+    "name": "Highgrove Stratus Memory Extra Long Mattress",
+    "size": "EU Single",
+    "slug": "highgrove-stratus-memory-extra-long-mattress",
+    "brand": "Highgrove",
+    "offers": [
+     {
+      "best": true,
+      "direct": false,
+      "retailer": "Archers Sleepcentre",
+      "price_text": "£233.76",
+      "before_sale_text": null
+     }
+    ],
+    "on_sale": false,
+    "depth_cm": null,
+    "firmness": null,
+    "image_alt": null,
+    "image_url": "https://www.archerssleepcentre.co.uk/images/products/standard/_34212.jpg",
+    "best_price": 233.76,
+    "saving_text": null,
+    "trial_nights": null,
+    "variant_slug": "highgrove-stratus-memory-extra-long-mattress-eu-single",
+    "mattress_type": "Memory Foam",
+    "brand_logo_url": null,
+    "retailer_count": 1,
+    "direct_price_text": null
+   }
+  ]
+ }
+]

@@ -1,0 +1,43 @@
+---
+// Firmness scale (Figma "Firmness scale"; live: "MU Firmness Scale" v5). Where the mattress sits on
+// the 7-point scale, from 1 (Extra Soft) to 7 (Extra Firm). Hidden when the firmness isn't one of
+// the seven.
+import WidgetCard from './WidgetCard.astro';
+interface Props { name: string; firmness: string | null | undefined }
+const { name, firmness } = Astro.props;
+const SCALE = ['Extra Soft', 'Soft', 'Medium Soft', 'Medium', 'Medium Firm', 'Firm', 'Extra Firm'];
+const n = SCALE.findIndex((s) => s.toLowerCase() === (firmness ?? '').trim().toLowerCase()) + 1;
+const pct = (v: number) => ((v - 1) / 6) * 100;
+const label = n ? SCALE[n - 1] : '';
+const lower = label.toLowerCase();
+const pin = Math.max(10, Math.min(90, pct(n)));
+---
+{n > 0 && (
+  <WidgetCard eyebrow="Mattress firmness" title="How firm does it feel?" intro={`The ${name} is ${/^[aeiou]/.test(lower) ? 'an' : 'a'} ${lower} mattress.`} note="Firmness is based on a 7-point scale. From 1 (Extra Soft) to 7 (Extra Firm).">
+    <div class="fcs" role="img" aria-label={`Firmness ${n} out of 7: ${label}`}>
+      <div class="fcs__area">
+        <div class="fcs__bar">
+          <span class="fcs__pin p-sm" style={`left:${pin}%`}><span class="fcs__glyph" />{' '}<span class="semibold">{label}</span></span>
+          <span class="fcs__stem" style={`left:${pct(n)}%`} />
+          <span class="fcs__dot" style={`left:${pct(n)}%`} />
+        </div>
+      </div>
+      <div class="fcs__nums p-sm" aria-hidden="true">
+        {SCALE.map((_, i) => <span style={`left:${pct(i + 1)}%`}>{i + 1}</span>)}
+      </div>
+    </div>
+  </WidgetCard>
+)}
+<style>
+  .fcs { display: flex; flex-direction: column; gap: 0.5rem; }
+  .fcs__area { padding: 4.125rem 0 0; }
+  .fcs__bar { position: relative; height: 8px; border-radius: 4px; background: linear-gradient(90deg, color-mix(in srgb, var(--color-bright-green) 10%, transparent), color-mix(in srgb, var(--color-bright-green) 45%, transparent) 55%, var(--color-bright-green)); }
+  .fcs__pin { position: absolute; bottom: calc(100% + 2.25rem); transform: translateX(-50%); display: inline-flex; align-items: center; gap: 0.375rem; white-space: nowrap; padding: 0.375rem 0.75rem; border: 1px solid var(--color-extra-light-grey); border-radius: var(--radius-pill); background: var(--color-off-white); }
+  .fcs__glyph { width: 0.625rem; height: 0.625rem; border-radius: 50%; background: var(--color-black); }
+  .fcs__stem { position: absolute; bottom: 50%; width: 2px; height: 1.875rem; transform: translateX(-50%); background: var(--color-black); }
+  .fcs__dot { position: absolute; top: 50%; width: 1rem; height: 1rem; transform: translate(-50%, -50%); border-radius: 50%; border: 2px solid var(--color-white); background: var(--color-black); box-shadow: 0 0 0 1px var(--color-black); }
+  .fcs__nums { position: relative; height: 1.25rem; color: var(--color-slate-grey); }
+  .fcs__nums span { position: absolute; top: 0; transform: translateX(-50%); }
+  .fcs__nums span:first-child { transform: none; }
+  .fcs__nums span:last-child { transform: translateX(-100%); }
+</style>

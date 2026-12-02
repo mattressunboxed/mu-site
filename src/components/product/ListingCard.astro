@@ -1,12 +1,13 @@
 ---
 // Listing card, borderless (Figma 10:5128): the image is the card's edge. Pills for a sale,
 // brand logo, the mattress name and its specs, up to three retailer prices at this size (the
-// cheapest row tinted green), and a button to the size page.
+// cheapest row tinted green), and a button to the size page (or, with link="model", the
+// mattress page).
 import type { SimilarCard } from '../../lib/data/variant';
 import { asset } from '../../lib/assets';
 import { gbp } from '../../lib/format';
-interface Props { card: SimilarCard }
-const { card } = Astro.props;
+interface Props { card: SimilarCard; link?: 'size' | 'model' }
+const { card, link = 'size' } = Astro.props;
 const specs = [card.mattress_type, card.firmness, card.depth_cm ? `${card.depth_cm}cm` : null, card.trial_nights ? `${card.trial_nights}-night trial` : null].filter(Boolean).join(', ');
 const offers = card.offers.slice(0, 3);
 const more = Math.max(0, (card.retailer_count ?? card.offers.length) - offers.length);
@@ -15,7 +16,7 @@ const directNum = direct ? Number(direct.price_text.replace(/[£,]/g, '')) : nul
 const cheaper = direct && card.best_price != null && directNum != null && directNum - card.best_price >= 1 && !card.offers[0]?.direct
   ? `${gbp(Math.round(directNum - card.best_price))} cheaper than ${direct.retailer} direct`
   : null;
-const href = `/mattresses/${card.variant_slug}`;
+const href = link === 'model' ? `/mattress/${card.slug}` : `/mattresses/${card.variant_slug}`;
 ---
 <article class="card">
   <a class="card__media" href={href} tabindex="-1" aria-hidden="true">

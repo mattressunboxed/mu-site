@@ -1,0 +1,243 @@
+[
+ {
+  "id": "bb581c71-a7bf-4317-a2f4-db2d832dba72",
+  "slug": "alpha-delta-premium-mattress",
+  "name": "Alpha Delta Premium Mattress",
+  "short_name": "Alpha Delta Premium",
+  "brand": {
+   "name": "Alpha",
+   "slug": "alpha",
+   "logo_alt": null,
+   "logo_url": null
+  },
+  "mattress_type": {
+   "name": "Hybrid",
+   "slug": "hybrid"
+  },
+  "firmness": {
+   "name": "Medium Firm",
+   "slug": "medium-firm",
+   "order": 5
+  },
+  "firmness_text": "Medium Firm",
+  "depth_cm": null,
+  "layers_count": 6,
+  "short_summary": "The Alpha Delta Premium comes in UK Double and UK King. It's listed as Medium Firm, a feel that suits most back and combination sleepers. Pocket coils sit in individual fabric bags, which means movement on one side of the bed is less likely to disturb the other. Above them sit two comfort foam layers and a knitted cover with antibacterial, skin-sensitive properties. It is light on published detail: Alpha's own page gives no depth, spring count or trial information, so you are buying a little more on trust than with some brands.",
+  "hero_intro": "The Alpha Delta Premium is a hybrid mattress, meaning it combines pocket springs with foam comfort layers, with a medium firm feel.",
+  "hero_highlights": "<ul><li>Minimises partner disturbance</li><li>Stable edges, no roll-off feeling</li><li>Soft antibacterial knitted cover</li></ul>",
+  "why_choose_summary": "It sits at a fairly accessible price for a hybrid. The pocket spring unit is the main draw, which means better motion isolation for couples than a traditional open-coil design. Foam encasement around the edge should help the mattress hold its shape at the sides, useful if you sit on the edge to get dressed. The double quilted comfort foam adds softness at the surface while the high density layer beneath does the supportive work.",
+  "best_for": "<p><strong>Couples</strong><br>Pocket coils sit in individual fabric bags, which means movement on your side of the bed is less likely to disturb your partner.</p><p><strong>Back sleepers</strong><br>The Medium Firm feel, backed by a high density foam layer under the softer comfort foam, gives the steady support that suits sleeping on your back.</p><p><strong>Combination sleepers</strong><br>A Medium Firm rating suits people who change position through the night, with comfort foam on top and supportive layers beneath.</p><p><strong>Allergy sufferers</strong><br>The knitted cover has antibacterial, skin-sensitive properties, which makes the surface you actually touch a sensible choice if you want a cleaner-feeling sleep.</p>",
+  "not_right_for": "If you want a soft, cradling feel, the Medium Firm rating suggests this is not it. It is also only listed in UK Double and UK King, so anyone needing a single or super king will have to look elsewhere. And if published specs reassure you, the missing depth, spring count and trial details may be off-putting.",
+  "layer_details": "<p><strong>Premium Knitted Fabric</strong><br>A knitted cover with antibacterial and skin-sensitive soft properties. It is the surface you actually touch, so the soft finish matters more than it sounds.</p><p><strong>Thermobond Fiber</strong><br>A thermobond fibre layer sits beneath the cover. It adds a padded feel between you and the foam below.</p><p><strong>Two Comfort Foam Layers</strong><br>Double layers of comfort foam in the quilt plus a high density, durable soft foam layer. This is where the cushioning comes from, with the denser foam helping the surface last.</p><p><strong>Pocket Coils Spring</strong><br>Springs sit in separate bags, which means each one moves independently. Alpha says this lets couples sleep without feeling much of each other's movement.</p><p><strong>Foam Encasement</strong><br>A foam border wraps the spring unit. This supports the edges, so you can use more of the mattress surface without a roll-off feeling.</p><p><strong>Felt</strong><br>A felt base layer finishes the build. It gives the springs a stable foundation to work against.</p><p><em>Layer details from alphabeddingco.com product page, September 2026.</em></p>",
+  "assessment_basis": "<p>Assessed from Alpha's published specification for this mattress, captured September 2026, and from regular price comparison across our UK retail partners.</p>",
+  "mu_score": null,
+  "comfort_score": null,
+  "support_score": null,
+  "cooling_score": null,
+  "value_score": null,
+  "trial_nights": null,
+  "guarantee_years": null,
+  "certifications_display": null,
+  "image_url": "https://cdn.mattressonline.co.uk/content/products/full/alpha-delta-lifestyle-front.webp",
+  "image_alt": null,
+  "updated_at": "2026-12-02T18:13:48.265158+00:00",
+  "is_available": false,
+  "from_price": null,
+  "from_price_text": null,
+  "from_price_before_sale_text": null,
+  "from_price_saving_text": null,
+  "on_sale": false,
+  "sale_sizes_text": null,
+  "more_sizes_text": null,
+  "price_range_text": null,
+  "sizes_available_count": 0,
+  "price_band_label": "£301-£400",
+  "prices_checked_label": null,
+  "buy_url": null,
+  "best_retailer_name": null,
+  "best_retailer_slug": null,
+  "best_retailer_logo_url": null,
+  "best_price_size_short_name": null,
+  "best_price_variant_slug": null,
+  "direct_url": null,
+  "direct_price_text": null,
+  "direct_size_short_name": null,
+  "last_price_label": "Last seen from £334 at Mattress Online on 23 November 2026",
+  "schema_price": 334.0,
+  "schema_high_price": 334.0,
+  "schema_offer_count": 1,
+  "schema_availability": "https://schema.org/OutOfStock",
+  "gallery": [],
+  "sizes": [
+   {
+    "size": "Double",
+    "slug": "alpha-delta-premium-mattress-uk-double",
+    "on_sale": false,
+    "dimensions": "4ft 6in x 6ft 3in",
+    "price_text": null,
+    "is_available": false,
+    "before_sale_text": null
+   },
+   {
+    "size": "King Size",
+    "slug": "alpha-delta-premium-mattress-uk-king",
+    "on_sale": false,
+    "dimensions": "5ft x 6ft 6in",
+    "price_text": null,
+    "is_available": false,
+    "before_sale_text": null
+   }
+  ],
+  "faqs": [
+   {
+    "a": "It's listed as Medium Firm, a middle-of-the-road feel with a supportive lean. Alpha's own product page does not state a firmness level, so this rating is the best guide available. Medium Firm generally suits back sleepers and heavier side sleepers, although lightweight side sleepers may find it slightly too firm.",
+    "q": "Is the Alpha Delta Premium mattress firm or soft?"
+   },
+   {
+    "a": "A retailer lists a 10 year warranty. Alpha's own page does not state a guarantee, trial period or returns policy.",
+    "q": "Does the Alpha Delta Premium mattress come with a warranty?"
+   },
+   {
+    "a": "It should be a reasonable pick. The pocket coils sit in separate bags, which means each spring moves independently and you feel less of your partner's movement. Foam encasement around the edge also helps two people use the full width of the bed.",
+    "q": "Is the Alpha Delta Premium mattress good for couples?"
+   },
+   {
+    "a": "It comes in UK Double and UK King. If you need a single, double or super king, you will need to consider a different model.",
+    "q": "What sizes does the Alpha Delta Premium mattress come in?"
+   }
+  ],
+  "sleeping_positions": [
+   {
+    "name": "Back Sleeping",
+    "slug": "back-sleeping"
+   },
+   {
+    "name": "Stomach Sleeping",
+    "slug": "stomach-sleeping"
+   },
+   {
+    "name": "Combination Sleeping",
+    "slug": "combination-sleeping"
+   }
+  ],
+  "related_articles": [],
+  "comparisons": [],
+  "previous_models": [],
+  "price_sizes": [],
+  "brand_cards": [],
+  "similar_cards": [
+   {
+    "name": "Arthur Sleep Gel Arthur Mattress",
+    "size": "Single",
+    "slug": "arthur-sleep-gel-arthur-mattress",
+    "brand": "Arthur Sleep",
+    "offers": [
+     {
+      "best": true,
+      "direct": false,
+      "retailer": "Mattress Man",
+      "price_text": "£335",
+      "before_sale_text": null
+     }
+    ],
+    "on_sale": false,
+    "depth_cm": 27,
+    "firmness": "Medium",
+    "image_alt": null,
+    "image_url": "https://www.mattressman.co.uk/images/productimages/root/gel-arthur-419c4063.png",
+    "best_price": 335.0,
+    "saving_text": null,
+    "trial_nights": 60,
+    "variant_slug": "arthur-sleep-gel-arthur-mattress-uk-single",
+    "mattress_type": "Hybrid",
+    "brand_logo_url": null,
+    "retailer_count": 1,
+    "direct_price_text": null
+   },
+   {
+    "name": "Bodyshape Gel 2000 Pocket Hybrid Mattress",
+    "size": "Single",
+    "slug": "bodyshape-gel-2000-pocket-hybrid-mattress",
+    "brand": "Bodyshape",
+    "offers": [
+     {
+      "best": true,
+      "direct": false,
+      "retailer": "Mattress Online",
+      "price_text": "£335",
+      "before_sale_text": "£540"
+     }
+    ],
+    "on_sale": true,
+    "depth_cm": 25,
+    "firmness": "Medium",
+    "image_alt": null,
+    "image_url": "https://cdn.mattressonline.co.uk/content/products/full/bodyshape-gel-2000-hybrid-mattress-lifestyle.jpg",
+    "best_price": 335.0,
+    "saving_text": "Save £205",
+    "trial_nights": 100,
+    "variant_slug": "bodyshape-gel-2000-pocket-hybrid-mattress-uk-single",
+    "mattress_type": "Hybrid",
+    "brand_logo_url": null,
+    "retailer_count": 1,
+    "direct_price_text": null
+   },
+   {
+    "name": "Bodyshape Gel 2000 Pocket Mattress",
+    "size": "Single",
+    "slug": "bodyshape-gel-2000-pocket-mattress",
+    "brand": "Bodyshape",
+    "offers": [
+     {
+      "best": true,
+      "direct": false,
+      "retailer": "Mattress Online",
+      "price_text": "£332",
+      "before_sale_text": "£569"
+     }
+    ],
+    "on_sale": true,
+    "depth_cm": 26,
+    "firmness": "Medium Firm",
+    "image_alt": null,
+    "image_url": "https://cdn.mattressonline.co.uk/content/products/full/bodyshape-gel-2000-lifestyle.jpg",
+    "best_price": 332.0,
+    "saving_text": "Save £237",
+    "trial_nights": 100,
+    "variant_slug": "bodyshape-gel-2000-pocket-mattress-uk-single",
+    "mattress_type": "Hybrid",
+    "brand_logo_url": null,
+    "retailer_count": 1,
+    "direct_price_text": null
+   },
+   {
+    "name": "Bodyshape Ultra Ortho 1500 Pocket Mattress",
+    "size": "Single",
+    "slug": "bodyshape-ultra-ortho-1500-pocket-mattress",
+    "brand": "Bodyshape",
+    "offers": [
+     {
+      "best": true,
+      "direct": false,
+      "retailer": "Mattress Online",
+      "price_text": "£389",
+      "before_sale_text": "£520"
+     }
+    ],
+    "on_sale": true,
+    "depth_cm": 25,
+    "firmness": "Extra Firm",
+    "image_alt": null,
+    "image_url": "https://cdn.mattressonline.co.uk/content/products/full/bodyshape-ultra-ortho-1500-lifestyle.jpg",
+    "best_price": 389.0,
+    "saving_text": "Save £131",
+    "trial_nights": 100,
+    "variant_slug": "bodyshape-ultra-ortho-1500-pocket-mattress-uk-single",
+    "mattress_type": "Hybrid",
+    "brand_logo_url": null,
+    "retailer_count": 1,
+    "direct_price_text": null
+   }
+  ]
+ }
+]

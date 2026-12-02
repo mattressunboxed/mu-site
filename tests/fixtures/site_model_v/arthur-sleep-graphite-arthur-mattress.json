@@ -1,0 +1,482 @@
+[
+ {
+  "id": "bef0252a-b17c-45a5-8cd3-99796adb1b08",
+  "slug": "arthur-sleep-graphite-arthur-mattress",
+  "name": "Arthur Sleep Graphite Arthur Mattress",
+  "short_name": "Arthur Sleep Graphite Arthur",
+  "brand": {
+   "name": "Arthur Sleep",
+   "slug": "arthur-sleep",
+   "logo_alt": null,
+   "logo_url": null
+  },
+  "mattress_type": {
+   "name": "Pocket Spring",
+   "slug": "pocket-spring"
+  },
+  "firmness": null,
+  "firmness_text": null,
+  "depth_cm": null,
+  "layers_count": null,
+  "short_summary": "The Graphite Arthur comes in five sizes, from UK Single up to UK Super King. Published detail on this model is thin: the listing we found does not state the depth, spring count or firmness, so it is harder to judge fit than with most mattresses. Mattressman lists a 60-night trial and free next day delivery on its own terms.",
+  "hero_intro": "The Graphite Arthur from Arthur Sleep is a pocket spring mattress, which means the springs are individually wrapped in fabric pockets so they respond to your body separately rather than moving as one unit.",
+  "hero_highlights": null,
+  "why_choose_summary": "Pocket springs are a sensible starting point if you share a bed, since each spring compresses independently and that tends to limit how much of your partner's movement you feel. This sits in accessible territory for a pocket sprung mattress. Buying through Mattressman also brings that retailer's 60-night trial, which gives you a proper stretch of nights to decide rather than a quick showroom lie-down.",
+  "best_for": "<p><strong>Couples</strong><br>Pocket springs compress independently, which tends to limit how much of your partner's movement you feel when sharing a bed.</p><p><strong>Combination sleepers</strong><br>A 60-night trial gives you plenty of time to see whether the mattress copes with changing positions through the night before committing.</p><p><strong>Guest rooms</strong><br>Five sizes from UK Single up to UK Super King make it easy to match the mattress to a spare room of almost any size.</p>",
+  "not_right_for": "If you want to compare specifications carefully before buying, this model may frustrate you: no firmness rating, spring count or depth is published, so lightweight or heavier sleepers cannot easily judge suitability in advance.",
+  "layer_details": null,
+  "assessment_basis": "<p>Assessed from the specification published by Mattress Man, captured September 2026, and from regular price comparison across our UK retail partners.</p>",
+  "mu_score": null,
+  "comfort_score": null,
+  "support_score": null,
+  "cooling_score": null,
+  "value_score": null,
+  "trial_nights": 60,
+  "guarantee_years": null,
+  "certifications_display": null,
+  "image_url": "https://www.mattressman.co.uk/images/productimages/root/graphite-arthur-fc7f61bb.png",
+  "image_alt": null,
+  "updated_at": "2026-12-02T18:13:45.407391+00:00",
+  "is_available": true,
+  "from_price": 525.0,
+  "from_price_text": "£525",
+  "from_price_before_sale_text": null,
+  "from_price_saving_text": null,
+  "on_sale": false,
+  "sale_sizes_text": null,
+  "more_sizes_text": null,
+  "price_range_text": "£525 to £1,122",
+  "sizes_available_count": 5,
+  "price_band_label": "£401-£600",
+  "prices_checked_label": "2 December 2026",
+  "buy_url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL3BjbGljay5waHA_cD00NTA1MDg2NzE4MiZhPTgwNzgzOSZtPTEyOTg",
+  "best_retailer_name": "Mattress Man",
+  "best_retailer_slug": "mattress-man",
+  "best_retailer_logo_url": null,
+  "best_price_size_short_name": "Single",
+  "best_price_variant_slug": "arthur-sleep-graphite-arthur-mattress-uk-single",
+  "direct_url": null,
+  "direct_price_text": null,
+  "direct_size_short_name": null,
+  "last_price_label": null,
+  "schema_price": 525.0,
+  "schema_high_price": 1121.15,
+  "schema_offer_count": 5,
+  "schema_availability": "https://schema.org/InStock",
+  "gallery": [],
+  "sizes": [
+   {
+    "size": "Single",
+    "slug": "arthur-sleep-graphite-arthur-mattress-uk-single",
+    "on_sale": false,
+    "dimensions": "3ft x 6ft 3in",
+    "price_text": "£525",
+    "is_available": true,
+    "before_sale_text": null
+   },
+   {
+    "size": "Small Double",
+    "slug": "arthur-sleep-graphite-arthur-mattress-uk-small-double",
+    "on_sale": false,
+    "dimensions": "4ft x 6ft 3in",
+    "price_text": "£855.10",
+    "is_available": true,
+    "before_sale_text": null
+   },
+   {
+    "size": "Double",
+    "slug": "arthur-sleep-graphite-arthur-mattress-uk-double",
+    "on_sale": false,
+    "dimensions": "4ft 6in x 6ft 3in",
+    "price_text": "£719.10",
+    "is_available": true,
+    "before_sale_text": null
+   },
+   {
+    "size": "King Size",
+    "slug": "arthur-sleep-graphite-arthur-mattress-uk-king",
+    "on_sale": false,
+    "dimensions": "5ft x 6ft 6in",
+    "price_text": "£818.10",
+    "is_available": true,
+    "before_sale_text": null
+   },
+   {
+    "size": "Super King",
+    "slug": "arthur-sleep-graphite-arthur-mattress-uk-super-king",
+    "on_sale": false,
+    "dimensions": "6ft x 6ft 6in",
+    "price_text": "£1,121.15",
+    "is_available": true,
+    "before_sale_text": null
+   }
+  ],
+  "faqs": [
+   {
+    "a": "Five UK sizes are available: Single, Small Double, Double, King and Super King.",
+    "q": "What sizes does the Arthur Sleep Graphite Arthur mattress come in?"
+   },
+   {
+    "a": "Mattressman lists a 60-night trial. That is the retailer's own offer rather than a manufacturer promise, so check the terms with them directly before you buy.",
+    "q": "Does the Arthur Sleep Graphite Arthur mattress come with a trial?"
+   },
+   {
+    "a": "Mattressman lists free next day delivery for this mattress, with a handling time of 0 to 1 days and transit of 1 to 3 days. These are the retailer's delivery terms, so confirm availability for your postcode at checkout.",
+    "q": "How quickly can the Graphite Arthur mattress be delivered?"
+   },
+   {
+    "a": "Yes. It uses pocket springs, meaning each spring sits in its own fabric pocket and moves independently, which helps limit motion transfer between partners. The spring count and construction layers are not published on the listing we found.",
+    "q": "Is the Arthur Sleep Graphite Arthur a pocket spring mattress?"
+   }
+  ],
+  "sleeping_positions": [],
+  "related_articles": [],
+  "comparisons": [],
+  "previous_models": [],
+  "price_sizes": [
+   {
+    "best": true,
+    "size": "Single",
+    "slug": "arthur-sleep-graphite-arthur-mattress-uk-single",
+    "prices": [
+     {
+      "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL3BjbGljay5waHA_cD00NTA1MDg2NzE4MiZhPTgwNzgzOSZtPTEyOTg",
+      "best": true,
+      "price": 525.0,
+      "direct": false,
+      "logo_url": null,
+      "retailer": "Mattress Man",
+      "price_text": "£525",
+      "saving_text": null,
+      "retailer_slug": "mattress-man",
+      "before_sale_text": null,
+      "direct_link_only": false
+     }
+    ],
+    "width_cm": 90,
+    "length_cm": 190,
+    "size_name": "UK Single"
+   },
+   {
+    "best": false,
+    "size": "Small Double",
+    "slug": "arthur-sleep-graphite-arthur-mattress-uk-small-double",
+    "prices": [
+     {
+      "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL3BjbGljay5waHA_cD00NTA1MDg2NzE4MyZhPTgwNzgzOSZtPTEyOTg",
+      "best": true,
+      "price": 855.1,
+      "direct": false,
+      "logo_url": null,
+      "retailer": "Mattress Man",
+      "price_text": "£855.10",
+      "saving_text": null,
+      "retailer_slug": "mattress-man",
+      "before_sale_text": null,
+      "direct_link_only": false
+     }
+    ],
+    "width_cm": 120,
+    "length_cm": 190,
+    "size_name": "UK Small Double"
+   },
+   {
+    "best": false,
+    "size": "Double",
+    "slug": "arthur-sleep-graphite-arthur-mattress-uk-double",
+    "prices": [
+     {
+      "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL3BjbGljay5waHA_cD00NTA1MDg2NzE4NCZhPTgwNzgzOSZtPTEyOTg",
+      "best": true,
+      "price": 719.1,
+      "direct": false,
+      "logo_url": null,
+      "retailer": "Mattress Man",
+      "price_text": "£719.10",
+      "saving_text": null,
+      "retailer_slug": "mattress-man",
+      "before_sale_text": null,
+      "direct_link_only": false
+     }
+    ],
+    "width_cm": 135,
+    "length_cm": 190,
+    "size_name": "UK Double"
+   },
+   {
+    "best": false,
+    "size": "King Size",
+    "slug": "arthur-sleep-graphite-arthur-mattress-uk-king",
+    "prices": [
+     {
+      "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL3BjbGljay5waHA_cD00NTA1MDg2NzE4NSZhPTgwNzgzOSZtPTEyOTg",
+      "best": true,
+      "price": 818.1,
+      "direct": false,
+      "logo_url": null,
+      "retailer": "Mattress Man",
+      "price_text": "£818.10",
+      "saving_text": null,
+      "retailer_slug": "mattress-man",
+      "before_sale_text": null,
+      "direct_link_only": false
+     }
+    ],
+    "width_cm": 150,
+    "length_cm": 200,
+    "size_name": "UK King"
+   },
+   {
+    "best": false,
+    "size": "Super King",
+    "slug": "arthur-sleep-graphite-arthur-mattress-uk-super-king",
+    "prices": [
+     {
+      "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL3BjbGljay5waHA_cD00NTA1MDg2NzE4NiZhPTgwNzgzOSZtPTEyOTg",
+      "best": true,
+      "price": 1121.15,
+      "direct": false,
+      "logo_url": null,
+      "retailer": "Mattress Man",
+      "price_text": "£1,121.15",
+      "saving_text": null,
+      "retailer_slug": "mattress-man",
+      "before_sale_text": null,
+      "direct_link_only": false
+     }
+    ],
+    "width_cm": 180,
+    "length_cm": 200,
+    "size_name": "UK Super King"
+   }
+  ],
+  "brand_cards": [
+   {
+    "name": "Arthur Sleep Everyday Arthur Mattress",
+    "size": "Single",
+    "slug": "arthur-sleep-everyday-arthur-mattress",
+    "brand": "Arthur Sleep",
+    "offers": [
+     {
+      "best": true,
+      "direct": false,
+      "retailer": "Mattress Man",
+      "price_text": "£205",
+      "before_sale_text": null
+     }
+    ],
+    "on_sale": false,
+    "depth_cm": null,
+    "firmness": "Medium",
+    "image_alt": null,
+    "image_url": "https://www.mattressman.co.uk/images/productimages/root/everyday-arthur-40995690.png",
+    "best_price": 205.0,
+    "saving_text": null,
+    "trial_nights": 60,
+    "variant_slug": "arthur-sleep-everyday-arthur-mattress-uk-single",
+    "mattress_type": "Pocket Spring",
+    "brand_logo_url": null,
+    "retailer_count": 1,
+    "direct_price_text": null
+   },
+   {
+    "name": "Arthur Sleep Cool Memory Mattress",
+    "size": "Single",
+    "slug": "arthur-sleep-cool-memory-mattress",
+    "brand": "Arthur Sleep",
+    "offers": [
+     {
+      "best": true,
+      "direct": false,
+      "retailer": "Mattress Man",
+      "price_text": "£225",
+      "before_sale_text": null
+     }
+    ],
+    "on_sale": false,
+    "depth_cm": null,
+    "firmness": "Medium Firm",
+    "image_alt": null,
+    "image_url": "https://www.mattressman.co.uk/images/productimages/root/cool-memory-1f17b9fd.png",
+    "best_price": 225.0,
+    "saving_text": null,
+    "trial_nights": null,
+    "variant_slug": "arthur-sleep-cool-memory-mattress-uk-single",
+    "mattress_type": "Hybrid",
+    "brand_logo_url": null,
+    "retailer_count": 1,
+    "direct_price_text": null
+   },
+   {
+    "name": "Arthur Sleep Cool Comfort Mattress",
+    "size": "Single",
+    "slug": "arthur-sleep-cool-comfort-mattress",
+    "brand": "Arthur Sleep",
+    "offers": [
+     {
+      "best": true,
+      "direct": false,
+      "retailer": "Mattress Man",
+      "price_text": "£279",
+      "before_sale_text": null
+     }
+    ],
+    "on_sale": false,
+    "depth_cm": null,
+    "firmness": "Medium",
+    "image_alt": null,
+    "image_url": "https://www.mattressman.co.uk/images/productimages/root/cool-comfort-1a6188ca.png",
+    "best_price": 279.0,
+    "saving_text": null,
+    "trial_nights": null,
+    "variant_slug": "arthur-sleep-cool-comfort-mattress-uk-single",
+    "mattress_type": "Pocket Spring",
+    "brand_logo_url": null,
+    "retailer_count": 1,
+    "direct_price_text": null
+   },
+   {
+    "name": "Arthur Sleep Cool Gel Mattress",
+    "size": "Small Double",
+    "slug": "arthur-sleep-cool-gel-mattress",
+    "brand": "Arthur Sleep",
+    "offers": [
+     {
+      "best": true,
+      "direct": false,
+      "retailer": "Mattress Man",
+      "price_text": "£279",
+      "before_sale_text": null
+     }
+    ],
+    "on_sale": false,
+    "depth_cm": null,
+    "firmness": "Medium",
+    "image_alt": null,
+    "image_url": "https://www.mattressman.co.uk/images/productimages/root/cool-gel-3fd47cca.png",
+    "best_price": 279.0,
+    "saving_text": null,
+    "trial_nights": 60,
+    "variant_slug": "arthur-sleep-cool-gel-mattress-uk-small-double",
+    "mattress_type": "Hybrid",
+    "brand_logo_url": null,
+    "retailer_count": 1,
+    "direct_price_text": null
+   }
+  ],
+  "similar_cards": [
+   {
+    "name": "Silentnight SleepResponse Breatheasy 1000 Pocket Sprung Mattress",
+    "size": "Single",
+    "slug": "silentnight-sleepresponse-breatheasy-1000-pocket-sprung-mattress",
+    "brand": "Silentnight",
+    "offers": [
+     {
+      "best": true,
+      "direct": false,
+      "retailer": "Dreams",
+      "price_text": "£524",
+      "before_sale_text": null
+     }
+    ],
+    "on_sale": false,
+    "depth_cm": 36,
+    "firmness": null,
+    "image_alt": "Image of Silentnight SleepResponse Breatheasy 1000 Pocket Sprung Mattress",
+    "image_url": "https://img.dreams.co.uk/i/dreams/135-01621_cut-out_01_Breatheasy1000?.jpg",
+    "best_price": 524.0,
+    "saving_text": null,
+    "trial_nights": null,
+    "variant_slug": "silentnight-sleepresponse-breatheasy-1000-pocket-sprung-mattress-uk-single",
+    "mattress_type": "Pocket Spring",
+    "brand_logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/609ea185ff409fa0c29599f8_silentnight-logo.jpg",
+    "retailer_count": 1,
+    "direct_price_text": null
+   },
+   {
+    "name": "Mlily Haluna Natural Pocket 2500 Mattress in a Box",
+    "size": "Single",
+    "slug": "mlily-haluna-natural-pocket-2500-mattress-in-a-box",
+    "brand": "Mlily",
+    "offers": [
+     {
+      "best": true,
+      "direct": false,
+      "retailer": "Archers Sleepcentre",
+      "price_text": "£523.20",
+      "before_sale_text": null
+     }
+    ],
+    "on_sale": false,
+    "depth_cm": 27,
+    "firmness": null,
+    "image_alt": null,
+    "image_url": "https://www.archerssleepcentre.co.uk/images/products/standard/_91150.jpg",
+    "best_price": 523.2,
+    "saving_text": null,
+    "trial_nights": 42,
+    "variant_slug": "mlily-haluna-natural-pocket-2500-mattress-in-a-box-uk-single",
+    "mattress_type": "Pocket Spring",
+    "brand_logo_url": null,
+    "retailer_count": 1,
+    "direct_price_text": null
+   },
+   {
+    "name": "Millbrook Smooth Tech Luxury 1000 Pocket Mattress",
+    "size": "Single",
+    "slug": "millbrook-smooth-tech-luxury-1000-pocket-mattress",
+    "brand": "Millbrook",
+    "offers": [
+     {
+      "best": true,
+      "direct": false,
+      "retailer": "Mattress Online",
+      "price_text": "£529",
+      "before_sale_text": "£739"
+     }
+    ],
+    "on_sale": true,
+    "depth_cm": 28,
+    "firmness": "Medium Firm",
+    "image_alt": null,
+    "image_url": "https://cdn.mattressonline.co.uk/content/products/full/millbrook-smooth-tech-store-1000-lifestyle.jpg",
+    "best_price": 529.0,
+    "saving_text": "Save £210",
+    "trial_nights": 100,
+    "variant_slug": "millbrook-smooth-tech-luxury-1000-pocket-mattress-uk-single",
+    "mattress_type": "Pocket Spring",
+    "brand_logo_url": null,
+    "retailer_count": 1,
+    "direct_price_text": null
+   },
+   {
+    "name": "Silentnight Plant Based 1200 Mattress",
+    "size": "Single",
+    "slug": "silentnight-plant-based-1200-mattress",
+    "brand": "Silentnight",
+    "offers": [
+     {
+      "best": true,
+      "direct": true,
+      "retailer": "Silentnight",
+      "price_text": "£519",
+      "before_sale_text": null
+     }
+    ],
+    "on_sale": false,
+    "depth_cm": 26,
+    "firmness": "Medium",
+    "image_alt": null,
+    "image_url": "https://cdn.mattressonline.co.uk/content/products/full/plant-based-1200-lifestyle-semi-dressed-side-angle.jpg",
+    "best_price": 519.0,
+    "saving_text": null,
+    "trial_nights": 60,
+    "variant_slug": "silentnight-plant-based-1200-mattress-uk-single",
+    "mattress_type": "Pocket Spring",
+    "brand_logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/609ea185ff409fa0c29599f8_silentnight-logo.jpg",
+    "retailer_count": 1,
+    "direct_price_text": null
+   }
+  ]
+ }
+]

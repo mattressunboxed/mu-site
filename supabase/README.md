@@ -16,12 +16,14 @@ Task #131. Applied to production on 2 Dec 2026 with Steven's go-ahead. File name
 | `20261202213013_site_assets.sql` | `site_assets`: the matching table of original Webflow address to tidy R2 address. |
 | `20261202215417_site_variant_page.sql` | `site_variant_v` gains model details, size tile dimensions and last-seen prices, and up to four similar mattresses at the same size and price band for the listing cards. |
 | `20261202220436_site_view_function_grants.sql` | Lets the site's key run the two formatting functions the site views use (`mu_gbp_short`, `mu_ordinal_date`). Until this, the site's key could read `site_stats_v` but not `site_variant_v` or `site_model_v`. |
+| `20261202224807_site_model_page.sql` | `site_model_v` gains what the model page shows below the fold: every size's retailer prices for the "Prices and sizes" switcher, up to four other mattresses from the brand, up to four similar mattresses (same price range, other brands, same type first, then closest price), and images for the comparison cards. |
+| `20261202225022_site_model_page_speed.sql` | The same view, read faster: about 400 ms down to about 130 ms per model page, with identical output (checked on 40 models). |
 
 Checks on 2 Dec 2026:
 - Dry run first: all applied inside one transaction on production and rolled back.
 - 1,500 models and 6,602 sizes compared with the views that feed Webflow today: 0 differences, before and after applying.
 - Field by field against Webflow, including drafts and archived items: see `docs/webflow-field-map.md`.
-- One model page read: 143 ms, 10 KB. One size page: 97 ms, 9 KB.
+- One model page read: 143 ms, 10 KB. One size page: 97 ms, 9 KB. After the model page columns: 130 ms, 20 to 35 KB.
 - The site's key can read the site views and nothing new besides; RLS is on for every new table. (The page views were only readable once the function grants below were added on 2 Dec; the first check missed that it was tested as the owner.)
 - All additive: no live view, function, table or job changed. The two later files only replace the new site's own views (`site_variant_v`, `site_model_v`).
 

@@ -1,0 +1,25 @@
+---
+// Mobile price bar (Figma "Mobile price bar", model page / Mobile): fixed to the bottom of the
+// screen on phones, with the best price, where it is and a "Get deal" button.
+import { asset } from '../../lib/assets';
+interface Props { price: string; retailer: string | null; logo: string | null; url: string; mattress: string }
+const { price, retailer, logo, url, mattress } = Astro.props;
+---
+<div class="bar" aria-label="Best price">
+  {logo ? <img class="bar__logo" src={asset(logo)} alt="" width="36" height="36" loading="lazy" /> : <span class="bar__logo" />}
+  <span class="bar__price">
+    <span class="p-lg semibold">{price}</span>
+    {retailer && <span class="p-xs grey">Best price at {retailer}</span>}
+  </span>
+  <a class="btn btn--primary btn--sm" href={url} target="_blank" rel="sponsored noopener" data-retailer={retailer} data-mattress={mattress}>Get deal</a>
+</div>
+<style>
+  .bar { display: none; }
+  @media (max-width: 767px) {
+    .bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem max(1rem, env(safe-area-inset-right, 0px)) calc(0.75rem + env(safe-area-inset-bottom, 0px)) max(1rem, env(safe-area-inset-left, 0px)); border-top: 1px solid var(--color-extra-light-grey); background: var(--color-white); }
+    :global(body) { padding-bottom: 4rem; }
+  }
+  .bar__logo { flex: none; width: 2.25rem; height: 2.25rem; border: 1px solid var(--color-extra-light-grey); border-radius: 50%; object-fit: cover; background: var(--color-off-white); }
+  .bar__price { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+  .bar__price .grey { color: var(--color-slate-grey); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+</style>
