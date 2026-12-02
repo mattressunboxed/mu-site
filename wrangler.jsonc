@@ -13,5 +13,7 @@
     "SUPABASE_READ_KEY": "sb_publishable_VswJ6C8p2KIyji22FkbnmQ_RRCLrmth"
   },
   // The existing search Worker builds the search index; the site serves it same-origin at /api/search-index.
-  "services": [{ "binding": "MU_SEARCH", "service": "mu-search" }]
+  "services": [{ "binding": "MU_SEARCH", "service": "mu-search" }],
+  // Last good copies of data the site reads from Supabase (redirect rules first).
+  "kv_namespaces": [{ "binding": "SITE_DATA", "id": "aab8c0f3803043c09c69be4cc8102ae2" }]
 }

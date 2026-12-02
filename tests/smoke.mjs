@@ -28,5 +28,35 @@ check(missing.status === 404, 'missing page returns 404');
 const slash = await get('/style-guide/?a=1');
 check(slash.status === 301 && /\/style-guide\?a=1$/.test(slash.headers.get('location') || ''), 'trailing slash 301s to no slash, keeping the query');
 
+// Redirects (rules from Supabase; fire only where the page doesn't exist)
+const r1 = await get('/glossary/firm?utm_source=test');
+check(r1.status === 301 && r1.headers.get('location') === '/firmness/firm?utm_source=test', 'redirect rule fires, keeping the query');
+const r2 = await get('/versus-articles/simba-vs-emma');
+check(r2.status === 301 && r2.headers.get('location') === '/comparisons/mattress-comparisons/simba-vs-emma', 'exact rule beats the wildcard');
+const r3 = await get('/author/jo');
+check(r3.status === 301 && r3.headers.get('location') === '/authors/jo', 'wildcard rule fills %1');
+const r4 = await get('/style-guide');
+check(r4.status === 200, 'an existing page is never redirected');
+
+// Sitemaps, compared with the live Webflow sitemap recorded in data/baseline
+const idx = await get('/sitemap.xml');
+const idxBody = await idx.text();
+check(idx.status === 200 && /<sitemapindex/.test(idxBody), 'sitemap index returns 200');
+const files = [...idxBody.matchAll(/<loc>[^<]*\/sitemaps\/([a-z-]+)\.xml<\/loc>/g)].map((m) => m[1]);
+check(files.length === 9, `sitemap index lists 9 files (${files.length})`);
+const { readFile } = await import('node:fs/promises');
+const live = new Set((await readFile(new URL('../data/baseline/sitemap-urls.txt', import.meta.url), 'utf8')).split('\n').filter(Boolean));
+const mine = new Set();
+for (const f of files) {
+  const body = await (await get(`/sitemaps/${f}.xml`)).text();
+  for (const m of body.matchAll(/<loc>https:\/\/www\.mattressunboxed\.co\.uk([^<]*)<\/loc>/g)) mine.add(m[1] || '/');
+}
+const onlyLive = [...live].filter((p) => !mine.has(p));
+const onlyNew = [...mine].filter((p) => !live.has(p));
+console.log(`     sitemap: ${mine.size} URLs; live has ${live.size}; ${onlyLive.length} only on live, ${onlyNew.length} only new`);
+if (onlyLive.length) console.log('     only on live (first 10):', onlyLive.slice(0, 10).join(' '));
+if (onlyNew.length) console.log('     only new (first 10):', onlyNew.slice(0, 10).join(' '));
+check(onlyLive.length < live.size * 0.02, 'sitemap within 2% of the live one');
+
 if (failures.length) { console.error(`\n${failures.length} failed`); process.exit(1); }
 console.log('\nAll passed');
