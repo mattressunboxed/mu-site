@@ -1,0 +1,39 @@
+name: Export Webflow to Supabase
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Read and report only, write nothing
+        type: boolean
+        default: true
+      step:
+        description: What to run
+        type: choice
+        options: [all, archive, map]
+        default: all
+
+permissions:
+  contents: read
+
+concurrency:
+  group: export-webflow
+  cancel-in-progress: false
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Export
+        env:
+          WEBFLOW_TOKEN: ${{ secrets.WEBFLOW_TOKEN }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          SUPABASE_URL: https://ivfxgyjntkqenwowrvds.supabase.co
+          DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+          STEP: ${{ inputs.step }}
+        run: node scripts/export-webflow/index.mjs
