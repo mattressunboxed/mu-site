@@ -37,7 +37,7 @@ Captured 2 Dec 2026 from the live Webflow site: 62 pages in all.
 | /advertise | Advertise (noindex) | none, by design |
 | /404 | Not found (served for any missing URL) | none, by design |
 | /search | Search Results (noindex; retires per the plan) | none, by design |
-| /style-guide | Style guide | draft, not live |
+| /style-guide | Style guide | draft, not live. Not carried over (Steven, 2 Dec): the new site has its own style guide |
 | /mattress-fire-safety-labels | Mattress fire safety labels | draft, not live (has schema ready) |
 
 **14 published CMS templates**: the item slug goes at the end.
@@ -59,7 +59,7 @@ Captured 2 Dec 2026 from the live Webflow site: 62 pages in all.
 | /glossary/[slug] | Glossaries | 26 |
 | /comparisons/mattress-comparisons/[slug] | Mattress Comparisons (in the Comparisons folder) | 29 |
 
-The Reviews folder holds only the Mattress Reviews template (/reviews/mattress-reviews/[slug]), which no longer publishes; its old URLs redirect (v3.11). The other 17 templates (Prices, Previous Models, Site Stats, MOTW, Policies, Constructions, Price Ranges, Nav Menus and the retired collections) have no public pages. A hub and its template share a base path (for example /mattress-sizes and /mattress-sizes/uk-king), which the new site mirrors with an index page and a [slug] page in the same folder. No URL has a trailing slash.
+The Reviews folder holds only the Mattress Reviews template (/reviews/mattress-reviews/[slug]), which no longer publishes. Not carried over (Steven, 2 Dec): the folder is redundant, and its old URLs keep redirecting through the v3.11 rules. The other 17 templates (Prices, Previous Models, Site Stats, MOTW, Policies, Constructions, Price Ranges, Nav Menus and the retired collections) have no public pages. A hub and its template share a base path (for example /mattress-sizes and /mattress-sizes/uk-king), which the new site mirrors with an index page and a [slug] page in the same folder. No URL has a trailing slash.
 
 ## Schema (`schema/`)
 
