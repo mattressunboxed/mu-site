@@ -33,7 +33,7 @@ const webflowRefs = html.match(/https:\/\/(cdn\.prod\.website-files\.com|uploads
 check(webflowRefs.length === 0, `home loads nothing from Webflow (${webflowRefs.length})`);
 const og = (html.match(/property="og:image" content="([^"]+)"/) || [])[1];
 const ogRes = og ? await fetch(og, { method: 'HEAD' }) : null;
-check(!!ogRes && ogRes.ok, 'share image is served from R2');
+check(!!ogRes && ogRes.ok && og.startsWith('https://images.mattressunboxed.co.uk/assets/'), 'share image is served from R2 under /assets/');
 
 // Redirects (rules from Supabase; fire only where the page doesn't exist)
 const r1 = await get('/glossary/firm?utm_source=test');

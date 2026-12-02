@@ -137,8 +137,9 @@ await Promise.all(Array.from({ length: 6 }, worker));
 const notServed = [];
 for (const [path, rec] of byPath) {
   const res = await fetch(publicUrl(`${FOLDER}/${rec.name}`), { method: 'HEAD' });
-  if (res.ok) rec.bytes = res.headers.get('content-length') || rec.bytes;
-  else notServed.push([path, res.status]);
+  if (!res.ok) { notServed.push([path, res.status]); continue; }
+  const head = await s3.send(new HeadObjectCommand({ Bucket: BUCKET, Key: `${FOLDER}/${rec.name}` }));
+  rec.bytes = String(head.ContentLength ?? rec.bytes);
 }
 await say(`Copied ${copied}, already there ${kept}, failed ${failed.length}. Served: ${byPath.size - notServed.length} of ${byPath.size}.`);
 for (const [p, why] of failed) await say(`- failed: ${p} (${why})`);
