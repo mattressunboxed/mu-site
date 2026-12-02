@@ -84,7 +84,9 @@ async function worker() {
     const key = keyFor(url);
     try {
       if (await exists(key)) { skipped++; manifest.push([url, key, '', 'already in R2']); continue; }
-      const res = await fetch(url);
+      let res = await fetch(url);
+      // A few library files are only served from Webflow's S3 address, not its CDN.
+      if (!res.ok) res = await fetch(url.replace(/^https:\/\/[^/]+\//, 'https://s3.amazonaws.com/webflow-prod-assets/'));
       if (!res.ok) throw new Error(`Webflow answered ${res.status}`);
       const body = Buffer.from(await res.arrayBuffer());
       const type = res.headers.get('content-type') || 'application/octet-stream';
