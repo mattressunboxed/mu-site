@@ -2,25 +2,29 @@
 // Listing card, borderless (Figma 10:5128): the image is the card's edge. Pills for a sale,
 // brand logo, the mattress name and its specs, up to three retailer prices at this size (the
 // cheapest row tinted green), and a button to the size page (or, with link="model", the
-// mattress page).
+// mattress page). Listing pages pass a card with its own link, green row, saving line and
+// stock note already worked out (src/lib/data/listings.ts).
 import type { SimilarCard } from '../../lib/data/variant';
+import type { ListingCardData } from '../../lib/data/listings';
 import { asset } from '../../lib/assets';
 import { gbp } from '../../lib/format';
-interface Props { card: SimilarCard; link?: 'size' | 'model' }
-const { card, link = 'size' } = Astro.props;
+interface Props { card: SimilarCard | ListingCardData; link?: 'size' | 'model'; eager?: boolean }
+const { card, link = 'size', eager = false } = Astro.props;
+const listing = 'href' in card ? card : null;
 const specs = [card.mattress_type, card.firmness, card.depth_cm ? `${card.depth_cm}cm` : null, card.trial_nights ? `${card.trial_nights}-night trial` : null].filter(Boolean).join(', ');
 const offers = card.offers.slice(0, 3);
 const more = Math.max(0, (card.retailer_count ?? card.offers.length) - offers.length);
 const direct = card.offers.find((o) => o.direct);
 const directNum = direct ? Number(direct.price_text.replace(/[£,]/g, '')) : null;
-const cheaper = direct && card.best_price != null && directNum != null && directNum - card.best_price >= 1 && !card.offers[0]?.direct
+const cheaperCalc = direct && card.best_price != null && directNum != null && directNum - card.best_price >= 1 && !card.offers[0]?.direct
   ? `${gbp(Math.round(directNum - card.best_price))} cheaper than ${direct.retailer} direct`
   : null;
-const href = link === 'model' ? `/mattress/${card.slug}` : `/mattresses/${card.variant_slug}`;
+const cheaper = listing ? listing.cheaper_text : cheaperCalc;
+const href = listing ? listing.href : link === 'model' ? `/mattress/${card.slug}` : `/mattresses/${card.variant_slug}`;
 ---
 <article class="card">
   <a class="card__media" href={href} tabindex="-1" aria-hidden="true">
-    {card.image_url && <img src={asset(card.image_url)} alt="" width="396" height="210" loading="lazy" decoding="async" />}
+    {card.image_url && <img src={asset(card.image_url)} alt="" width="396" height="210" loading={eager ? 'eager' : 'lazy'} decoding="async" />}
     {(card.on_sale || card.saving_text) && (
       <span class="card__pills">
         {card.on_sale && <span class="pill pill--red">On sale</span>}
@@ -34,10 +38,11 @@ const href = link === 'model' ? `/mattress/${card.slug}` : `/mattresses/${card.v
     {specs && <p class="p-xs medium grey">{specs}</p>}
   </div>
   <div class="card__ladder">
-    <p class="p-xs grey">Size: {card.size}</p>
+    {card.size && offers.length > 0 && <p class="p-xs grey">Size: {card.size}</p>}
+    {listing?.stock_note && <p class="p-sm grey">{listing.stock_note}</p>}
     <ul class="ladder">
       {offers.map((o, i) => (
-        <li class:list={['ladder__row', i === 0 && 'is-best']}>
+        <li class:list={['ladder__row', (listing ? o.best : i === 0) && 'is-best']}>
           <span class="p-sm">{o.retailer}{o.direct && ' (direct)'}</span>
           <span class="ladder__price p-sm">
             {o.before_sale_text && <s class="grey">{o.before_sale_text}</s>}

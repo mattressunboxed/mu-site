@@ -1,0 +1,483 @@
+---
+// Listings: toolbar (count, sort, filter), active filter chips, the cards, "Load 30 more", the
+// filter drawer and the phone sort sheet. Everything is rendered on the server from the address
+// (src/lib/data/listings.ts), so it all works without script: the drawer is a form that reloads
+// the page, sort and chips are links, and "Load 30 more" is a link to the next page. The script
+// below makes the same requests in the background and swaps the results in place.
+// Behaviour as the live listings (decisions 17 and 19 Oct 2026): filters open from the right on
+// desktop and as a bottom sheet on phones, with drill-in groups, a brand search and a price slider;
+// a fresh visit shows the picks order with no sort highlighted.
+import ListingCard from '../product/ListingCard.astro';
+import Icon from '../Icon.astro';
+import { FACETS, FACET_LABELS, SORTS, PAGE_SIZE, money, stateQuery, isFiltered, type ListingResult, type ListingState } from '../../lib/data/listings';
+
+interface Props { result: ListingResult; state: ListingState; basePath: string; noun?: string }
+const { result: r, state: st, basePath, noun = 'mattresses' } = Astro.props;
+const n = (x: number) => x.toLocaleString('en-GB');
+const filtered = isFiltered(st);
+const activeCount = FACETS.reduce((a, f) => a + st.sel[f].size, 0) + (st.min !== null || st.max !== null ? 1 : 0) + (st.sale ? 1 : 0) + (st.direct ? 1 : 0);
+const first = (r.page - 1) * PAGE_SIZE + 1;
+const last = Math.min(r.total, r.page * PAGE_SIZE);
+const nextHref = r.page < r.pages ? basePath + stateQuery(st, { page: r.page + 1 }) : null;
+const restLeft = Math.min(PAGE_SIZE, r.total - last);
+const sortHref = (k: string) => basePath + stateQuery(st, { sort: (st.sort === k ? 'featured' : k) as ListingState['sort'], page: 1 });
+const clearHref = basePath + stateQuery({ ...st, sel: { size: new Set(), brand: new Set(), firmness: new Set(), construction: new Set() }, min: null, max: null, sale: false, direct: false, q: '' }, { page: 1 });
+const summary = (f: (typeof FACETS)[number]) => r.facets[f].filter((o) => o.selected).map((o) => o.name).join(', ');
+const priceSummary = st.min !== null || st.max !== null
+  ? st.min !== null && st.max !== null ? `${money(st.min)} to ${money(st.max)}` : st.max !== null ? `Under ${money(st.max)}` : `From ${money(st.min!)}`
+  : '';
+const compareSummary = r.compare.filter((c) => c.selected).map((c) => c.label).join(', ');
+const lo = r.price?.lo ?? 0;
+const hi = r.price?.hi ?? 0;
+const vMin = st.min ?? lo;
+const vMax = st.max ?? hi;
+const fillL = hi > lo ? ((vMin - lo) / (hi - lo)) * 100 : 0;
+const fillR = hi > lo ? ((hi - vMax) / (hi - lo)) * 100 : 0;
+const groups: { key: string; title: string; summary: string }[] = [
+  { key: 'compare', title: 'Comparison', summary: compareSummary },
+  { key: 'size', title: FACET_LABELS.size, summary: summary('size') },
+  { key: 'price', title: r.price?.title ?? 'Price', summary: priceSummary },
+  { key: 'brand', title: FACET_LABELS.brand, summary: summary('brand') },
+  { key: 'firmness', title: FACET_LABELS.firmness, summary: summary('firmness') },
+  { key: 'construction', title: FACET_LABELS.construction, summary: summary('construction') },
+];
+---
+<section class="listing" data-listing data-base={basePath} aria-label="Mattresses">
+  <div class="toolbar" data-toolbar>
+    <p class="toolbar__count p-sm medium" data-count aria-live="polite">{n(r.total)} {noun}</p>
+    <div class="toolbar__sorts" role="group" aria-label="Sort">
+      {SORTS.map(([k, label]) => (
+        <a class:list={['chip', st.sort === k && 'is-selected']} href={sortHref(k)} aria-current={st.sort === k ? 'true' : undefined} data-nav-link rel="nofollow">{label}</a>
+      ))}
+    </div>
+    <div class="toolbar__buttons">
+      <a class="btn btn--secondary btn--sm toolbar__sort" href="#sort" data-sheet-open="sort">Sort</a>
+      <a class="btn btn--secondary btn--sm" href="#filters" data-sheet-open="filters">
+        Filter{activeCount > 0 && <span class="badge" data-badge>{activeCount}</span>}
+      </a>
+    </div>
+  </div>
+
+  <div data-swap="chips">
+    {r.chips.length > 0 && (
+      <ul class="chips" aria-label="Active filters">
+        {r.chips.map((c) => (
+          <li><a class="chip chip--remove" href={c.href} data-nav-link rel="nofollow" aria-label={`Remove ${c.label}`}>{c.label}<Icon name="close" /></a></li>
+        ))}
+        <li><a class="p-sm clear" href={clearHref} data-nav-link rel="nofollow">Clear all</a></li>
+      </ul>
+    )}
+  </div>
+
+  <div data-swap="results">
+    {r.cards.length > 0 ? (
+      <ul class="grid" data-results>
+        {r.cards.map((card, i) => <li><ListingCard card={card} eager={i < 4 && r.page === 1} /></li>)}
+      </ul>
+    ) : (
+      <div class="empty">
+        <p class="p-lg semibold">No mattresses match these filters</p>
+        <p class="p-sm">Try removing a filter or two.</p>
+        <a class="btn btn--secondary btn--sm" href={clearHref} data-nav-link rel="nofollow">Clear all filters</a>
+      </div>
+    )}
+  </div>
+
+  <div class="pager" data-swap="pager">
+    {r.total > 0 && <p class="p-sm grey" data-showing>Showing {r.page > 1 ? `${n(first)} to ${n(last)}` : n(last)} of {n(r.total)} {noun}</p>}
+    {nextHref && <a class="btn btn--secondary" href={nextHref} data-load-more>Load {restLeft} more</a>}
+    {r.page > 1 && <a class="p-sm clear" href={basePath + stateQuery(st, { page: 1 })} data-first>Back to the first {PAGE_SIZE}</a>}
+    <p class="visually-hidden" aria-live="polite" data-announce></p>
+  </div>
+
+  <div class="sheet" id="filters" data-sheet="filters" role="dialog" aria-modal="true" aria-labelledby="filters-title">
+    <a class="sheet__backdrop" href="#" data-sheet-close tabindex="-1" aria-hidden="true"></a>
+    <form class="sheet__panel" method="get" action={basePath} data-filters>
+      <div class="sheet__head">
+        <button type="button" class="sheet__back" data-drill-back hidden aria-label="Back to all filters"><Icon name="chevron-left" /></button>
+        <h2 class="sheet__title" id="filters-title" data-drill-title>Filters</h2>
+        <a class="p-sm clear" href={clearHref} data-nav-link rel="nofollow" data-swap="clear" hidden={!filtered}>Clear all</a>
+        <a class="sheet__close" href="#" data-sheet-close aria-label="Close filters"><Icon name="close" /></a>
+      </div>
+      <div class="sheet__body" data-sheet-body>
+        {st.sort !== 'featured' && <input type="hidden" name="sort" value={st.sort} />}
+        {st.q && <input type="hidden" name="q" value={st.q} />}
+        {groups.map((g) => (
+          <section class="group" data-group={g.key}>
+            <button type="button" class="group__head" data-drill={g.key} aria-expanded="false">
+              <span class="group__title">{g.title}</span>
+              <span class="group__summary p-sm grey" data-swap={`sum-${g.key}`}>{g.summary}</span>
+              <Icon name="chevron-right" />
+            </button>
+            <h3 class="group__label p-sm semibold">{g.title}</h3>
+            <div class="group__body">
+              {g.key === 'compare' && (
+                <ul class="opts" data-swap="opts-compare">
+                  {r.compare.map((c) => (
+                    <li>
+                      <label class:list={['opt', c.count === 0 && !c.selected && 'is-empty']}>
+                        <input type="checkbox" name={c.key} value="1" id={`f-${c.key}`} checked={c.selected} disabled={c.count === 0 && !c.selected} />
+                        <span class="opt__name">{c.label}</span>
+                        <span class="opt__count p-xs grey">{n(c.count)}</span>
+                      </label>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {g.key === 'price' && (
+                r.price ? (
+                  <div class="range" data-range data-lo={lo} data-hi={hi} data-swap="range">
+                    <p class="range__values p-sm semibold"><span data-range-min>{money(vMin)}</span><span data-range-max>{money(vMax)}{vMax >= hi ? '+' : ''}</span></p>
+                    <div class="range__track">
+                      <span class="range__fill" style={`left:${fillL}%;right:${fillR}%`} data-range-fill></span>
+                      <input type="range" name="min" min={lo} max={hi} step="25" value={vMin} aria-label="Minimum price" id="f-min" />
+                      <input type="range" name="max" min={lo} max={hi} step="25" value={vMax} aria-label="Maximum price" id="f-max" />
+                    </div>
+                    <p class="p-xs grey">{r.price.title === 'Price' ? 'Prices for the size shown on each card.' : `The lowest price for each mattress in this size.`}</p>
+                  </div>
+                ) : <p class="p-sm grey">No prices to filter at this size yet.</p>
+              )}
+              {g.key === 'brand' && (
+                <div class="search">
+                  <Icon name="search" />
+                  <input type="search" placeholder="Search brands" aria-label="Search brands" data-brand-search autocomplete="off" />
+                </div>
+              )}
+              {(g.key === 'size' || g.key === 'brand' || g.key === 'firmness' || g.key === 'construction') && (
+                <ul class="opts" data-swap={`opts-${g.key}`} data-opts={g.key}>
+                  {r.facets[g.key as (typeof FACETS)[number]].map((o) => (
+                    <li data-name={o.name.toLowerCase()}>
+                      <label class:list={['opt', o.count === 0 && !o.selected && 'is-empty']}>
+                        <input type="checkbox" name={g.key} value={o.slug} id={`f-${g.key}-${o.slug}`} checked={o.selected} disabled={o.count === 0 && !o.selected} />
+                        <span class="opt__name">{o.name}</span>
+                        <span class="opt__count p-xs grey">{n(o.count)}</span>
+                      </label>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </section>
+        ))}
+      </div>
+      <div class="sheet__foot">
+        <button type="submit" class="btn btn--primary btn--block" data-sheet-done data-swap="done">Show {n(r.total)} {noun}</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="sheet sheet--sort" id="sort" data-sheet="sort" role="dialog" aria-modal="true" aria-labelledby="sort-title">
+    <a class="sheet__backdrop" href="#" data-sheet-close tabindex="-1" aria-hidden="true"></a>
+    <div class="sheet__panel">
+      <div class="sheet__head">
+        <h2 class="sheet__title" id="sort-title">Sort</h2>
+        <a class="sheet__close" href="#" data-sheet-close aria-label="Close sort"><Icon name="close" /></a>
+      </div>
+      <ul class="sorts" data-swap="sorts">
+        {SORTS.map(([k, , long]) => (
+          <li><a class:list={['sorts__row', st.sort === k && 'is-selected']} href={sortHref(k)} aria-current={st.sort === k ? 'true' : undefined} data-nav-link data-sheet-pick rel="nofollow">{long}</a></li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Enhances the listing in place: filters, sort, chips and "Load more" fetch the same page in the
+  // background and swap the parts that change. Without this script every control still works as a
+  // plain link or form.
+  const root = document.querySelector<HTMLElement>('[data-listing]');
+  if (root) {
+    const base = root.dataset.base || location.pathname;
+    const form = root.querySelector<HTMLFormElement>('[data-filters]')!;
+    let ctrl: AbortController | null = null;
+
+    // ---- Sheets (filters, sort) -------------------------------------------------------------
+    let openSheet: HTMLElement | null = null;
+    let opener: HTMLElement | null = null;
+    const focusable = (el: HTMLElement) => [...el.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), input:not([disabled])')].filter((x) => x.offsetParent !== null && x.tabIndex >= 0);
+    const show = (name: string, from?: HTMLElement) => {
+      const s = root.querySelector<HTMLElement>(`[data-sheet="${name}"]`);
+      if (!s) return;
+      if (openSheet) hide(false);
+      openSheet = s;
+      opener = from ?? null;
+      s.classList.add('is-open');
+      document.documentElement.classList.add('sheet-lock');
+      setTimeout(() => (s.querySelector<HTMLElement>('.sheet__close') ?? s).focus(), 30);
+    };
+    const hide = (restore = true) => {
+      if (!openSheet) return;
+      openSheet.classList.remove('is-open');
+      openSheet = null;
+      document.documentElement.classList.remove('sheet-lock');
+      drill(null);
+      if (restore) opener?.focus();
+      if (location.hash === '#filters' || location.hash === '#sort') history.replaceState(history.state, '', location.pathname + location.search);
+    };
+    root.addEventListener('click', (e) => {
+      const t = e.target as HTMLElement;
+      const op = t.closest<HTMLElement>('[data-sheet-open]');
+      if (op) { e.preventDefault(); show(op.dataset.sheetOpen!, op); return; }
+      if (t.closest('[data-sheet-close]')) { e.preventDefault(); hide(); return; }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (!openSheet) return;
+      if (e.key === 'Escape') { e.preventDefault(); if (current) drill(null); else hide(); return; }
+      if (e.key === 'Tab') {
+        const f = focusable(openSheet);
+        if (!f.length) return;
+        if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+        else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+      }
+    });
+    // ---- Drill-in groups ------------------------------------------------------------------
+    form.classList.add('is-drill');
+    let current: string | null = null;
+    const title = form.querySelector<HTMLElement>('[data-drill-title]')!;
+    const back = form.querySelector<HTMLButtonElement>('[data-drill-back]')!;
+    const drill = (key: string | null) => {
+      const was = current;
+      current = key;
+      form.querySelectorAll<HTMLElement>('[data-group]').forEach((g) => g.classList.toggle('is-active', g.dataset.group === key));
+      form.classList.toggle('is-in', Boolean(key));
+      back.hidden = !key;
+      const g = key ? form.querySelector<HTMLElement>(`[data-group="${key}"]`) : null;
+      title.textContent = g ? g.querySelector('.group__title')!.textContent : 'Filters';
+      form.querySelector<HTMLElement>('[data-sheet-body]')!.scrollTop = 0;
+      if (g) setTimeout(() => back.focus(), 30);
+      else if (was) form.querySelector<HTMLElement>(`[data-drill="${was}"]`)?.focus();
+    };
+    form.addEventListener('click', (e) => {
+      const d = (e.target as HTMLElement).closest<HTMLElement>('[data-drill]');
+      if (d) { e.preventDefault(); drill(d.dataset.drill!); }
+    });
+    back.addEventListener('click', () => drill(null));
+
+    // ---- Brand search ---------------------------------------------------------------------
+    const brandSearch = form.querySelector<HTMLInputElement>('[data-brand-search]');
+    const runBrandSearch = () => {
+      const term = (brandSearch?.value || '').trim().toLowerCase();
+      form.querySelectorAll<HTMLElement>('[data-opts="brand"] li').forEach((li) => { li.hidden = Boolean(term) && !(li.dataset.name || '').includes(term); });
+    };
+    brandSearch?.addEventListener('input', runBrandSearch);
+    brandSearch?.addEventListener('keydown', (e) => { if (e.key === 'Enter') e.preventDefault(); });
+
+    // ---- Price slider ---------------------------------------------------------------------
+    const money = (v: number) => '£' + Math.round(v).toLocaleString('en-GB');
+    const paintRange = () => {
+      const box = form.querySelector<HTMLElement>('[data-range]');
+      if (!box) return;
+      const lo = Number(box.dataset.lo), hi = Number(box.dataset.hi);
+      const a = form.querySelector<HTMLInputElement>('#f-min')!, b = form.querySelector<HTMLInputElement>('#f-max')!;
+      if (Number(a.value) > Number(b.value) - 25) {
+        if (document.activeElement === a) a.value = String(Math.max(lo, Number(b.value) - 25));
+        else b.value = String(Math.min(hi, Number(a.value) + 25));
+      }
+      const span = hi - lo || 1;
+      const fill = box.querySelector<HTMLElement>('[data-range-fill]')!;
+      fill.style.left = `${((Number(a.value) - lo) / span) * 100}%`;
+      fill.style.right = `${((hi - Number(b.value)) / span) * 100}%`;
+      box.querySelector('[data-range-min]')!.textContent = money(Number(a.value));
+      box.querySelector('[data-range-max]')!.textContent = money(Number(b.value)) + (Number(b.value) >= hi ? '+' : '');
+    };
+    form.addEventListener('input', (e) => { if ((e.target as HTMLInputElement).type === 'range') paintRange(); });
+
+    // ---- Fetch and swap -------------------------------------------------------------------
+    const queryFromForm = () => {
+      const sp = new URLSearchParams();
+      const fd = new FormData(form);
+      const box = form.querySelector<HTMLElement>('[data-range]');
+      const lo = box ? Number(box.dataset.lo) : 0, hi = box ? Number(box.dataset.hi) : 0;
+      const lists: Record<string, string[]> = {};
+      for (const [k, v] of fd.entries()) {
+        const val = String(v);
+        if (k === 'min') { if (Number(val) > lo) sp.set('min', val); continue; }
+        if (k === 'max') { if (Number(val) < hi) sp.set('max', val); continue; }
+        if (['size', 'brand', 'firmness', 'construction'].includes(k)) (lists[k] ||= []).push(val);
+        else sp.set(k, val);
+      }
+      for (const k of ['size', 'brand', 'firmness', 'construction']) if (lists[k]) sp.set(k, lists[k].sort().join(','));
+      const order = ['size', 'brand', 'firmness', 'construction', 'min', 'max', 'sale', 'direct', 'q', 'sort'];
+      const out = new URLSearchParams();
+      for (const k of order) if (sp.has(k)) out.set(k, sp.get(k)!);
+      const s = out.toString().replace(/%2C/g, ',');
+      return s ? `?${s}` : '';
+    };
+
+    const load = async (url: string, mode: 'replace' | 'append', push: boolean) => {
+      ctrl?.abort();
+      ctrl = new AbortController();
+      root.classList.add('is-loading');
+      try {
+        const res = await fetch(url, { signal: ctrl.signal, headers: { Accept: 'text/html' } });
+        if (!res.ok) throw new Error(String(res.status));
+        const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
+        const next = doc.querySelector<HTMLElement>('[data-listing]');
+        if (!next) throw new Error('no listing');
+        if (mode === 'append') {
+          const list = root.querySelector('[data-results]');
+          const add = next.querySelectorAll('[data-results] > li');
+          const before = root.querySelectorAll('[data-results] > li').length;
+          add.forEach((li) => list?.appendChild(document.importNode(li, true)));
+          swap(next, ['pager']);
+          root.querySelector('[data-first]')?.remove();
+          const total = (next.querySelector('[data-count]')?.textContent || '').trim();
+          const shown = root.querySelectorAll('[data-results] > li').length;
+          const showing = root.querySelector('[data-showing]');
+          if (showing) showing.textContent = `Showing ${shown.toLocaleString('en-GB')} of ${total}`;
+          const ann = root.querySelector('[data-announce]');
+          if (ann) ann.textContent = `${shown - before} more loaded, showing ${shown.toLocaleString('en-GB')} of ${total}.`;
+          (root.querySelectorAll<HTMLElement>('[data-results] > li')[before]?.querySelector('h3 a') as HTMLElement | null)?.focus({ preventScroll: true });
+        } else {
+          const focusId = (document.activeElement as HTMLElement | null)?.id;
+          swap(next, null);
+          if (focusId) document.getElementById(focusId)?.focus({ preventScroll: true });
+          runBrandSearch();
+          if (push) history.pushState({ listing: true }, '', url);
+        }
+      } catch (err) {
+        if ((err as Error).name !== 'AbortError') location.href = url;
+      } finally {
+        root.classList.remove('is-loading');
+      }
+    };
+
+    const swap = (next: HTMLElement, only: string[] | null) => {
+      next.querySelectorAll<HTMLElement>('[data-swap]').forEach((el) => {
+        const key = el.dataset.swap!;
+        if (only && !only.includes(key)) return;
+        const mine = root.querySelector<HTMLElement>(`[data-swap="${key}"]`);
+        if (!mine) return;
+        mine.innerHTML = el.innerHTML;
+        if (el.hasAttribute('hidden')) mine.setAttribute('hidden', ''); else mine.removeAttribute('hidden');
+        if (key === 'range') { mine.dataset.lo = el.dataset.lo; mine.dataset.hi = el.dataset.hi; }
+      });
+      if (only) return;
+      // Things outside the swap regions: the count, sort chips and the filter badge.
+      root.querySelector('[data-count]')!.textContent = next.querySelector('[data-count]')?.textContent ?? '';
+      root.querySelector('.toolbar__sorts')!.innerHTML = next.querySelector('.toolbar__sorts')?.innerHTML ?? '';
+      const btn = root.querySelector('[data-sheet-open="filters"]');
+      const nbtn = next.querySelector('[data-sheet-open="filters"]');
+      if (btn && nbtn) btn.innerHTML = nbtn.innerHTML;
+    };
+
+    let timer = 0;
+    form.addEventListener('change', (e) => {
+      const t = e.target as HTMLInputElement;
+      if (t.type === 'search') return;
+      clearTimeout(timer);
+      timer = window.setTimeout(() => load(base + queryFromForm(), 'replace', true), t.type === 'range' ? 150 : 0);
+    });
+    form.addEventListener('submit', (e) => { e.preventDefault(); hide(); root.scrollIntoView({ block: 'start' }); });
+    root.addEventListener('click', (e) => {
+      const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[data-nav-link], a[data-load-more]');
+      if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button > 0) return;
+      e.preventDefault();
+      if (a.hasAttribute('data-load-more')) { load(a.href, 'append', false); return; }
+      if (a.hasAttribute('data-sheet-pick')) hide();
+      load(a.href, 'replace', true);
+    });
+    window.addEventListener('popstate', () => load(location.href, 'replace', false));
+    if (location.hash === '#filters' || location.hash === '#sort') show(location.hash.slice(1));
+  }
+</script>
+
+<style>
+  .listing { position: relative; display: flex; flex-direction: column; gap: 1.5rem; }
+  .listing.is-loading .grid { opacity: 0.5; transition: opacity 150ms ease 150ms; }
+  .grey { color: var(--color-slate-grey); }
+  [data-swap='chips'], [data-swap='results'] { display: contents; }
+
+  .toolbar { display: flex; align-items: center; gap: 1rem; padding-block: 0.75rem; border-bottom: 1px solid var(--color-extra-light-grey); background: var(--color-white); }
+  .toolbar__count { margin: 0 auto 0 0; }
+  .toolbar__sorts { display: flex; gap: 0.375rem; }
+  .toolbar__sorts .chip.is-selected, .chips .chip { background: var(--color-light-grey); border-color: var(--color-light-grey); }
+  .toolbar__buttons { display: flex; gap: 0.5rem; }
+  .toolbar__sort { display: none; }
+  .chip { text-decoration: none; color: var(--color-black); }
+  .badge { display: inline-grid; place-items: center; min-width: 1.25rem; height: 1.25rem; padding: 0 0.3rem; border-radius: var(--radius-pill); background: var(--color-black); color: var(--color-white); font-size: var(--p-xs-size); }
+
+  .chips { display: flex; flex-wrap: wrap; align-items: center; gap: 0.375rem; list-style: none; margin: -0.5rem 0 0; padding: 0; }
+  .chip--remove :global(.icon) { width: 0.75rem; height: 0.75rem; }
+  .clear { text-decoration: underline; color: var(--color-black); }
+
+  .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.5rem 1.5rem; list-style: none; margin: 0; padding: 0; }
+  .grid > li { display: flex; min-width: 0; }
+  .grid > li > :global(*) { flex: 1; }
+  .empty { display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; padding: 2rem; border-radius: var(--radius-card); background: var(--color-off-white); }
+  .empty p { margin: 0; }
+
+  .pager { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; padding-top: 1rem; }
+  .pager p { margin: 0; }
+
+  /* Sheets: a panel from the right on desktop, from the bottom on phones. */
+  .sheet { position: fixed; inset: 0; z-index: 90; display: none; }
+  .sheet:target, .sheet.is-open { display: block; }
+  .sheet__backdrop { position: absolute; inset: 0; background: rgb(8 8 9 / 0.35); }
+  .sheet__panel { position: absolute; top: 0; right: 0; bottom: 0; display: flex; flex-direction: column; width: min(26rem, 100%); background: var(--color-white); box-shadow: 0 8px 24px rgb(8 8 9 / 0.12); }
+  .sheet__head { display: flex; align-items: center; gap: 0.75rem; min-height: 4rem; padding: 0.75rem 1.25rem; border-bottom: 1px solid var(--color-extra-light-grey); }
+  .sheet__title { margin: 0 auto 0 0; font-size: var(--p-lg-size); line-height: var(--lh-body); font-weight: var(--weight-semibold); letter-spacing: 0; }
+  .sheet__back, .sheet__close { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; margin: -0.5rem; border: 0; background: none; color: var(--color-black); cursor: pointer; }
+  .sheet__back[hidden] { display: none; }
+  .sheet__body { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 0 1.25rem; }
+  .sheet__foot { padding: 1rem 1.25rem calc(1rem + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--color-extra-light-grey); }
+
+  .group { border-bottom: 1px solid var(--color-extra-light-grey); padding-block: 1rem; }
+  .group__head { display: none; }
+  .group__label { margin: 0 0 0.75rem; letter-spacing: 0; }
+  .is-drill .group { padding: 0; }
+  .is-drill .group__label, .is-drill .group__body { display: none; }
+  .is-drill .group__head { display: flex; align-items: center; gap: 0.75rem; width: 100%; min-height: 3.5rem; padding: 0.75rem 0; border: 0; background: none; color: var(--color-black); font: inherit; text-align: left; cursor: pointer; }
+  .group__title { flex: none; }
+  .group__summary { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: right; }
+  .is-drill.is-in .group { display: none; border: 0; }
+  .is-drill.is-in .group.is-active { display: block; }
+  .is-drill .group.is-active .group__head { display: none; }
+  .is-drill .group.is-active .group__body { display: block; padding-block: 1rem; }
+
+  .opts { display: flex; flex-direction: column; list-style: none; margin: 0; padding: 0; }
+  .opts li[hidden] { display: none; }
+  .opt { display: flex; align-items: center; gap: 0.75rem; min-height: 2.75rem; cursor: pointer; }
+  .opt input { flex: none; width: 1.125rem; height: 1.125rem; margin: 0; accent-color: var(--color-black); }
+  .opt__name { flex: 1; }
+  .opt.is-empty { color: var(--color-light-grey); cursor: default; }
+  .opt.is-empty .opt__count { color: inherit; }
+
+  .search { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem; padding: 0.5rem 0.75rem; border: 1px solid var(--color-light-grey); border-radius: var(--radius-button); }
+  .search input { flex: 1; min-width: 0; border: 0; outline: 0; font: inherit; font-size: var(--p-sm-size); background: transparent; }
+  .search:focus-within { border-color: var(--color-black); }
+
+  .range { display: flex; flex-direction: column; gap: 0.75rem; }
+  .range p { margin: 0; }
+  .range__values { display: flex; justify-content: space-between; }
+  .range__track { position: relative; height: 1.5rem; }
+  .range__track::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 4px; margin-top: -2px; border-radius: 2px; background: var(--color-extra-light-grey); }
+  .range__fill { position: absolute; top: 50%; height: 4px; margin-top: -2px; border-radius: 2px; background: var(--color-black); }
+  .range input { position: absolute; inset: 0; width: 100%; margin: 0; background: none; pointer-events: none; appearance: none; -webkit-appearance: none; }
+  .range input::-webkit-slider-thumb { -webkit-appearance: none; width: 1.25rem; height: 1.25rem; border: 2px solid var(--color-white); border-radius: 50%; background: var(--color-black); box-shadow: 0 0 0 1px var(--color-black); pointer-events: auto; cursor: grab; }
+  .range input::-moz-range-thumb { width: 1rem; height: 1rem; border: 2px solid var(--color-white); border-radius: 50%; background: var(--color-black); box-shadow: 0 0 0 1px var(--color-black); pointer-events: auto; cursor: grab; }
+  .range input::-webkit-slider-runnable-track { background: none; }
+  .range input::-moz-range-track { background: none; }
+
+  .sorts { list-style: none; margin: 0; padding: 0.5rem 1.25rem calc(1rem + env(safe-area-inset-bottom, 0px)); }
+  .sorts__row { display: flex; align-items: center; min-height: 3.25rem; border-bottom: 1px solid var(--color-extra-light-grey); text-decoration: none; color: var(--color-black); }
+  .sorts__row.is-selected { font-weight: var(--weight-semibold); }
+  .sorts__row.is-selected::after { content: '\2713'; margin-left: auto; }
+
+  :global(html.sheet-lock) { overflow: hidden; }
+
+  @media (max-width: 1199px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 991px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .toolbar { position: sticky; top: 0; z-index: 30; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); }
+    .toolbar__sorts { display: none; }
+    .toolbar__sort { display: inline-flex; }
+    .sheet__panel { top: auto; left: 0; width: 100%; max-height: 85vh; border-radius: var(--radius-card) var(--radius-card) 0 0; }
+    .sheet--sort .sheet__panel { max-height: none; }
+  }
+  @media (max-width: 599px) {
+    .grid { grid-template-columns: minmax(0, 1fr); }
+    .toolbar__count { font-size: var(--p-xs-size); }
+  }
+</style>

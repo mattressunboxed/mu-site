@@ -68,6 +68,26 @@ check(!/FAQPage/.test(mpHtml), 'model page has no FAQPage schema');
 const mnope = await get('/mattress/this-mattress-does-not-exist');
 check(mnope.status === 404, 'unknown model page returns 404');
 
+// Listings (real Supabase data)
+const ls = await get('/mattresses');
+const lsHtml = await ls.text();
+check(ls.status === 200, `/mattresses returns 200 (${ls.status}${ls.status !== 200 ? ': ' + lsHtml.slice(0, 200) : ''})`);
+check(/<title>Browse 1000\+ Mattresses \| Live Prices &amp; Key Details<\/title>/.test(lsHtml), '/mattresses title as live');
+check(/<h1[^>]*>Top brand mattresses\.<\/h1>/.test(lsHtml), '/mattresses H1 as live');
+const lsCount = Number(((lsHtml.match(/data-count[^>]*>([\d,]+) mattresses/) || [])[1] || '0').replace(/,/g, ''));
+check(lsCount >= 1000, `/mattresses lists every mattress (${lsCount})`);
+check((lsHtml.match(/class="card"/g) || []).length === 30, '/mattresses shows 30 cards');
+check(/"@type":"CollectionPage"/.test(lsHtml), '/mattresses has CollectionPage schema');
+check(!/<meta name="robots" content="noindex"/.test(lsHtml), '/mattresses is indexable');
+const lf = await get('/mattresses?size=uk-king&sale=1&sort=price-asc');
+const lfHtml = await lf.text();
+const lfCount = Number(((lfHtml.match(/data-count[^>]*>([\d,]+) mattresses/) || [])[1] || '0').replace(/,/g, ''));
+check(lf.status === 200 && lfCount > 0 && lfCount < lsCount, `filtered /mattresses narrows the list (${lfCount})`);
+check(/<meta name="robots" content="noindex"/.test(lfHtml) && /<link rel="canonical" href="https:\/\/www\.mattressunboxed\.co\.uk\/mattresses"/.test(lfHtml), 'filtered /mattresses is noindex with the canonical on /mattresses');
+check(/href="\/mattresses\/[a-z0-9-]+-uk-king"/.test(lfHtml), 'with one size chosen, cards link to that size page');
+const lp = await get('/mattresses?page=2');
+check(lp.status === 200 && /<link rel="canonical" href="https:\/\/www\.mattressunboxed\.co\.uk\/mattresses\?page=2"/.test(await lp.text()), '/mattresses?page=2 keeps its own canonical');
+
 // Redirects (rules from Supabase; fire only where the page doesn't exist)
 const r1 = await get('/glossary/firm?utm_source=test');
 check(r1.status === 301 && r1.headers.get('location') === '/firmness/firm?utm_source=test', 'redirect rule fires, keeping the query');

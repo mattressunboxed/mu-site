@@ -1,0 +1,72 @@
+---
+// /mattresses: every mattress, with filters and sort. Heading, intro and SEO tags as the live
+// Webflow page; the listing itself is src/components/listings/Listing.astro.
+// Filtered or sorted views are noindex with the canonical on /mattresses; plain ?page=N pages
+// keep their own canonical, so every mattress stays reachable through links.
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/product/Breadcrumbs.astro';
+import Listing from '../../components/listings/Listing.astro';
+import { getListingModels, readState, runListing, isFiltered } from '../../lib/data/listings';
+import { SupabaseError } from '../../lib/supabase';
+import { SITE } from '../../config/site';
+
+const cf = (Astro.locals as { cfContext?: { waitUntil(p: Promise<unknown>): void } }).cfContext;
+let models;
+try {
+  models = await getListingModels((p) => (cf ? cf.waitUntil(p) : void p));
+} catch (e) {
+  if (e instanceof SupabaseError) {
+    return new Response('Prices are being refreshed. Please try again in a minute.', { status: 503, headers: { 'Retry-After': '60', 'Content-Type': 'text/plain; charset=utf-8' } });
+  }
+  throw e;
+}
+const state = readState(Astro.url);
+const result = runListing(models, state, '/mattresses');
+const sorted = state.sort !== 'featured';
+const filtered = isFiltered(state) || sorted;
+const canonical = !filtered && result.page > 1 ? `/mattresses?page=${result.page}` : '/mattresses';
+const O = SITE.origin;
+const schema = [
+  {
+    '@type': 'CollectionPage',
+    '@id': `${O}/mattresses#webpage`,
+    url: `${O}/mattresses`,
+    name: 'Browse Mattresses',
+    description: 'Explore over 1000 mattresses with live prices and essential details like firmness and features. Find retailers and comparisons for your perfect mattress.',
+    inLanguage: 'en-GB',
+    isPartOf: { '@id': `${O}/#website` },
+    publisher: { '@id': `${O}/#organization` },
+    breadcrumb: { '@id': `${O}/mattresses#breadcrumb` },
+  },
+  {
+    '@type': 'BreadcrumbList',
+    '@id': `${O}/mattresses#breadcrumb`,
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${O}/` },
+      { '@type': 'ListItem', position: 2, name: 'Mattresses' },
+    ],
+  },
+];
+---
+<Base
+  title="Browse 1000+ Mattresses | Live Prices & Key Details"
+  description="Explore over 1000 mattresses with live prices and essential details like firmness and features. Find retailers and comparisons for your perfect mattress."
+  canonical={canonical}
+  noindex={filtered}
+  schema={schema}
+>
+  <div class="container page">
+    <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Mattresses' }]} />
+    <header class="intro">
+      <h1>Top brand mattresses.</h1>
+      <p>From Simba, to Emma, soft firmness to extra firm, we've got plenty for you to choose from.</p>
+    </header>
+    <Listing result={result} state={state} basePath="/mattresses" />
+  </div>
+</Base>
+
+<style>
+  .page { display: flex; flex-direction: column; gap: 1.5rem; padding-top: 1rem; padding-bottom: 6rem; }
+  .intro { display: flex; flex-direction: column; gap: 0.5rem; max-width: 46rem; }
+  .intro h1, .intro p { margin: 0; }
+</style>
