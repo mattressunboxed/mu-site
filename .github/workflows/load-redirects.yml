@@ -1,0 +1,29 @@
+name: Load redirects into Supabase
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Only report what would change
+        type: boolean
+        default: true
+      webflow_file:
+        description: Webflow redirect export to load
+        type: string
+        default: data/redirects/webflow-v3-11.csv
+
+jobs:
+  load:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/redirects/load.mjs
+        env:
+          SUPABASE_URL: https://ivfxgyjntkqenwowrvds.supabase.co
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          WEBFLOW_FILE: ${{ inputs.webflow_file }}
