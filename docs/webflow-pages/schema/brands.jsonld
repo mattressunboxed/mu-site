@@ -1,0 +1,700 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "https://www.mattressunboxed.co.uk/brands#webpage",
+      "url": "https://www.mattressunboxed.co.uk/brands",
+      "name": "Mattress Brands",
+      "description": "Discover top mattress brands and their offerings at Mattress Unboxed. Read in-depth stats, compare prices, and find the perfect mattress for your needs.",
+      "dateModified": "2026-09-20",
+      "inLanguage": "en-GB",
+      "isPartOf": {
+        "@id": "https://www.mattressunboxed.co.uk/#website"
+      },
+      "publisher": {
+        "@id": "https://www.mattressunboxed.co.uk/#organization"
+      },
+      "mainEntity": {
+        "@id": "https://www.mattressunboxed.co.uk/brands#brandlist"
+      },
+      "breadcrumb": {
+        "@id": "https://www.mattressunboxed.co.uk/brands#breadcrumb"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.mattressunboxed.co.uk/brands#brandlist",
+      "name": "Mattress brands tracked by Mattress Unboxed",
+      "numberOfItems": 108,
+      "itemListOrder": "https://schema.org/ItemListOrderAscending",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Aerobed",
+          "url": "https://www.mattressunboxed.co.uk/brands/aerobed"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Aidapt",
+          "url": "https://www.mattressunboxed.co.uk/brands/aidapt"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Airsprung",
+          "url": "https://www.mattressunboxed.co.uk/brands/airsprung"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Alpha",
+          "url": "https://www.mattressunboxed.co.uk/brands/alpha"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "Argos Home",
+          "url": "https://www.mattressunboxed.co.uk/brands/argos-home"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "Arthur Sleep",
+          "url": "https://www.mattressunboxed.co.uk/brands/arthur-sleep"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "Aspire",
+          "url": "https://www.mattressunboxed.co.uk/brands/aspire"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "Bed Star",
+          "url": "https://www.mattressunboxed.co.uk/brands/bed-star"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "Bensons for Beds",
+          "url": "https://www.mattressunboxed.co.uk/brands/bensons-for-beds"
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "name": "Bespoke Collections",
+          "url": "https://www.mattressunboxed.co.uk/brands/bespoke-collections"
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "name": "Birlea",
+          "url": "https://www.mattressunboxed.co.uk/brands/birlea"
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "name": "Bodyshape",
+          "url": "https://www.mattressunboxed.co.uk/brands/bodyshape"
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "name": "Botanicals",
+          "url": "https://www.mattressunboxed.co.uk/brands/botanicals"
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "name": "British Bed Company",
+          "url": "https://www.mattressunboxed.co.uk/brands/british-bed-company"
+        },
+        {
+          "@type": "ListItem",
+          "position": 15,
+          "name": "Brook + Wilde",
+          "url": "https://www.mattressunboxed.co.uk/brands/brook-wilde"
+        },
+        {
+          "@type": "ListItem",
+          "position": 16,
+          "name": "Bruno",
+          "url": "https://www.mattressunboxed.co.uk/brands/bruno"
+        },
+        {
+          "@type": "ListItem",
+          "position": 17,
+          "name": "Casper",
+          "url": "https://www.mattressunboxed.co.uk/brands/casper"
+        },
+        {
+          "@type": "ListItem",
+          "position": 18,
+          "name": "Comforcel",
+          "url": "https://www.mattressunboxed.co.uk/brands/comforcel"
+        },
+        {
+          "@type": "ListItem",
+          "position": 19,
+          "name": "Coolflex",
+          "url": "https://www.mattressunboxed.co.uk/brands/coolflex"
+        },
+        {
+          "@type": "ListItem",
+          "position": 20,
+          "name": "Copper Fresh",
+          "url": "https://www.mattressunboxed.co.uk/brands/copper-fresh"
+        },
+        {
+          "@type": "ListItem",
+          "position": 21,
+          "name": "Dorma",
+          "url": "https://www.mattressunboxed.co.uk/brands/dorma"
+        },
+        {
+          "@type": "ListItem",
+          "position": 22,
+          "name": "Dormeo",
+          "url": "https://www.mattressunboxed.co.uk/brands/dormeo"
+        },
+        {
+          "@type": "ListItem",
+          "position": 23,
+          "name": "Doze",
+          "url": "https://www.mattressunboxed.co.uk/brands/doze"
+        },
+        {
+          "@type": "ListItem",
+          "position": 24,
+          "name": "DreamCloud",
+          "url": "https://www.mattressunboxed.co.uk/brands/dreamcloud"
+        },
+        {
+          "@type": "ListItem",
+          "position": 25,
+          "name": "Dunelm",
+          "url": "https://www.mattressunboxed.co.uk/brands/dunelm"
+        },
+        {
+          "@type": "ListItem",
+          "position": 26,
+          "name": "Dunlopillo",
+          "url": "https://www.mattressunboxed.co.uk/brands/dunlopillo"
+        },
+        {
+          "@type": "ListItem",
+          "position": 27,
+          "name": "Emma",
+          "url": "https://www.mattressunboxed.co.uk/brands/emma"
+        },
+        {
+          "@type": "ListItem",
+          "position": 28,
+          "name": "Ergoflex",
+          "url": "https://www.mattressunboxed.co.uk/brands/ergoflex"
+        },
+        {
+          "@type": "ListItem",
+          "position": 29,
+          "name": "Eve",
+          "url": "https://www.mattressunboxed.co.uk/brands/eve-sleep"
+        },
+        {
+          "@type": "ListItem",
+          "position": 30,
+          "name": "Feather & Black",
+          "url": "https://www.mattressunboxed.co.uk/brands/feather-black"
+        },
+        {
+          "@type": "ListItem",
+          "position": 31,
+          "name": "Flaxby",
+          "url": "https://www.mattressunboxed.co.uk/brands/flaxby"
+        },
+        {
+          "@type": "ListItem",
+          "position": 32,
+          "name": "Fogarty",
+          "url": "https://www.mattressunboxed.co.uk/brands/fogarty"
+        },
+        {
+          "@type": "ListItem",
+          "position": 33,
+          "name": "Forty Winks",
+          "url": "https://www.mattressunboxed.co.uk/brands/forty-winks"
+        },
+        {
+          "@type": "ListItem",
+          "position": 34,
+          "name": "Furniture Village",
+          "url": "https://www.mattressunboxed.co.uk/brands/furniture-village"
+        },
+        {
+          "@type": "ListItem",
+          "position": 35,
+          "name": "Gainsborough",
+          "url": "https://www.mattressunboxed.co.uk/brands/gainsborough"
+        },
+        {
+          "@type": "ListItem",
+          "position": 36,
+          "name": "Harrison Spinks",
+          "url": "https://www.mattressunboxed.co.uk/brands/harrison-spinks"
+        },
+        {
+          "@type": "ListItem",
+          "position": 37,
+          "name": "Healthopaedic",
+          "url": "https://www.mattressunboxed.co.uk/brands/healthopaedic"
+        },
+        {
+          "@type": "ListItem",
+          "position": 38,
+          "name": "Highgrove",
+          "url": "https://www.mattressunboxed.co.uk/brands/highgrove"
+        },
+        {
+          "@type": "ListItem",
+          "position": 39,
+          "name": "Horizon",
+          "url": "https://www.mattressunboxed.co.uk/brands/horizon"
+        },
+        {
+          "@type": "ListItem",
+          "position": 40,
+          "name": "Hugge",
+          "url": "https://www.mattressunboxed.co.uk/brands/hugge"
+        },
+        {
+          "@type": "ListItem",
+          "position": 41,
+          "name": "Hyde & Sleep",
+          "url": "https://www.mattressunboxed.co.uk/brands/hyde-sleep"
+        },
+        {
+          "@type": "ListItem",
+          "position": 42,
+          "name": "Hypnos",
+          "url": "https://www.mattressunboxed.co.uk/brands/hypnos"
+        },
+        {
+          "@type": "ListItem",
+          "position": 43,
+          "name": "iGel",
+          "url": "https://www.mattressunboxed.co.uk/brands/igel"
+        },
+        {
+          "@type": "ListItem",
+          "position": 44,
+          "name": "Ikea",
+          "url": "https://www.mattressunboxed.co.uk/brands/ikea"
+        },
+        {
+          "@type": "ListItem",
+          "position": 45,
+          "name": "JAY-BE",
+          "url": "https://www.mattressunboxed.co.uk/brands/jay-be"
+        },
+        {
+          "@type": "ListItem",
+          "position": 46,
+          "name": "John Lewis",
+          "url": "https://www.mattressunboxed.co.uk/brands/john-lewis"
+        },
+        {
+          "@type": "ListItem",
+          "position": 47,
+          "name": "Kaymed",
+          "url": "https://www.mattressunboxed.co.uk/brands/kaymed"
+        },
+        {
+          "@type": "ListItem",
+          "position": 48,
+          "name": "Komfi",
+          "url": "https://www.mattressunboxed.co.uk/brands/komfi"
+        },
+        {
+          "@type": "ListItem",
+          "position": 49,
+          "name": "Kyoto",
+          "url": "https://www.mattressunboxed.co.uk/brands/kyoto"
+        },
+        {
+          "@type": "ListItem",
+          "position": 50,
+          "name": "Layezee",
+          "url": "https://www.mattressunboxed.co.uk/brands/layezee"
+        },
+        {
+          "@type": "ListItem",
+          "position": 51,
+          "name": "Leesa",
+          "url": "https://www.mattressunboxed.co.uk/brands/leesa"
+        },
+        {
+          "@type": "ListItem",
+          "position": 52,
+          "name": "Little Big Dreams",
+          "url": "https://www.mattressunboxed.co.uk/brands/little-big-dreams"
+        },
+        {
+          "@type": "ListItem",
+          "position": 53,
+          "name": "Luna",
+          "url": "https://www.mattressunboxed.co.uk/brands/luna"
+        },
+        {
+          "@type": "ListItem",
+          "position": 54,
+          "name": "Mammoth",
+          "url": "https://www.mattressunboxed.co.uk/brands/mammoth"
+        },
+        {
+          "@type": "ListItem",
+          "position": 55,
+          "name": "Mattress Online",
+          "url": "https://www.mattressunboxed.co.uk/brands/mattress-online"
+        },
+        {
+          "@type": "ListItem",
+          "position": 56,
+          "name": "MattressNextDay",
+          "url": "https://www.mattressunboxed.co.uk/brands/mattressnextday"
+        },
+        {
+          "@type": "ListItem",
+          "position": 57,
+          "name": "Millbrook",
+          "url": "https://www.mattressunboxed.co.uk/brands/millbrook"
+        },
+        {
+          "@type": "ListItem",
+          "position": 58,
+          "name": "Mlily",
+          "url": "https://www.mattressunboxed.co.uk/brands/mlily"
+        },
+        {
+          "@type": "ListItem",
+          "position": 59,
+          "name": "Mumsnet",
+          "url": "https://www.mattressunboxed.co.uk/brands/mumsnet"
+        },
+        {
+          "@type": "ListItem",
+          "position": 60,
+          "name": "Myers",
+          "url": "https://www.mattressunboxed.co.uk/brands/myers"
+        },
+        {
+          "@type": "ListItem",
+          "position": 61,
+          "name": "Mysa",
+          "url": "https://www.mattressunboxed.co.uk/brands/mysa"
+        },
+        {
+          "@type": "ListItem",
+          "position": 62,
+          "name": "Nectar",
+          "url": "https://www.mattressunboxed.co.uk/brands/nectar"
+        },
+        {
+          "@type": "ListItem",
+          "position": 63,
+          "name": "Nighty-Night",
+          "url": "https://www.mattressunboxed.co.uk/brands/nighty-night"
+        },
+        {
+          "@type": "ListItem",
+          "position": 64,
+          "name": "Noa",
+          "url": "https://www.mattressunboxed.co.uk/brands/noa"
+        },
+        {
+          "@type": "ListItem",
+          "position": 65,
+          "name": "Novo",
+          "url": "https://www.mattressunboxed.co.uk/brands/novo"
+        },
+        {
+          "@type": "ListItem",
+          "position": 66,
+          "name": "Origin",
+          "url": "https://www.mattressunboxed.co.uk/brands/origin"
+        },
+        {
+          "@type": "ListItem",
+          "position": 67,
+          "name": "Otty",
+          "url": "https://www.mattressunboxed.co.uk/brands/otty"
+        },
+        {
+          "@type": "ListItem",
+          "position": 68,
+          "name": "Panda",
+          "url": "https://www.mattressunboxed.co.uk/brands/panda"
+        },
+        {
+          "@type": "ListItem",
+          "position": 69,
+          "name": "Relyon",
+          "url": "https://www.mattressunboxed.co.uk/brands/relyon"
+        },
+        {
+          "@type": "ListItem",
+          "position": 70,
+          "name": "Rem-Fit",
+          "url": "https://www.mattressunboxed.co.uk/brands/rem-fit"
+        },
+        {
+          "@type": "ListItem",
+          "position": 71,
+          "name": "Rest Assured",
+          "url": "https://www.mattressunboxed.co.uk/brands/rest-assured"
+        },
+        {
+          "@type": "ListItem",
+          "position": 72,
+          "name": "Restopaedic",
+          "url": "https://www.mattressunboxed.co.uk/brands/restopaedic"
+        },
+        {
+          "@type": "ListItem",
+          "position": 73,
+          "name": "ReviveD",
+          "url": "https://www.mattressunboxed.co.uk/brands/revived"
+        },
+        {
+          "@type": "ListItem",
+          "position": 74,
+          "name": "Rollo",
+          "url": "https://www.mattressunboxed.co.uk/brands/rollo-mattress"
+        },
+        {
+          "@type": "ListItem",
+          "position": 75,
+          "name": "Romantica",
+          "url": "https://www.mattressunboxed.co.uk/brands/romantica"
+        },
+        {
+          "@type": "ListItem",
+          "position": 76,
+          "name": "Salus",
+          "url": "https://www.mattressunboxed.co.uk/brands/salus"
+        },
+        {
+          "@type": "ListItem",
+          "position": 77,
+          "name": "Sealy",
+          "url": "https://www.mattressunboxed.co.uk/brands/sealy"
+        },
+        {
+          "@type": "ListItem",
+          "position": 78,
+          "name": "Sensaform",
+          "url": "https://www.mattressunboxed.co.uk/brands/sensaform"
+        },
+        {
+          "@type": "ListItem",
+          "position": 79,
+          "name": "Shire Beds",
+          "url": "https://www.mattressunboxed.co.uk/brands/shire-beds"
+        },
+        {
+          "@type": "ListItem",
+          "position": 80,
+          "name": "Silentnight",
+          "url": "https://www.mattressunboxed.co.uk/brands/silentnight"
+        },
+        {
+          "@type": "ListItem",
+          "position": 81,
+          "name": "Simba",
+          "url": "https://www.mattressunboxed.co.uk/brands/simba"
+        },
+        {
+          "@type": "ListItem",
+          "position": 82,
+          "name": "Simmons Beautyrest",
+          "url": "https://www.mattressunboxed.co.uk/brands/simmons-beautyrest"
+        },
+        {
+          "@type": "ListItem",
+          "position": 83,
+          "name": "Sleep Essentials",
+          "url": "https://www.mattressunboxed.co.uk/brands/sleep-essentials"
+        },
+        {
+          "@type": "ListItem",
+          "position": 84,
+          "name": "Sleep Story",
+          "url": "https://www.mattressunboxed.co.uk/brands/sleep-story"
+        },
+        {
+          "@type": "ListItem",
+          "position": 85,
+          "name": "Sleepeezee",
+          "url": "https://www.mattressunboxed.co.uk/brands/sleepeezee"
+        },
+        {
+          "@type": "ListItem",
+          "position": 86,
+          "name": "SleepGreen",
+          "url": "https://www.mattressunboxed.co.uk/brands/sleepgreen"
+        },
+        {
+          "@type": "ListItem",
+          "position": 87,
+          "name": "Sleepmasters",
+          "url": "https://www.mattressunboxed.co.uk/brands/sleepmasters"
+        },
+        {
+          "@type": "ListItem",
+          "position": 88,
+          "name": "SleepShaper",
+          "url": "https://www.mattressunboxed.co.uk/brands/sleepshaper"
+        },
+        {
+          "@type": "ListItem",
+          "position": 89,
+          "name": "SleepSoul",
+          "url": "https://www.mattressunboxed.co.uk/brands/sleepsoul"
+        },
+        {
+          "@type": "ListItem",
+          "position": 90,
+          "name": "Slumberland",
+          "url": "https://www.mattressunboxed.co.uk/brands/slumberland"
+        },
+        {
+          "@type": "ListItem",
+          "position": 91,
+          "name": "Snooze",
+          "url": "https://www.mattressunboxed.co.uk/brands/snooze"
+        },
+        {
+          "@type": "ListItem",
+          "position": 92,
+          "name": "Snuggle Beds",
+          "url": "https://www.mattressunboxed.co.uk/brands/snuggle-beds"
+        },
+        {
+          "@type": "ListItem",
+          "position": 93,
+          "name": "Spink & Edgar",
+          "url": "https://www.mattressunboxed.co.uk/brands/spink-edgar"
+        },
+        {
+          "@type": "ListItem",
+          "position": 94,
+          "name": "Spring King",
+          "url": "https://www.mattressunboxed.co.uk/brands/spring-king"
+        },
+        {
+          "@type": "ListItem",
+          "position": 95,
+          "name": "Stompa",
+          "url": "https://www.mattressunboxed.co.uk/brands/stompa"
+        },
+        {
+          "@type": "ListItem",
+          "position": 96,
+          "name": "Studio",
+          "url": "https://www.mattressunboxed.co.uk/brands/studio"
+        },
+        {
+          "@type": "ListItem",
+          "position": 97,
+          "name": "Superior Comfort",
+          "url": "https://www.mattressunboxed.co.uk/brands/superior-comfort"
+        },
+        {
+          "@type": "ListItem",
+          "position": 98,
+          "name": "Sweet Dreams",
+          "url": "https://www.mattressunboxed.co.uk/brands/sweet-dreams"
+        },
+        {
+          "@type": "ListItem",
+          "position": 99,
+          "name": "Tempur",
+          "url": "https://www.mattressunboxed.co.uk/brands/tempur"
+        },
+        {
+          "@type": "ListItem",
+          "position": 100,
+          "name": "The Dreams Workshop",
+          "url": "https://www.mattressunboxed.co.uk/brands/the-dreams-workshop"
+        },
+        {
+          "@type": "ListItem",
+          "position": 101,
+          "name": "The Handmade Bed Company",
+          "url": "https://www.mattressunboxed.co.uk/brands/the-handmade-bed-company"
+        },
+        {
+          "@type": "ListItem",
+          "position": 102,
+          "name": "Therapur",
+          "url": "https://www.mattressunboxed.co.uk/brands/therapur"
+        },
+        {
+          "@type": "ListItem",
+          "position": 103,
+          "name": "Tuft & Springs",
+          "url": "https://www.mattressunboxed.co.uk/brands/tuft-springs"
+        },
+        {
+          "@type": "ListItem",
+          "position": 104,
+          "name": "Tweak",
+          "url": "https://www.mattressunboxed.co.uk/brands/tweak"
+        },
+        {
+          "@type": "ListItem",
+          "position": 105,
+          "name": "Uno",
+          "url": "https://www.mattressunboxed.co.uk/brands/uno"
+        },
+        {
+          "@type": "ListItem",
+          "position": 106,
+          "name": "Vispring",
+          "url": "https://www.mattressunboxed.co.uk/brands/vispring"
+        },
+        {
+          "@type": "ListItem",
+          "position": 107,
+          "name": "Wentworth Mercer",
+          "url": "https://www.mattressunboxed.co.uk/brands/wentworth-mercer"
+        },
+        {
+          "@type": "ListItem",
+          "position": 108,
+          "name": "Women's Health & Men's Health",
+          "url": "https://www.mattressunboxed.co.uk/brands/womens-health-mens-health"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.mattressunboxed.co.uk/brands#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.mattressunboxed.co.uk/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Brands"
+        }
+      ]
+    }
+  ]
+}

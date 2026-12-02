@@ -1,0 +1,28 @@
+<!-- Webflow page custom code: /tags -->
+<!-- HEAD -->
+<meta name="robots" content="noindex, follow">
+<!-- FOOTER (before </body>) -->
+ <script type="application/javascript">
+        document.getElementById("your-form-id").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            // Get user selections
+            var sleepingPosition = document.querySelector('input[name="sleeping-position"]:checked').value;
+            var priceRange = document.querySelector('input[name="price-range"]:checked').value;
+            var mattressSize = document.querySelector('input[name="mattress-size"]:checked').value;
+
+            // Filter the collection items
+            var items = document.querySelectorAll(".collection-item");
+            items.forEach(function(item) {
+                var matchesSleepingPosition = item.getAttribute("data-sleeping-position") === sleepingPosition;
+                var matchesPriceRange = item.getAttribute("data-price-range") === priceRange;
+                var matchesMattressSize = item.getAttribute("data-mattress-size") === mattressSize;
+
+                if (matchesSleepingPosition && matchesPriceRange && matchesMattressSize) {
+                    item.style.display = "block";
+                } else {
+                    item.style.display = "none";
+                }
+            });
+        });
+    </script>

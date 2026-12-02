@@ -1,0 +1,43 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@id": "https://www.mattressunboxed.co.uk/mattress-disposal#webpage",
+      "@type": "WebPage",
+      "about": {
+        "@id": "https://www.mattressunboxed.co.uk/#organization"
+      },
+      "breadcrumb": {
+        "@id": "https://www.mattressunboxed.co.uk/mattress-disposal#breadcrumb"
+      },
+      "dateModified": "2026-10-16",
+      "description": "How to dispose of a mattress in the UK: check your council's collection price by postcode, and when the tip, a charity or a retailer is cheaper.",
+      "inLanguage": "en-GB",
+      "isPartOf": {
+        "@id": "https://www.mattressunboxed.co.uk/#website"
+      },
+      "name": "How to dispose of a mattress: what your council charges",
+      "publisher": {
+        "@id": "https://www.mattressunboxed.co.uk/#organization"
+      },
+      "url": "https://www.mattressunboxed.co.uk/mattress-disposal"
+    },
+    {
+      "@id": "https://www.mattressunboxed.co.uk/mattress-disposal#breadcrumb",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "item": "https://www.mattressunboxed.co.uk/",
+          "name": "Home",
+          "position": 1
+        },
+        {
+          "@type": "ListItem",
+          "name": "Mattress disposal",
+          "position": 2
+        }
+      ]
+    }
+  ]
+}

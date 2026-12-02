@@ -1,0 +1,94 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "https://www.mattressunboxed.co.uk/firmness#webpage",
+      "url": "https://www.mattressunboxed.co.uk/firmness",
+      "name": "Mattress Firmness",
+      "description": "How to choose the right mattress firmness for your sleep style, body type and comfort preferences.",
+      "dateModified": "2026-09-22",
+      "inLanguage": "en-GB",
+      "isPartOf": {
+        "@id": "https://www.mattressunboxed.co.uk/#website"
+      },
+      "publisher": {
+        "@id": "https://www.mattressunboxed.co.uk/#organization"
+      },
+      "mainEntity": {
+        "@id": "https://www.mattressunboxed.co.uk/firmness#firmnesslist"
+      },
+      "breadcrumb": {
+        "@id": "https://www.mattressunboxed.co.uk/firmness#breadcrumb"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.mattressunboxed.co.uk/firmness#firmnesslist",
+      "name": "Mattress firmness levels",
+      "numberOfItems": 7,
+      "itemListOrder": "https://schema.org/ItemListUnordered",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Extra Soft",
+          "url": "https://www.mattressunboxed.co.uk/firmness/extra-soft"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Soft",
+          "url": "https://www.mattressunboxed.co.uk/firmness/soft"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Medium Soft",
+          "url": "https://www.mattressunboxed.co.uk/firmness/medium-soft"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Medium",
+          "url": "https://www.mattressunboxed.co.uk/firmness/medium"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "Medium Firm",
+          "url": "https://www.mattressunboxed.co.uk/firmness/medium-firm"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "Firm",
+          "url": "https://www.mattressunboxed.co.uk/firmness/firm"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "Extra Firm",
+          "url": "https://www.mattressunboxed.co.uk/firmness/extra-firm"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.mattressunboxed.co.uk/firmness#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.mattressunboxed.co.uk/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Firmness"
+        }
+      ]
+    }
+  ]
+}

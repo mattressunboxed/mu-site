@@ -1,0 +1,209 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "https://www.mattressunboxed.co.uk/glossary#webpage",
+      "url": "https://www.mattressunboxed.co.uk/glossary",
+      "name": "Mattress Glossary",
+      "description": "Definitions for common mattress types, materials and features, explained in plain English.",
+      "inLanguage": "en-GB",
+      "isPartOf": {
+        "@id": "https://www.mattressunboxed.co.uk/#website"
+      },
+      "publisher": {
+        "@id": "https://www.mattressunboxed.co.uk/#organization"
+      },
+      "mainEntity": {
+        "@id": "https://www.mattressunboxed.co.uk/glossary#termset"
+      },
+      "breadcrumb": {
+        "@id": "https://www.mattressunboxed.co.uk/glossary#breadcrumb"
+      }
+    },
+    {
+      "@type": "DefinedTermSet",
+      "@id": "https://www.mattressunboxed.co.uk/glossary#termset",
+      "name": "Mattress Glossary",
+      "url": "https://www.mattressunboxed.co.uk/glossary",
+      "publisher": {
+        "@id": "https://www.mattressunboxed.co.uk/#organization"
+      },
+      "hasDefinedTerm": [
+        {
+          "@type": "DefinedTerm",
+          "@id": "https://www.mattressunboxed.co.uk/glossary/base-layer#term",
+          "name": "Base Layer",
+          "url": "https://www.mattressunboxed.co.uk/glossary/base-layer"
+        },
+        {
+          "@type": "DefinedTerm",
+          "@id": "https://www.mattressunboxed.co.uk/glossary/breathability#term",
+          "name": "Breathability",
+          "url": "https://www.mattressunboxed.co.uk/glossary/breathability"
+        },
+        {
+          "@type": "DefinedTerm",
+          "@id": "https://www.mattressunboxed.co.uk/glossary/certifications#term",
+          "name": "Certifications",
+          "url": "https://www.mattressunboxed.co.uk/glossary/certifications"
+        },
+        {
+          "@type": "DefinedTerm",
+          "@id": "https://www.mattressunboxed.co.uk/glossary/coil-count#term",
+          "name": "Coil Count",
+          "url": "https://www.mattressunboxed.co.uk/glossary/coil-count"
+        },
+        {
+          "@type": "DefinedTerm",
+          "@id": "https://www.mattressunboxed.co.uk/glossary/durability#term",
+          "name": "Durability",
+          "url": "https://www.mattressunboxed.co.uk/glossary/durability"
+        },
+        {
+          "@type": "DefinedTerm",
+          "@id": "https://www.mattressunboxed.co.uk/glossary/edge-support#term",
+          "name": "Edge Support",
+          "url": "https://www.mattressunboxed.co.uk/glossary/edge-support"
+        },
+        {
+          "@type": "DefinedTerm",
+          "@id": "https://www.mattressunboxed.co.uk/glossary/euro-top#term",
+          "name": "Euro Top",
+          "url": "https://www.mattressunboxed.co.uk/glossary/euro-top"
+        },
+        {
+          "@type": "DefinedTerm",
+          "@id": "https://www.mattressunboxed.co.uk/glossary/foam-density#term",
+          "name": "Foam Density",
+          "url": "https://www.mattressunboxed.co.uk/glossary/foam-density"
+        },
+        {
+          "@type": "DefinedTerm",
+          "@id": "https://www.mattressunboxed.co.uk/glossary/foundation#term",
+          "name": "Foundation",
+          "url": "https://www.mattressunboxed.co.uk/glossary/foundation"
+        },
+        {
+          "@type": "DefinedTerm",
+          "@id": "https://www.mattressunboxed.co.uk/glossary/gauge#term",
+          "name": "Gauge",
+          "url": "https://www.mattressunboxed.co.uk/glossary/gauge"
+        },
+        {
+          "@type": "DefinedTerm",
+          "@id": "https://www.mattressunboxed.co.uk/glossary/hypoallergenic#term",
+          "name": "Hypoallergenic",
+          "url": "https://www.mattressunboxed.co.uk/glossary/hypoallergenic"
+        },
+        {
+          "@type": "DefinedTerm",
+          "@id": "https://www.mattressunboxed.co.uk/glossary/microcoils#term",
+          "name": "Microcoils",
+          "url": "https://www.mattressunboxed.co.uk/glossary/microcoils"
+        },
+        {
+          "@type": "DefinedTerm",
+          "@id": "https://www.mattressunboxed.co.uk/glossary/motion-isolation#term",
+          "name": "Motion Isolation",
+          "url": "https://www.mattressunboxed.co.uk/glossary/motion-isolation"
+        },
+        {
+          "@type": "DefinedTerm",
+          "@id": "https://www.mattressunboxed.co.uk/glossary/off-gassing#term",
+          "name": "Off-Gassing",
+          "url": "https://www.mattressunboxed.co.uk/glossary/off-gassing"
+        },
+        {
+          "@type": "DefinedTerm",
+          "@id": "https://www.mattressunboxed.co.uk/glossary/open-cell-foam#term",
+          "name": "Open-Cell Foam",
+          "url": "https://www.mattressunboxed.co.uk/glossary/open-cell-foam"
+        },
+        {
+          "@type": "DefinedTerm",
+          "@id": "https://www.mattressunboxed.co.uk/glossary/organic#term",
+          "name": "Organic",
+          "url": "https://www.mattressunboxed.co.uk/glossary/organic"
+        },
+        {
+          "@type": "DefinedTerm",
+          "@id": "https://www.mattressunboxed.co.uk/glossary/phase-change-material#term",
+          "name": "Phase Change Material",
+          "url": "https://www.mattressunboxed.co.uk/glossary/phase-change-material"
+        },
+        {
+          "@type": "DefinedTerm",
+          "@id": "https://www.mattressunboxed.co.uk/glossary/pressure-relief#term",
+          "name": "Pressure Relief",
+          "url": "https://www.mattressunboxed.co.uk/glossary/pressure-relief"
+        },
+        {
+          "@type": "DefinedTerm",
+          "@id": "https://www.mattressunboxed.co.uk/glossary/refunds#term",
+          "name": "Refunds",
+          "url": "https://www.mattressunboxed.co.uk/glossary/refunds"
+        },
+        {
+          "@type": "DefinedTerm",
+          "@id": "https://www.mattressunboxed.co.uk/glossary/sagging#term",
+          "name": "Sagging",
+          "url": "https://www.mattressunboxed.co.uk/glossary/sagging"
+        },
+        {
+          "@type": "DefinedTerm",
+          "@id": "https://www.mattressunboxed.co.uk/glossary/sleep-trial#term",
+          "name": "Sleep Trial",
+          "url": "https://www.mattressunboxed.co.uk/glossary/sleep-trial"
+        },
+        {
+          "@type": "DefinedTerm",
+          "@id": "https://www.mattressunboxed.co.uk/glossary/spinal-alignment#term",
+          "name": "Spinal Alignment",
+          "url": "https://www.mattressunboxed.co.uk/glossary/spinal-alignment"
+        },
+        {
+          "@type": "DefinedTerm",
+          "@id": "https://www.mattressunboxed.co.uk/glossary/thickness#term",
+          "name": "Thickness",
+          "url": "https://www.mattressunboxed.co.uk/glossary/thickness"
+        },
+        {
+          "@type": "DefinedTerm",
+          "@id": "https://www.mattressunboxed.co.uk/glossary/tufting#term",
+          "name": "Tufting",
+          "url": "https://www.mattressunboxed.co.uk/glossary/tufting"
+        },
+        {
+          "@type": "DefinedTerm",
+          "@id": "https://www.mattressunboxed.co.uk/glossary/warranty#term",
+          "name": "Warranty",
+          "url": "https://www.mattressunboxed.co.uk/glossary/warranty"
+        },
+        {
+          "@type": "DefinedTerm",
+          "@id": "https://www.mattressunboxed.co.uk/glossary/zoned-support#term",
+          "name": "Zoned Support",
+          "url": "https://www.mattressunboxed.co.uk/glossary/zoned-support"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.mattressunboxed.co.uk/glossary#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.mattressunboxed.co.uk/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Glossary"
+        }
+      ]
+    }
+  ]
+}

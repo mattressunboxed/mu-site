@@ -1,0 +1,47 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "https://www.mattressunboxed.co.uk/comparisons#webpage",
+      "url": "https://www.mattressunboxed.co.uk/comparisons",
+      "name": "Mattress Comparisons",
+      "description": "Pick three mattresses to compare side by side, or read our head-to-head comparison articles by brand, model and mattress type.",
+      "inLanguage": "en-GB",
+      "isPartOf": {
+        "@id": "https://www.mattressunboxed.co.uk/#website"
+      },
+      "publisher": {
+        "@id": "https://www.mattressunboxed.co.uk/#organization"
+      },
+      "hasPart": [
+        {
+          "@id": "https://www.mattressunboxed.co.uk/comparisons/compare#webpage"
+        },
+        {
+          "@id": "https://www.mattressunboxed.co.uk/comparisons/mattress-comparisons#webpage"
+        }
+      ],
+      "breadcrumb": {
+        "@id": "https://www.mattressunboxed.co.uk/comparisons#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.mattressunboxed.co.uk/comparisons#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.mattressunboxed.co.uk/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Comparisons"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "https://www.mattressunboxed.co.uk/discounts-offers#webpage",
+      "url": "https://www.mattressunboxed.co.uk/discounts-offers",
+      "name": "Mattress Discounts and Offers",
+      "description": "Current mattress discount codes and offers from the UK retailers we track.",
+      "inLanguage": "en-GB",
+      "isPartOf": {
+        "@id": "https://www.mattressunboxed.co.uk/#website"
+      },
+      "publisher": {
+        "@id": "https://www.mattressunboxed.co.uk/#organization"
+      },
+      "breadcrumb": {
+        "@id": "https://www.mattressunboxed.co.uk/discounts-offers#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.mattressunboxed.co.uk/discounts-offers#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.mattressunboxed.co.uk/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Discounts and offers"
+        }
+      ]
+    }
+  ]
+}

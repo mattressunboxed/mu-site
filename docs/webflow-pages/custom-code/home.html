@@ -1,0 +1,225 @@
+<!-- Webflow page custom code: / (home) -->
+<!-- HEAD -->
+<style>
+  /* ===== Logo wall: visible item caps ===== */
+  [data-logo-wall-list] [data-logo-wall-item]:nth-child(n + 9) {
+    display: none;
+  }
+  @media screen and (min-width: 768px) {
+    [data-logo-wall-list] [data-logo-wall-item]:nth-child(n + 6) {
+      display: none;
+    }
+  }
+</style>
+<style>
+.mu-stack{position:relative;height:290px;--mu-stack-bg:#fff}
+.mu-stack-card{position:absolute;left:0;right:0;bottom:40px;height:150px;box-sizing:border-box;background:#fff;border:1px solid #e6e6e3;border-radius:12px;padding:16px;display:grid;grid-template-columns:84px minmax(0,1fr) 170px;gap:20px;align-items:center;transform-origin:50% 0;transition:transform .9s cubic-bezier(.22,.8,.24,1),opacity .3s ease;will-change:transform,opacity;color:#080809}
+.mu-stack-card::after{content:"";position:absolute;inset:-1px;border-radius:12px;background:var(--mu-stack-bg);opacity:var(--f,0);transition:opacity .9s ease;pointer-events:none}
+.mu-stack-card.no,.mu-stack-card.no::after{transition:none}
+.mu-stack-img{height:100%;border-radius:8px;background:#f3f3f0;display:flex;align-items:center;justify-content:center;font-size:10px;letter-spacing:.04em;color:#8a8a85;text-align:center}
+.mu-stack-info{min-width:0}
+.mu-stack-brand{font-size:11px;letter-spacing:.08em;color:#5f5f5a;margin-bottom:2px;font-weight:500}
+.mu-stack-name{font-size:18px;font-weight:500;margin-bottom:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mu-stack-tags{display:flex;gap:6px;flex-wrap:wrap}
+.mu-stack-tags span{font-size:12px;background:#f3f3f0;border-radius:6px;padding:3px 8px}
+.mu-stack-price{border-left:1px solid #e6e6e3;padding-left:20px}
+.mu-stack-small{font-size:12px;color:#5f5f5a}
+.mu-stack-amount{font-size:24px;font-weight:600;margin:2px 0}
+.mu-stack-btn{margin-top:8px;font-size:12px;font-weight:600;text-align:center;border-radius:6px;padding:8px 0;background:#080809;color:#fff}
+@media (max-width:767px){.mu-stack-card{grid-template-columns:64px minmax(0,1fr) 120px;gap:12px;padding:12px;height:140px}.mu-stack-tags{display:none}.mu-stack-name{font-size:15px;white-space:normal}.mu-stack-price{padding-left:12px}.mu-stack-amount{font-size:20px}}
+</style>
+<!-- FOOTER (before </body>) -->
+<script src="https://mu-api.mattressunboxed.workers.dev/widgets/home-picks.js" defer></script>
+<!-- GSAP + ScrollTrigger (required by the logo wall) -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+  /* ===== Logo wall cycle ===== */
+  (function initLogoWallCycle() {
+    if (typeof gsap === 'undefined') return;
+    if (typeof ScrollTrigger === 'undefined') return;
+
+    const loopDelay = 1.5;
+    const duration = 0.9;
+
+    document.querySelectorAll('[data-logo-wall-cycle-init]').forEach((root) => {
+      const list = root.querySelector('[data-logo-wall-list]');
+      if (!list) return;
+
+      const items = Array.from(list.querySelectorAll('[data-logo-wall-item]'));
+      if (!items.length) return;
+
+      const shuffleFront = root.getAttribute('data-logo-wall-shuffle') !== 'false';
+
+      const originalTargets = items.map((item) => item.querySelector('[data-logo-wall-target]')).filter(Boolean);
+
+      let visibleItems = [];
+      let visibleCount = 0;
+      let pool = [];
+      let pattern = [];
+      let patternIndex = 0;
+      let tl;
+
+      function isVisible(el) {
+        return window.getComputedStyle(el).display !== 'none';
+      }
+
+      function shuffleArray(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      function setup() {
+        if (tl) tl.kill();
+
+        visibleItems = items.filter(isVisible);
+        visibleCount = visibleItems.length;
+        if (!visibleCount) return;
+
+        pattern = shuffleArray(Array.from({ length: visibleCount }, (_, i) => i));
+        patternIndex = 0;
+
+        items.forEach((item) => {
+          item.querySelectorAll('[data-logo-wall-target]').forEach((old) => old.remove());
+        });
+
+        pool = originalTargets.map((n) => n.cloneNode(true));
+        if (!pool.length) return;
+
+        let front, rest;
+        if (shuffleFront) {
+          const shuffledAll = shuffleArray(pool);
+          front = shuffledAll.slice(0, visibleCount);
+          rest = shuffleArray(pool.slice(visibleCount));
+        } else {
+          front = pool.slice(0, visibleCount);
+          rest = shuffleArray(pool.slice(visibleCount));
+        }
+        pool = front.concat(rest);
+
+        for (let i = 0; i < visibleCount; i++) {
+          const parent = visibleItems[i].querySelector('[data-logo-wall-target-parent]') || visibleItems[i];
+          const node = pool.shift();
+          if (node) parent.appendChild(node);
+        }
+
+        tl = gsap.timeline({ repeat: -1, repeatDelay: loopDelay });
+        tl.call(swapNext);
+        tl.play();
+      }
+
+      function swapNext() {
+        const nowCount = items.filter(isVisible).length;
+        if (nowCount !== visibleCount) {
+          setup();
+          return;
+        }
+        if (!pool.length) return;
+
+        const idx = pattern[patternIndex % visibleCount];
+        patternIndex++;
+
+        const container = visibleItems[idx];
+        const parent = container.querySelector('[data-logo-wall-target-parent]') || container;
+
+        const existing = parent.querySelectorAll('[data-logo-wall-target]');
+        if (existing.length > 1) return;
+
+        const current = parent.querySelector('[data-logo-wall-target]');
+        const incoming = pool.shift();
+        if (!incoming) return;
+
+        gsap.set(incoming, { yPercent: 50, autoAlpha: 0 });
+        parent.appendChild(incoming);
+
+        if (current) {
+          gsap.to(current, {
+            yPercent: -50,
+            autoAlpha: 0,
+            duration,
+            ease: 'expo.inOut',
+            onComplete: () => {
+              current.remove();
+              pool.push(current);
+            },
+          });
+        }
+
+        gsap.to(incoming, {
+          yPercent: 0,
+          autoAlpha: 1,
+          duration,
+          delay: 0.1,
+          ease: 'expo.inOut',
+        });
+      }
+
+      setup();
+
+      ScrollTrigger.create({
+        trigger: root,
+        start: 'top bottom',
+        end: 'bottom top',
+        onEnter: () => tl && tl.play(),
+        onLeave: () => tl && tl.pause(),
+        onEnterBack: () => tl && tl.play(),
+        onLeaveBack: () => tl && tl.pause(),
+      });
+
+      document.addEventListener('visibilitychange', () => {
+        if (!tl) return;
+        document.hidden ? tl.pause() : tl.play();
+      });
+    });
+  })();
+
+});
+</script>
+
+<style>
+.mu-sleep{display:inline-block;position:relative;white-space:nowrap}
+.mu-sleep::before,.mu-sleep::after{content:"z";position:absolute;right:-.15em;top:.05em;font-size:.4em;opacity:0;pointer-events:none;animation:mu-z 3s ease-out 1s infinite}
+.mu-sleep::after{font-size:.29em;animation-delay:2.5s}
+@keyframes mu-z{0%{opacity:0;transform:translate(0,0) rotate(-8deg)}20%{opacity:1}100%{opacity:0;transform:translate(.9em,-1.6em) rotate(12deg)}}
+@media (prefers-reduced-motion:reduce){.mu-sleep::before,.mu-sleep::after{display:none}}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var el=document.querySelector('[data-sleepy]'); if(!el) return;
+  var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n;
+  while(n=w.nextNode()){
+    var i=n.nodeValue.toLowerCase().indexOf('sleep'); if(i<0) continue;
+    var word=n.splitText(i); word.splitText(5);
+    var s=document.createElement('span'); s.className='mu-sleep';
+    word.parentNode.replaceChild(s,word); s.appendChild(word); break;
+  }
+});
+</script>
+
+<script>
+(function(){
+  var host=document.querySelector('.home-animation'); if(!host) return;
+  var D=[["EMMA","Emma Original Mattress",["Hybrid","Medium Firm","25cm deep"],"£423","Mattress Next Day",4],["TEMPUR","Tempur Ease 20cm Mattress",["Memory Foam","Medium Firm","20cm deep"],"£839","Mattress Next Day",6],["SEALY","Sealy Mellbreak Ortho Plus Mattress",["Pillow Top","Firm","28cm deep"],"£474","Mattress Online",3],["SIMBA","Simba Hybrid Pro Mattress",["Hybrid","Medium Firm","30cm deep"],"£899","Simba",5],["SILENTNIGHT","Silentnight Eco Comfort Mattress",["Pocket Spring","Medium","22cm deep"],"£299","Bensons For Beds",4],["EVE","Eve Original Hybrid Mattress",["Hybrid","Medium Firm","25cm deep"],"£549","Eve",3],["HYPNOS","Hypnos Orthos Support Mattress",["Pocket Spring","Firm","28cm deep"],"£1,149","Furniture Village",3],["OTTY","Otty Original Hybrid Mattress",["Hybrid","Medium","25cm deep"],"£399","Otty",2]];
+  var S=[[34,1.04,0,0],[0,1,1,0],[-26,.94,1,.45],[-50,.88,1,.68],[-72,.82,1,.86],[-92,.76,0,1]];
+  var st=document.createElement('div'); st.className='mu-stack'; st.setAttribute('aria-hidden','true'); host.appendChild(st);
+  var C=[],nx=0;
+  function fill(c){var d=D[nx++%D.length];c.innerHTML='<div class="mu-stack-img">PRODUCT<br>IMAGE</div><div class="mu-stack-info"><div class="mu-stack-brand">'+d[0]+'</div><div class="mu-stack-name">'+d[1]+'</div><div class="mu-stack-tags">'+d[2].map(function(x){return '<span>'+x+'</span>';}).join('')+'</div></div><div class="mu-stack-price"><div class="mu-stack-small">Lowest King price</div><div class="mu-stack-amount">'+d[3]+'</div><div class="mu-stack-small">at '+d[4]+'</div><div class="mu-stack-btn">Compare '+d[5]+' prices</div></div>';}
+  function place(c){var p=S[c.s+1];c.style.transform='translateY('+p[0]+'px) scale('+p[1]+')';c.style.opacity=p[2];c.style.setProperty('--f',p[3]);c.style.zIndex=10-c.s;}
+  for(var i=4;i>=0;i--){var c=document.createElement('div');c.className='mu-stack-card';c.s=i;st.appendChild(c);C.push(c);}
+  C.slice().reverse().forEach(fill); C.forEach(place);
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  function tick(){
+    if(document.hidden) return;
+    C.forEach(function(c){c.s++;});
+    C.forEach(function(c){if(c.s>4){c.classList.add('no');c.s=-1;fill(c);place(c);void c.offsetWidth;c.classList.remove('no');c.s=0;}place(c);});
+  }
+  setInterval(tick,2600);
+})();
+</script>

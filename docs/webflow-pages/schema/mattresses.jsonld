@@ -1,0 +1,39 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "https://www.mattressunboxed.co.uk/mattresses#webpage",
+      "url": "https://www.mattressunboxed.co.uk/mattresses",
+      "name": "Browse Mattresses",
+      "description": "Explore over 1000 mattresses with live prices and essential details like firmness and features. Find retailers and comparisons for your perfect mattress.",
+      "inLanguage": "en-GB",
+      "isPartOf": {
+        "@id": "https://www.mattressunboxed.co.uk/#website"
+      },
+      "publisher": {
+        "@id": "https://www.mattressunboxed.co.uk/#organization"
+      },
+      "breadcrumb": {
+        "@id": "https://www.mattressunboxed.co.uk/mattresses#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.mattressunboxed.co.uk/mattresses#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.mattressunboxed.co.uk/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Mattresses"
+        }
+      ]
+    }
+  ]
+}

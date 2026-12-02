@@ -1,0 +1,340 @@
+<!-- Webflow page custom code: /mattresses template -->
+<!-- HEAD -->
+<style>
+  /* Hero Highlights: ticked list, matches the old embeds */
+  @property --hh-icon {
+    syntax: '<length>';
+    inherits: true;
+    initial-value: 0px;
+  }
+  @property --hh-space {
+    syntax: '<length>';
+    inherits: true;
+    initial-value: 0px;
+  }
+  .hero-highlights ul {
+    --hh-icon: 1.25em;
+    --hh-space: 0.5em;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3em;
+  }
+  .hero-highlights li {
+    position: relative;
+    margin: 0;
+    padding: 0 0 0 calc(var(--hh-icon) + var(--hh-space));
+    min-height: var(--hh-icon);
+  }
+  .hero-highlights li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: var(--hh-icon);
+    height: var(--hh-icon);
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%23027a48' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M33.65 12.17A17 17 0 1 0 39.24 22.05' stroke-width='3'/%3E%3Cpath d='M15 25.5 21 31.5 42.3 11.8' stroke-width='3.45'/%3E%3C/svg%3E") no-repeat 0 0 / 100% 100%;
+  }
+
+  html:not(.wf-design-mode) [data-hide-empty]:not(:has(.w-dyn-item)) {
+    display: none;
+  }
+
+  .mattress-sizes-tag-wrap {
+    overflow: auto; /* or overflow-x: auto if it only scrolls horizontally */
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE / old Edge */
+  }
+  .mattress-sizes-tag-wrap::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, new Edge */
+  }
+</style>
+
+<meta property="og:image" content="{{wf {&quot;path&quot;:&quot;image-url&quot;,&quot;type&quot;:&quot;Link&quot;\} }}" />
+<!-- FOOTER (before </body>) -->
+<script>
+  (function () {
+    var API_BASE = 'https://mu-api.mattressunboxed.workers.dev';
+
+    function gbp(n) {
+      var x = Math.round(Number(n) * 100) / 100;
+      var dp = x % 1 === 0 ? 0 : 2;
+      return (
+        '£' +
+        x.toLocaleString('en-GB', {
+          minimumFractionDigits: dp,
+          maximumFractionDigits: dp,
+        })
+      );
+    }
+
+    function norm(s) {
+      return (s || '').trim().toLowerCase();
+    }
+
+    function num(v) {
+      var n = v == null || v === '' ? NaN : Number(v);
+      return isNaN(n) ? null : n;
+    }
+
+    function ownText(el) {
+      return Array.prototype.some.call(el.childNodes, function (n) {
+        return n.nodeType === 3 && n.nodeValue.trim();
+      });
+    }
+
+    function setText(el, txt) {
+      while (el.children.length === 1 && !ownText(el)) el = el.children[0];
+      el.textContent = txt;
+    }
+
+    function setImg(img, url, alt) {
+      if (!img) return;
+      if (!url) {
+        img.style.display = 'none';
+        return;
+      }
+      img.removeAttribute('srcset');
+      img.removeAttribute('sizes');
+      img.src = url;
+      if (alt) img.alt = alt;
+      img.style.display = '';
+    }
+
+    function initWrapper(wrapper) {
+      var modelSlug = (wrapper.getAttribute('data-mu-model') || '').trim();
+      if (!modelSlug) {
+        wrapper.style.display = 'none';
+        return;
+      }
+
+      var lockedSize = (wrapper.getAttribute('data-mu-size') || '').trim();
+
+      var q = function (sel) {
+        return wrapper.querySelector('[data-mu="' + sel + '"]');
+      };
+
+      var buttonsBox = q('size-buttons');
+      var buttonTpl = q('size-button');
+      var rowsBox = q('price-rows');
+      var rowTpl = q('price-row');
+      var headingEl = q('prices-heading');
+      var retailerCountEl = q('retailer-count');
+      var sizeCountEl = q('size-count');
+
+      if (!rowsBox || !rowTpl) return;
+      if (!lockedSize && (!buttonsBox || !buttonTpl)) return;
+
+      var modelName = headingEl ? headingEl.textContent.trim() : '';
+
+      if (buttonTpl) buttonTpl.remove();
+      rowTpl.remove();
+      if (lockedSize && buttonsBox) buttonsBox.style.display = 'none';
+
+      fetch(API_BASE + '/api/prices?model=' + encodeURIComponent(modelSlug))
+        .then(function (res) {
+          if (!res.ok) throw new Error('API ' + res.status);
+          return res.json();
+        })
+        .then(function (data) {
+          var sizes = (data && data.sizes) || [];
+          if (!sizes.length) {
+            wrapper.style.display = 'none';
+            return;
+          }
+
+          if (lockedSize) {
+            var match = null;
+            for (var i = 0; i < sizes.length; i++) {
+              if (norm(sizes[i].size_name) === norm(lockedSize) || norm(sizes[i].size_slug) === norm(lockedSize)) {
+                match = sizes[i];
+                break;
+              }
+            }
+            if (!match || !match.prices || !match.prices.length) {
+              wrapper.style.display = 'none';
+              return;
+            }
+            if (retailerCountEl) {
+              retailerCountEl.textContent = '(' + match.prices.length + ')';
+            }
+            if (sizeCountEl) sizeCountEl.style.display = 'none';
+            renderRows(match);
+            return;
+          }
+
+          var retailerSlugs = {};
+          sizes.forEach(function (size) {
+            size.prices.forEach(function (p) {
+              if (p.retailer_slug) retailerSlugs[p.retailer_slug] = true;
+            });
+          });
+          if (retailerCountEl) {
+            retailerCountEl.textContent = '(' + Object.keys(retailerSlugs).length + ')';
+          }
+          if (sizeCountEl) {
+            sizeCountEl.textContent = '(' + sizes.length + ')';
+          }
+
+          var buttons = [];
+
+          function selectSize(size) {
+            buttons.forEach(function (b) {
+              b.el.classList.toggle('is-selected', b.size === size);
+            });
+            if (headingEl) {
+              headingEl.textContent = modelName ? modelName + ' - ' + size.size_name : size.size_name;
+            }
+            renderRows(size);
+          }
+
+          sizes.forEach(function (size) {
+            var btn = buttonTpl.cloneNode(true);
+            btn.classList.remove('is-selected');
+            btn.textContent = size.size_name;
+            if (btn.tagName === 'A') btn.href = '#';
+            btn.addEventListener('click', function (e) {
+              e.preventDefault();
+              selectSize(size);
+            });
+            buttonsBox.appendChild(btn);
+            buttons.push({ el: btn, size: size });
+          });
+
+          var defaultSize = sizes[0];
+          if (data.default_size_name) {
+            for (var j = 0; j < sizes.length; j++) {
+              if (sizes[j].size_name === data.default_size_name) {
+                defaultSize = sizes[j];
+                break;
+              }
+            }
+          }
+          selectSize(defaultSize);
+        })
+        .catch(function (err) {
+          console.error('MU prices:', err);
+          wrapper.style.display = 'none';
+        });
+
+      function renderRows(size) {
+        rowsBox.innerHTML = '';
+
+        var rows = size.prices.slice().sort(function (a, b) {
+          var pa = num(a.effective_price);
+          var pb = num(b.effective_price);
+          if (pa !== pb) {
+            if (pa === null) return 1;
+            if (pb === null) return -1;
+            return pa - pb;
+          }
+          if (!!a.direct !== !!b.direct) return a.direct ? -1 : 1;
+          return (a.retailer_name || '').localeCompare(b.retailer_name || '');
+        });
+
+        var minPrice = null;
+        var minCount = 0;
+        rows.forEach(function (pp) {
+          var v = num(pp.effective_price);
+          if (v === null) return;
+          if (minPrice === null || v < minPrice) {
+            minPrice = v;
+            minCount = 1;
+          } else if (v === minPrice) {
+            minCount++;
+          }
+        });
+        var hasCheapest = rows.length > 1 && minCount === 1;
+
+        rows.forEach(function (p) {
+          var row = rowTpl.cloneNode(true);
+          var get = function (sel) {
+            return row.querySelector('[data-mu="' + sel + '"]');
+          };
+          var each = function (sel, fn) {
+            row.querySelectorAll('[data-mu="' + sel + '"]').forEach(fn);
+          };
+
+          var eff = num(p.effective_price);
+          var full = num(p.price);
+          var disc = num(p.discounted_price);
+          var saving = eff !== null && full !== null ? Math.round((full - eff) * 100) / 100 : 0;
+          var onSale = disc !== null && full !== null && disc < full && saving > 0;
+          var isCheapest = hasCheapest && eff === minPrice;
+
+          row.classList.remove('is-cheapest');
+          if (isCheapest) row.classList.add('is-cheapest');
+
+          setImg(get('retailer-logo'), p.retailer_logo_url, p.retailer_name);
+
+          each('retailer-name', function (el) {
+            setText(el, p.retailer_name || '');
+          });
+
+          each('price', function (el) {
+            setText(el, eff !== null ? gbp(eff) : '');
+            if (onSale) el.setAttribute('data-mu-state', 'sale');
+            else el.removeAttribute('data-mu-state');
+          });
+
+          each('was-price', function (el) {
+            if (onSale) {
+              setText(el, gbp(full));
+              el.style.display = '';
+            } else {
+              el.style.display = 'none';
+            }
+          });
+
+          each('save-pill', function (el) {
+            if (onSale) {
+              setText(el, 'Save ' + gbp(saving));
+              el.style.display = '';
+            } else {
+              el.style.display = 'none';
+            }
+          });
+
+          var cta = get('cta');
+          if (cta && p.affiliate_url) {
+            cta.href = p.affiliate_url;
+            cta.target = '_blank';
+            cta.rel = 'sponsored nofollow noopener';
+            var labelEl = cta.querySelector('[data-mu="cta-label"]') || cta;
+            var labelText = (labelEl.textContent || '').trim() || 'Get deal';
+            if (p.retailer_name) {
+              var what = lockedSize ? modelName || size.size_name : (modelName ? modelName + ' - ' : '') + size.size_name;
+              cta.setAttribute(
+                'aria-label',
+                labelText + ' at ' + p.retailer_name + ': ' + what + ' for ' + gbp(eff) + (onSale ? ', save ' + gbp(saving) : '')
+              );
+            }
+          }
+
+          each('cheapest-badge', function (el) {
+            el.style.display = isCheapest ? '' : 'none';
+          });
+
+          each('direct-badge', function (el) {
+            el.style.display = p.direct ? '' : 'none';
+          });
+
+          rowsBox.appendChild(row);
+        });
+      }
+    }
+
+    function init() {
+      document.querySelectorAll('[data-mu-model]').forEach(initWrapper);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  })();
+</script>
+

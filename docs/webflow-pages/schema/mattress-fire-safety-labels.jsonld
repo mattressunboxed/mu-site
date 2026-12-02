@@ -1,0 +1,80 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@id": "https://www.mattressunboxed.co.uk/mattress-fire-safety-labels#webpage",
+      "@type": "WebPage",
+      "about": {
+        "@id": "https://www.mattressunboxed.co.uk/#organization"
+      },
+      "breadcrumb": {
+        "@id": "https://www.mattressunboxed.co.uk/mattress-fire-safety-labels#breadcrumb"
+      },
+      "dateModified": "2026-10-15",
+      "description": "What the fire label on a UK mattress means, how to read BS 7177 hazard categories and Crib 5, and what to check before you donate or buy second-hand.",
+      "inLanguage": "en-GB",
+      "isPartOf": {
+        "@id": "https://www.mattressunboxed.co.uk/#website"
+      },
+      "mainEntity": {
+        "@id": "https://www.mattressunboxed.co.uk/mattress-fire-safety-labels#article"
+      },
+      "name": "Mattress fire safety labels: what they mean and what to check",
+      "publisher": {
+        "@id": "https://www.mattressunboxed.co.uk/#organization"
+      },
+      "url": "https://www.mattressunboxed.co.uk/mattress-fire-safety-labels"
+    },
+    {
+      "@id": "https://www.mattressunboxed.co.uk/mattress-fire-safety-labels#article",
+      "@type": "Article",
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Furniture and Furnishings (Fire) (Safety) Regulations 1988"
+        },
+        {
+          "@type": "Thing",
+          "name": "BS 7177"
+        }
+      ],
+      "author": {
+        "@id": "https://www.mattressunboxed.co.uk/#organization"
+      },
+      "citation": [
+        "https://www.legislation.gov.uk/uksi/1988/1324/contents",
+        "https://www.gov.uk/government/publications/furniture-and-furnishings-fire-safety-regulations/furniture-and-furnishings-fire-safety-amendment-regulations-2025-uk",
+        "https://www.businesscompanion.info/en/quick-guides/product-safety/new-upholstered-furniture",
+        "https://www.businesscompanion.info/en/quick-guides/product-safety/second-hand-upholstered-furniture-fire-safety"
+      ],
+      "dateModified": "2026-10-15",
+      "datePublished": "2026-10-15",
+      "description": "How to read the fire label on a UK mattress, what BS 7177 hazard categories and Crib 5 mean, and the rules for donating, buying second-hand and furnishing a let.",
+      "headline": "Mattress fire safety labels: what they mean and what to check",
+      "inLanguage": "en-GB",
+      "mainEntityOfPage": {
+        "@id": "https://www.mattressunboxed.co.uk/mattress-fire-safety-labels#webpage"
+      },
+      "publisher": {
+        "@id": "https://www.mattressunboxed.co.uk/#organization"
+      }
+    },
+    {
+      "@id": "https://www.mattressunboxed.co.uk/mattress-fire-safety-labels#breadcrumb",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "item": "https://www.mattressunboxed.co.uk/",
+          "name": "Home",
+          "position": 1
+        },
+        {
+          "@type": "ListItem",
+          "name": "Mattress fire safety labels",
+          "position": 2
+        }
+      ]
+    }
+  ]
+}

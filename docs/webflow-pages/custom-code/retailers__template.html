@@ -1,0 +1,15 @@
+<!-- Webflow page custom code: /retailers template -->
+<!-- HEAD -->
+<style>
+.mu-stocked { border-bottom: 1px solid currentColor; }
+.mu-stocked summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 0; cursor: pointer; list-style: none; }
+.mu-stocked summary::-webkit-details-marker { display: none; }
+.mu-stocked summary h3 { margin: 0; }
+.mu-stocked summary::after { content: "+"; font-size: 1.25em; line-height: 1; }
+.mu-stocked[open] summary::after { content: "\2212"; }
+.mu-stocked ul { margin: 0 0 1rem; padding-left: 1.25rem; columns: 2 16rem; column-gap: 2rem; }
+.mu-stocked li { margin-bottom: 1em; break-inside: avoid; }
+.mu-stocked a { text-underline-position: auto; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+</style>
+<!-- FOOTER (before </body>) -->
+<script src="https://mu-api.mattressunboxed.workers.dev/widgets/listings.js" defer></script>

@@ -1,0 +1,124 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "https://www.mattressunboxed.co.uk/mattress-type#webpage",
+      "url": "https://www.mattressunboxed.co.uk/mattress-type",
+      "name": "Mattress Types",
+      "description": "Mattress types explained, from memory foam, pocket sprung and hybrid to latex, orthopaedic and pillow top, with who each suits and current UK prices.",
+      "dateModified": "2026-09-22",
+      "inLanguage": "en-GB",
+      "isPartOf": {
+        "@id": "https://www.mattressunboxed.co.uk/#website"
+      },
+      "publisher": {
+        "@id": "https://www.mattressunboxed.co.uk/#organization"
+      },
+      "mainEntity": {
+        "@id": "https://www.mattressunboxed.co.uk/mattress-type#typelist"
+      },
+      "breadcrumb": {
+        "@id": "https://www.mattressunboxed.co.uk/mattress-type#breadcrumb"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.mattressunboxed.co.uk/mattress-type#typelist",
+      "name": "Mattress types",
+      "numberOfItems": 12,
+      "itemListOrder": "https://schema.org/ItemListUnordered",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Memory Foam",
+          "url": "https://www.mattressunboxed.co.uk/mattress-type/memory-foam"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Gel Memory Foam",
+          "url": "https://www.mattressunboxed.co.uk/mattress-type/gel-memory-foam"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Foam",
+          "url": "https://www.mattressunboxed.co.uk/mattress-type/foam"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Pocket Spring",
+          "url": "https://www.mattressunboxed.co.uk/mattress-type/pocket-spring"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "Open Coil Spring",
+          "url": "https://www.mattressunboxed.co.uk/mattress-type/open-coil-spring"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "Hybrid",
+          "url": "https://www.mattressunboxed.co.uk/mattress-type/hybrid"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "Latex",
+          "url": "https://www.mattressunboxed.co.uk/mattress-type/latex"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "Orthopaedic",
+          "url": "https://www.mattressunboxed.co.uk/mattress-type/orthopaedic"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "Pillow Top",
+          "url": "https://www.mattressunboxed.co.uk/mattress-type/pillow-top"
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "name": "Cooling Mattress",
+          "url": "https://www.mattressunboxed.co.uk/mattress-type/cooling-mattress"
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "name": "Natural Mattress",
+          "url": "https://www.mattressunboxed.co.uk/mattress-type/natural-mattress"
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "name": "Eco-Friendly Mattress",
+          "url": "https://www.mattressunboxed.co.uk/mattress-type/eco-friendly-mattress"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.mattressunboxed.co.uk/mattress-type#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.mattressunboxed.co.uk/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Mattress Type"
+        }
+      ]
+    }
+  ]
+}

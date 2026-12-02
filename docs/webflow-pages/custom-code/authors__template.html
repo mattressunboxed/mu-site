@@ -1,0 +1,19 @@
+<!-- Webflow page custom code: /authors template -->
+<!-- HEAD -->
+
+<!-- FOOTER (before </body>) -->
+<script type="text/javascript">
+window.JetboostPaginationComplete = function (collectionListWrapperElement) {
+  // all items have been loaded for the collectionListWrapperElement
+for (var i = 0; i < $('.review-wrap .review-brand').length; i++) {
+    var name = $('.review-wrap .review-brand').eq( i );
+    for (var d = 0; d < $('.review-title').length; d++) {
+    	var title = $('.review-title').eq( d );
+      if ( title.text() == name.text()  ) {
+      		var parent = name.closest('.review-item');
+          var titleContain = title.closest('.review-contain').find('.review-list');
+      		parent.clone(true, true).appendTo( titleContain );
+      }
+    }
+  }}
+</script>

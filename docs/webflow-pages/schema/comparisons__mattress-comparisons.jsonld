@@ -1,0 +1,232 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "https://www.mattressunboxed.co.uk/comparisons/mattress-comparisons#webpage",
+      "url": "https://www.mattressunboxed.co.uk/comparisons/mattress-comparisons",
+      "name": "Mattress Comparison Articles",
+      "description": "Browse our mattress comparison articles, model against model and brand against brand.",
+      "dateModified": "2026-09-22",
+      "inLanguage": "en-GB",
+      "isPartOf": {
+        "@id": "https://www.mattressunboxed.co.uk/#website"
+      },
+      "publisher": {
+        "@id": "https://www.mattressunboxed.co.uk/#organization"
+      },
+      "mainEntity": {
+        "@id": "https://www.mattressunboxed.co.uk/comparisons/mattress-comparisons#comparisonlist"
+      },
+      "breadcrumb": {
+        "@id": "https://www.mattressunboxed.co.uk/comparisons/mattress-comparisons#breadcrumb"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.mattressunboxed.co.uk/comparisons/mattress-comparisons#comparisonlist",
+      "name": "Mattress comparison articles",
+      "numberOfItems": 29,
+      "itemListOrder": "https://schema.org/ItemListUnordered",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Emma vs Eve Mattress Comparison",
+          "url": "https://www.mattressunboxed.co.uk/comparisons/mattress-comparisons/emma-vs-eve-mattress-review"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Emma vs Nectar Mattress Comparison",
+          "url": "https://www.mattressunboxed.co.uk/comparisons/mattress-comparisons/emma-vs-nectar-mattress-review"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Emma vs Otty Mattress Comparison",
+          "url": "https://www.mattressunboxed.co.uk/comparisons/mattress-comparisons/emma-vs-otty-mattress-review"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Emma vs Panda Mattress Comparison",
+          "url": "https://www.mattressunboxed.co.uk/comparisons/mattress-comparisons/emma-vs-panda"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "Emma vs Silentnight Mattress Comparison",
+          "url": "https://www.mattressunboxed.co.uk/comparisons/mattress-comparisons/emma-vs-silentnight"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "Emma vs Tempur Mattress Comparison",
+          "url": "https://www.mattressunboxed.co.uk/comparisons/mattress-comparisons/emma-vs-tempur-mattress-review"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "Eve vs Nectar Mattress Comparison",
+          "url": "https://www.mattressunboxed.co.uk/comparisons/mattress-comparisons/eve-vs-nectar-mattress-comparison"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "Eve vs Otty Mattress Comparison",
+          "url": "https://www.mattressunboxed.co.uk/comparisons/mattress-comparisons/eve-vs-otty-mattress-comparison"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "Eve vs Tempur Mattress Comparison",
+          "url": "https://www.mattressunboxed.co.uk/comparisons/mattress-comparisons/eve-vs-tempur-mattress-review"
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "name": "Nectar vs Silentnight Mattress Comparison",
+          "url": "https://www.mattressunboxed.co.uk/comparisons/mattress-comparisons/nectar-vs-silentnight"
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "name": "Nectar vs Tempur Mattress Comparison",
+          "url": "https://www.mattressunboxed.co.uk/comparisons/mattress-comparisons/nectar-vs-tempur"
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "name": "Otty vs Nectar Mattress Comparison",
+          "url": "https://www.mattressunboxed.co.uk/comparisons/mattress-comparisons/otty-vs-nectar"
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "name": "Otty vs Panda Mattress Comparison",
+          "url": "https://www.mattressunboxed.co.uk/comparisons/mattress-comparisons/otty-vs-panda"
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "name": "Otty vs Silentnight Mattress Comparison",
+          "url": "https://www.mattressunboxed.co.uk/comparisons/mattress-comparisons/otty-vs-silentnight"
+        },
+        {
+          "@type": "ListItem",
+          "position": 15,
+          "name": "Otty vs Tempur Mattress Comparison",
+          "url": "https://www.mattressunboxed.co.uk/comparisons/mattress-comparisons/otty-vs-tempur"
+        },
+        {
+          "@type": "ListItem",
+          "position": 16,
+          "name": "Simba vs Emma Mattress Comparison",
+          "url": "https://www.mattressunboxed.co.uk/comparisons/mattress-comparisons/simba-vs-emma"
+        },
+        {
+          "@type": "ListItem",
+          "position": 17,
+          "name": "Simba vs Eve Mattress Comparison",
+          "url": "https://www.mattressunboxed.co.uk/comparisons/mattress-comparisons/simba-vs-eve"
+        },
+        {
+          "@type": "ListItem",
+          "position": 18,
+          "name": "Simba vs Nectar Mattress Comparison",
+          "url": "https://www.mattressunboxed.co.uk/comparisons/mattress-comparisons/simba-vs-nectar-mattress-review"
+        },
+        {
+          "@type": "ListItem",
+          "position": 19,
+          "name": "Simba vs Otty Mattress Comparison",
+          "url": "https://www.mattressunboxed.co.uk/comparisons/mattress-comparisons/simba-vs-otty-mattress-review"
+        },
+        {
+          "@type": "ListItem",
+          "position": 20,
+          "name": "Simba vs Panda Mattress Comparison",
+          "url": "https://www.mattressunboxed.co.uk/comparisons/mattress-comparisons/simba-vs-panda"
+        },
+        {
+          "@type": "ListItem",
+          "position": 21,
+          "name": "Simba vs Silentnight Mattress Comparison",
+          "url": "https://www.mattressunboxed.co.uk/comparisons/mattress-comparisons/simba-vs-silentnight"
+        },
+        {
+          "@type": "ListItem",
+          "position": 22,
+          "name": "Simba vs Tempur Mattress Comparison",
+          "url": "https://www.mattressunboxed.co.uk/comparisons/mattress-comparisons/simba-vs-tempur-mattress-review"
+        },
+        {
+          "@type": "ListItem",
+          "position": 23,
+          "name": "Firm vs Medium Firm Mattress: Which Should You Choose?",
+          "url": "https://www.mattressunboxed.co.uk/comparisons/mattress-comparisons/firm-vs-medium-firm-mattress"
+        },
+        {
+          "@type": "ListItem",
+          "position": 24,
+          "name": "Foam vs Spring Mattress: Which Should You Choose?",
+          "url": "https://www.mattressunboxed.co.uk/comparisons/mattress-comparisons/foam-vs-spring-mattress"
+        },
+        {
+          "@type": "ListItem",
+          "position": 25,
+          "name": "Hybrid vs Memory Foam Mattress: Which Should You Choose?",
+          "url": "https://www.mattressunboxed.co.uk/comparisons/mattress-comparisons/hybrid-vs-memory-foam-mattress"
+        },
+        {
+          "@type": "ListItem",
+          "position": 26,
+          "name": "Memory Foam vs Spring Mattress: Which Should You Choose?",
+          "url": "https://www.mattressunboxed.co.uk/comparisons/mattress-comparisons/memory-foam-vs-spring-mattress"
+        },
+        {
+          "@type": "ListItem",
+          "position": 27,
+          "name": "Open Coil vs Pocket Sprung Mattress: Which Should You Choose?",
+          "url": "https://www.mattressunboxed.co.uk/comparisons/mattress-comparisons/open-coil-vs-pocket-sprung-mattress"
+        },
+        {
+          "@type": "ListItem",
+          "position": 28,
+          "name": "Pocket Sprung vs Memory Foam Mattress: Which Should You Choose?",
+          "url": "https://www.mattressunboxed.co.uk/comparisons/mattress-comparisons/pocket-sprung-vs-memory-foam-mattress"
+        },
+        {
+          "@type": "ListItem",
+          "position": 29,
+          "name": "Emma Original vs Emma Original Pro Comparison",
+          "url": "https://www.mattressunboxed.co.uk/comparisons/mattress-comparisons/emma-original-vs-emma-original-pro"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.mattressunboxed.co.uk/comparisons/mattress-comparisons#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.mattressunboxed.co.uk/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Comparisons",
+          "item": "https://www.mattressunboxed.co.uk/comparisons"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Comparison articles"
+        }
+      ]
+    }
+  ]
+}

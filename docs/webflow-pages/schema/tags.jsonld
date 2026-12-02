@@ -1,0 +1,208 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "https://www.mattressunboxed.co.uk/tags#webpage",
+      "url": "https://www.mattressunboxed.co.uk/tags",
+      "name": "Tags",
+      "description": "Mattress and sleep articles by subject, from firmness, back pain and cooling to bedding, sleep tracking, bedroom design and deals.",
+      "dateModified": "2026-09-22",
+      "inLanguage": "en-GB",
+      "isPartOf": {
+        "@id": "https://www.mattressunboxed.co.uk/#website"
+      },
+      "publisher": {
+        "@id": "https://www.mattressunboxed.co.uk/#organization"
+      },
+      "mainEntity": {
+        "@id": "https://www.mattressunboxed.co.uk/tags#taglist"
+      },
+      "breadcrumb": {
+        "@id": "https://www.mattressunboxed.co.uk/tags#breadcrumb"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.mattressunboxed.co.uk/tags#taglist",
+      "name": "Mattress Unboxed article tags",
+      "numberOfItems": 26,
+      "itemListOrder": "https://schema.org/ItemListUnordered",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Back Pain",
+          "url": "https://www.mattressunboxed.co.uk/tags/back-pain"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Bedding",
+          "url": "https://www.mattressunboxed.co.uk/tags/bedding"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Bedroom Design",
+          "url": "https://www.mattressunboxed.co.uk/tags/bedroom-design"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Best Of",
+          "url": "https://www.mattressunboxed.co.uk/tags/best-of"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "Brand Comparisons",
+          "url": "https://www.mattressunboxed.co.uk/tags/brand-comparisons"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "Budget & Value",
+          "url": "https://www.mattressunboxed.co.uk/tags/budget-value"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "Buying Advice",
+          "url": "https://www.mattressunboxed.co.uk/tags/buying-advice"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "Cooling & Temperature",
+          "url": "https://www.mattressunboxed.co.uk/tags/cooling-temperature"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "Deals & Discounts",
+          "url": "https://www.mattressunboxed.co.uk/tags/deals-discounts"
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "name": "Firmness",
+          "url": "https://www.mattressunboxed.co.uk/tags/firmness"
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "name": "Lifestyle & Routines",
+          "url": "https://www.mattressunboxed.co.uk/tags/lifestyle-routines"
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "name": "Lighting",
+          "url": "https://www.mattressunboxed.co.uk/tags/lighting"
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "name": "Mattress Sizes",
+          "url": "https://www.mattressunboxed.co.uk/tags/mattress-sizes"
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "name": "Mattress Types",
+          "url": "https://www.mattressunboxed.co.uk/tags/mattress-types"
+        },
+        {
+          "@type": "ListItem",
+          "position": 15,
+          "name": "Mental Health",
+          "url": "https://www.mattressunboxed.co.uk/tags/mental-health"
+        },
+        {
+          "@type": "ListItem",
+          "position": 16,
+          "name": "Retailers",
+          "url": "https://www.mattressunboxed.co.uk/tags/retailers"
+        },
+        {
+          "@type": "ListItem",
+          "position": 17,
+          "name": "Seasonal",
+          "url": "https://www.mattressunboxed.co.uk/tags/seasonal"
+        },
+        {
+          "@type": "ListItem",
+          "position": 18,
+          "name": "Sleep Accessories",
+          "url": "https://www.mattressunboxed.co.uk/tags/sleep-accessories"
+        },
+        {
+          "@type": "ListItem",
+          "position": 19,
+          "name": "Sleep Health",
+          "url": "https://www.mattressunboxed.co.uk/tags/sleep-health"
+        },
+        {
+          "@type": "ListItem",
+          "position": 20,
+          "name": "Sleep Science",
+          "url": "https://www.mattressunboxed.co.uk/tags/sleep-science"
+        },
+        {
+          "@type": "ListItem",
+          "position": 21,
+          "name": "Sleep Tips",
+          "url": "https://www.mattressunboxed.co.uk/tags/sleep-tips"
+        },
+        {
+          "@type": "ListItem",
+          "position": 22,
+          "name": "Sleep Tracking",
+          "url": "https://www.mattressunboxed.co.uk/tags/sleep-tracking"
+        },
+        {
+          "@type": "ListItem",
+          "position": 23,
+          "name": "Sleeping Positions",
+          "url": "https://www.mattressunboxed.co.uk/tags/sleeping-positions"
+        },
+        {
+          "@type": "ListItem",
+          "position": 24,
+          "name": "Smart Home",
+          "url": "https://www.mattressunboxed.co.uk/tags/smart-home"
+        },
+        {
+          "@type": "ListItem",
+          "position": 25,
+          "name": "Smart Mattresses",
+          "url": "https://www.mattressunboxed.co.uk/tags/smart-mattresses"
+        },
+        {
+          "@type": "ListItem",
+          "position": 26,
+          "name": "Wearables",
+          "url": "https://www.mattressunboxed.co.uk/tags/wearables"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.mattressunboxed.co.uk/tags#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.mattressunboxed.co.uk/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Tags"
+        }
+      ]
+    }
+  ]
+}

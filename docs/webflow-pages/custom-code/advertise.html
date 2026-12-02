@@ -1,0 +1,24 @@
+<!-- Webflow page custom code: /advertise -->
+<!-- HEAD -->
+<meta name="robots" content="noindex, nofollow">
+<!-- FOOTER (before </body>) -->
+<script>
+(function () {
+  // Advertise page: offer deadline countdown (UK date, updates daily). Ends Friday 18 December 2026.
+  var END = Date.UTC(2026, 11, 18);
+  var parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()).split('-');
+  var today = Date.UTC(+parts[0], +parts[1] - 1, +parts[2]);
+  var days = Math.round((END - today) / 86400000);
+  var els = document.querySelectorAll('[data-adv-countdown]');
+  for (var i = 0; i < els.length; i++) {
+    var el = els[i];
+    if (days < 0) {
+      el.style.display = 'none';
+      if (el.parentElement && el.parentElement.children.length === 1) el.parentElement.style.display = 'none';
+      continue;
+    }
+    if (days === 0) el.textContent = 'Offer ends today';
+    else el.textContent = 'Offer ends in ' + days + (days === 1 ? ' day' : ' days');
+  }
+})();
+</script>

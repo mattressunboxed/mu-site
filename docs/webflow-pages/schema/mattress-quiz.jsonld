@@ -1,0 +1,39 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@id": "https://www.mattressunboxed.co.uk/mattress-quiz#webpage",
+      "@type": "WebPage",
+      "breadcrumb": {
+        "@id": "https://www.mattressunboxed.co.uk/mattress-quiz#breadcrumb"
+      },
+      "description": "Answer a few quick questions about who it's for, how you sleep and your budget, and get mattress matches with live prices from UK retailers.",
+      "inLanguage": "en-GB",
+      "isPartOf": {
+        "@id": "https://www.mattressunboxed.co.uk/#website"
+      },
+      "name": "Mattress quiz",
+      "publisher": {
+        "@id": "https://www.mattressunboxed.co.uk/#organization"
+      },
+      "url": "https://www.mattressunboxed.co.uk/mattress-quiz"
+    },
+    {
+      "@id": "https://www.mattressunboxed.co.uk/mattress-quiz#breadcrumb",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "item": "https://www.mattressunboxed.co.uk/",
+          "name": "Home",
+          "position": 1
+        },
+        {
+          "@type": "ListItem",
+          "name": "Mattress quiz",
+          "position": 2
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+<!-- Webflow page custom code: /comparisons/compare -->
+<!-- HEAD -->
+<style>
+  /* Hide column 3 on mobile landscape and below */
+  @media (max-width: 767px) {
+    [data-compare-column="3"] { display: none !important; }
+    /* Layer lists stay collapsed on mobile until "See every layer" is tapped */
+    [data-compare-row="layers"]:not([data-compare-open]) [data-compare="layer-list"] { display: none !important; }
+  }
+
+  /* Hide placeholder text until the real data has loaded */
+  [data-compare="root"]:not([data-compare-loaded]) [data-compare-column] {
+    visibility: hidden;
+  }
+</style>
+<!-- FOOTER (before </body>) -->
+<script src="https://mu-compare.mattressunboxed.workers.dev/widgets/compare.js" defer></script>

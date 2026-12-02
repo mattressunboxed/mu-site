@@ -1,0 +1,74 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "https://www.mattressunboxed.co.uk/authors#webpage",
+      "url": "https://www.mattressunboxed.co.uk/authors",
+      "name": "Our Authors",
+      "description": "Meet the writers behind Mattress Unboxed. Every article and guide carries a named author, with their experience and published work set out in full.",
+      "inLanguage": "en-GB",
+      "isPartOf": {
+        "@id": "https://www.mattressunboxed.co.uk/#website"
+      },
+      "about": {
+        "@id": "https://www.mattressunboxed.co.uk/#organization"
+      },
+      "publisher": {
+        "@id": "https://www.mattressunboxed.co.uk/#organization"
+      },
+      "mainEntity": {
+        "@id": "https://www.mattressunboxed.co.uk/authors#authorlist"
+      },
+      "breadcrumb": {
+        "@id": "https://www.mattressunboxed.co.uk/authors#breadcrumb"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.mattressunboxed.co.uk/authors#authorlist",
+      "name": "Mattress Unboxed authors",
+      "numberOfItems": 2,
+      "itemListOrder": "https://schema.org/ItemListUnordered",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "Person",
+            "@id": "https://www.mattressunboxed.co.uk/authors/jo-plumridge#person",
+            "name": "Jo Plumridge",
+            "url": "https://www.mattressunboxed.co.uk/authors/jo-plumridge"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "Person",
+            "@id": "https://www.mattressunboxed.co.uk/authors/richard-plumridge#person",
+            "name": "Richard Plumridge",
+            "url": "https://www.mattressunboxed.co.uk/authors/richard-plumridge"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.mattressunboxed.co.uk/authors#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.mattressunboxed.co.uk/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Authors"
+        }
+      ]
+    }
+  ]
+}

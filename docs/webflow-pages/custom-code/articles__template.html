@@ -1,0 +1,93 @@
+<!-- Webflow page custom code: /articles template -->
+<!-- HEAD -->
+<style>
+/* Clamp the current item */
+.breadcrumb__current {
+  text-overflow: ellipsis;
+}
+/* Article table styles now live in the Global CSS component */
+</style>
+<!-- FOOTER (before </body>) -->
+<script>
+;(function() {
+  // CONFIG
+  const CONTENT_ID  = "content";
+  const TOC_ID      = "toc";
+  const HEADER_TAG  = "h2";
+  const LINK_CLASS  = "toc-link";
+  const FONT_SIZE   = parseFloat(
+    getComputedStyle(document.documentElement).fontSize
+  );
+  const OFFSET_REM  = 5;          // offset in rem
+  const OFFSET_PX   = OFFSET_REM * FONT_SIZE;
+  const SCROLL_TIME = 2000;        // ms
+
+  // Easing fn (easeInOutQuad)
+  function ease(t, b, c, d) {
+    t /= d/2;
+    if (t < 1) return c/2 * t*t + b;
+    t--;
+    return -c/2 * (t*(t-2) - 1) + b;
+  }
+
+  // Grab containers
+  const container = document.getElementById(CONTENT_ID);
+  const toc       = document.getElementById(TOC_ID);
+  if (!container || !toc) return;
+
+  // Build TOC
+  container.querySelectorAll(HEADER_TAG).forEach(heading => {
+    const text = heading.textContent.trim();
+    const slug = text
+      .toLowerCase()
+      .replace(/\s+/g, "-")
+      .replace(/[°&\/\\#,+()$~%.'":;*?<>{}]/g, "");
+    heading.id = slug;
+
+    // Create the link
+    const link = document.createElement("a");
+    link.className = LINK_CLASS;
+    link.textContent = text;
+    // Do NOT set href, so browser won't instantly jump
+
+    // Click handler: smooth scroll + hash update
+    link.addEventListener("click", e => {
+      e.preventDefault();
+
+      const startY   = window.scrollY;
+      const targetY  = heading.getBoundingClientRect().top + startY - OFFSET_PX;
+      const start    = performance.now();
+
+      function step(now) {
+        const elapsed = now - start;
+        const nextY   = ease(elapsed, startY, targetY - startY, SCROLL_TIME);
+        window.scrollTo(0, nextY);
+
+        if (elapsed < SCROLL_TIME) {
+          requestAnimationFrame(step);
+        } else {
+          // only once the scroll is done do we update the URL
+          history.replaceState(null, "", "#" + slug);
+        }
+      }
+      requestAnimationFrame(step);
+    });
+
+    toc.appendChild(link);
+  });
+})();
+</script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const article = document.querySelector('.rtb-regular');
+    if (!article) return;
+
+    const wordCount = article.textContent.trim().split(/\s+/).length;
+    const minutes   = Math.max(1, Math.ceil(wordCount / 400));
+
+    const rtSpan = document.getElementById('reading-time');
+    if (rtSpan) {
+      rtSpan.textContent = `${minutes} minute${minutes > 1 ? 's' : ''}`;
+    }
+  });
+</script>

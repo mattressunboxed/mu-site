@@ -1,0 +1,330 @@
+<!-- Webflow page custom code: /comparisons/mattress-comparisons template -->
+<!-- HEAD -->
+<style>
+.mu-reasons h4{
+  font-family:inherit;   /* stops your serif display font bleeding into the leads */
+  font-size:1em;         /* body-copy size, same as the old bold leads */
+  font-weight:600;       /* match whatever weight your old strong rendered at */
+  line-height:1.5;
+  margin:0 0 2px;
+}
+.mu-reasons h4:not(:first-child){margin-top:18px}  /* the gap between reasons */
+.mu-reasons p{margin:0}
+</style>
+
+<style>
+.mu-reasons-brief p,
+.mu-reasons-brief ul{display:none}
+.mu-reasons-brief h4{
+  font-family:inherit;
+  font-size:1em;
+  font-weight:600;
+  line-height:26px;      /* matches the icon height so each line centres against its tick */
+  margin:0 0 12px;
+  position:relative;
+  padding-left:38px;
+}
+.mu-reasons-brief h4:last-of-type{margin-bottom:0}
+.mu-reasons-brief h4::before{
+  content:"";
+  position:absolute;left:0;top:0;
+  width:26px;height:26px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='%231a2130'%3E%3Cpath d='M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm45.66,85.66-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-size:contain;
+}
+</style>
+<!-- FOOTER (before </body>) -->
+<script>
+  (function () {
+    var API_BASE = 'https://mu-api.mattressunboxed.workers.dev';
+
+    function gbp(n) {
+      var x = Math.round(Number(n) * 100) / 100;
+      var dp = x % 1 === 0 ? 0 : 2;
+      return (
+        '£' +
+        x.toLocaleString('en-GB', {
+          minimumFractionDigits: dp,
+          maximumFractionDigits: dp,
+        })
+      );
+    }
+
+    function norm(s) {
+      return (s || '').trim().toLowerCase();
+    }
+
+    function num(v) {
+      var n = v == null || v === '' ? NaN : Number(v);
+      return isNaN(n) ? null : n;
+    }
+
+    function shortName(size) {
+      return size.size_short_name || size.size_name || '';
+    }
+
+    function sizeLabel(size) {
+      var n = shortName(size);
+      return size.width_cm && size.length_cm ? n + ' (' + size.width_cm + ' x ' + size.length_cm + 'cm)' : n;
+    }
+
+    function ownText(el) {
+      return Array.prototype.some.call(el.childNodes, function (n) {
+        return n.nodeType === 3 && n.nodeValue.trim();
+      });
+    }
+
+    function setText(el, txt) {
+      while (el.children.length === 1 && !ownText(el)) el = el.children[0];
+      el.textContent = txt;
+    }
+
+    function setImg(img, url, alt) {
+      if (!img) return;
+      if (!url) {
+        img.style.display = 'none';
+        return;
+      }
+      img.removeAttribute('srcset');
+      img.removeAttribute('sizes');
+      img.src = url;
+      if (alt) img.alt = alt;
+      img.style.display = '';
+    }
+
+    function initWrapper(wrapper) {
+      var modelSlug = (wrapper.getAttribute('data-mu-model') || '').trim();
+      if (!modelSlug) {
+        wrapper.style.display = 'none';
+        return;
+      }
+
+      var lockedSize = (wrapper.getAttribute('data-mu-size') || '').trim();
+
+      var q = function (sel) {
+        return wrapper.querySelector('[data-mu="' + sel + '"]');
+      };
+
+      var buttonsBox = q('size-buttons');
+      var buttonTpl = q('size-button');
+      var rowsBox = q('price-rows');
+      var rowTpl = q('price-row');
+      var headingEl = q('prices-heading');
+      var retailerCountEl = q('retailer-count');
+      var sizeCountEl = q('size-count');
+
+      if (!rowsBox || !rowTpl) return;
+      if (!lockedSize && (!buttonsBox || !buttonTpl)) return;
+
+      var modelName = headingEl ? headingEl.textContent.trim() : '';
+
+      if (buttonTpl) buttonTpl.remove();
+      rowTpl.remove();
+      if (lockedSize && buttonsBox) buttonsBox.style.display = 'none';
+
+      fetch(API_BASE + '/api/prices?model=' + encodeURIComponent(modelSlug))
+        .then(function (res) {
+          if (!res.ok) throw new Error('API ' + res.status);
+          return res.json();
+        })
+        .then(function (data) {
+          var sizes = (data && data.sizes) || [];
+          if (!sizes.length) {
+            wrapper.style.display = 'none';
+            return;
+          }
+
+          if (lockedSize) {
+            var match = null;
+            for (var i = 0; i < sizes.length; i++) {
+              if (norm(sizes[i].size_name) === norm(lockedSize) || norm(sizes[i].size_slug) === norm(lockedSize)) {
+                match = sizes[i];
+                break;
+              }
+            }
+            if (!match || !match.prices || !match.prices.length) {
+              wrapper.style.display = 'none';
+              return;
+            }
+            if (retailerCountEl) {
+              retailerCountEl.textContent = '(' + match.prices.length + ')';
+            }
+            if (sizeCountEl) sizeCountEl.style.display = 'none';
+            renderRows(match);
+            return;
+          }
+
+          var retailerSlugs = {};
+          sizes.forEach(function (size) {
+            size.prices.forEach(function (p) {
+              if (p.retailer_slug) retailerSlugs[p.retailer_slug] = true;
+            });
+          });
+          if (retailerCountEl) {
+            retailerCountEl.textContent = '(' + Object.keys(retailerSlugs).length + ')';
+          }
+          if (sizeCountEl) {
+            sizeCountEl.textContent = '(' + sizes.length + ')';
+          }
+
+          var buttons = [];
+
+          function selectSize(size) {
+            buttons.forEach(function (b) {
+              b.el.classList.toggle('is-selected', b.size === size);
+            });
+            if (headingEl) {
+              headingEl.textContent = sizeLabel(size);
+            }
+            renderRows(size);
+          }
+
+          sizes.forEach(function (size) {
+            var btn = buttonTpl.cloneNode(true);
+            btn.classList.remove('is-selected');
+            btn.textContent = shortName(size);
+            if (btn.tagName === 'A') btn.href = '#';
+            btn.addEventListener('click', function (e) {
+              e.preventDefault();
+              selectSize(size);
+            });
+            buttonsBox.appendChild(btn);
+            buttons.push({ el: btn, size: size });
+          });
+
+          var defaultSize = sizes[0];
+          if (data.default_size_name) {
+            for (var j = 0; j < sizes.length; j++) {
+              if (sizes[j].size_name === data.default_size_name) {
+                defaultSize = sizes[j];
+                break;
+              }
+            }
+          }
+          selectSize(defaultSize);
+        })
+        .catch(function (err) {
+          console.error('MU prices:', err);
+          wrapper.style.display = 'none';
+        });
+
+      function renderRows(size) {
+        rowsBox.innerHTML = '';
+
+        var rows = size.prices.slice().sort(function (a, b) {
+          var pa = num(a.effective_price);
+          var pb = num(b.effective_price);
+          if (pa !== pb) {
+            if (pa === null) return 1;
+            if (pb === null) return -1;
+            return pa - pb;
+          }
+          if (!!a.direct !== !!b.direct) return a.direct ? -1 : 1;
+          return (a.retailer_name || '').localeCompare(b.retailer_name || '');
+        });
+
+        var minPrice = null;
+        var minCount = 0;
+        rows.forEach(function (pp) {
+          var v = num(pp.effective_price);
+          if (v === null) return;
+          if (minPrice === null || v < minPrice) {
+            minPrice = v;
+            minCount = 1;
+          } else if (v === minPrice) {
+            minCount++;
+          }
+        });
+        var hasCheapest = rows.length > 1 && minCount === 1;
+
+        rows.forEach(function (p) {
+          var row = rowTpl.cloneNode(true);
+          var get = function (sel) {
+            return row.querySelector('[data-mu="' + sel + '"]');
+          };
+          var each = function (sel, fn) {
+            row.querySelectorAll('[data-mu="' + sel + '"]').forEach(fn);
+          };
+
+          var eff = num(p.effective_price);
+          var full = num(p.price);
+          var disc = num(p.discounted_price);
+          var saving = eff !== null && full !== null ? Math.round((full - eff) * 100) / 100 : 0;
+          var onSale = disc !== null && full !== null && disc < full && saving > 0;
+          var isCheapest = hasCheapest && eff === minPrice;
+
+          row.classList.remove('is-cheapest');
+          if (isCheapest) row.classList.add('is-cheapest');
+
+          setImg(get('retailer-logo'), p.retailer_logo_url, p.retailer_name);
+
+          each('retailer-name', function (el) {
+            setText(el, p.retailer_name || '');
+          });
+
+          each('price', function (el) {
+            setText(el, eff !== null ? gbp(eff) : '');
+            if (onSale) el.setAttribute('data-mu-state', 'sale');
+            else el.removeAttribute('data-mu-state');
+          });
+
+          each('was-price', function (el) {
+            if (onSale) {
+              setText(el, gbp(full));
+              el.style.display = '';
+            } else {
+              el.style.display = 'none';
+            }
+          });
+
+          each('save-pill', function (el) {
+            if (onSale) {
+              setText(el, 'Save ' + gbp(saving));
+              el.style.display = '';
+            } else {
+              el.style.display = 'none';
+            }
+          });
+
+          var cta = get('cta');
+          if (cta && p.affiliate_url) {
+            cta.href = p.affiliate_url;
+            cta.target = '_blank';
+            cta.rel = 'sponsored nofollow noopener';
+            var labelEl = cta.querySelector('[data-mu="cta-label"]') || cta;
+            var labelText = (labelEl.textContent || '').trim() || 'Get deal';
+            if (p.retailer_name) {
+              var what = lockedSize ? modelName || shortName(size) : (modelName ? modelName + ', ' : '') + shortName(size);
+              cta.setAttribute(
+                'aria-label',
+                labelText + ' at ' + p.retailer_name + ': ' + what + ' for ' + gbp(eff) + (onSale ? ', save ' + gbp(saving) : '')
+              );
+            }
+          }
+
+          each('cheapest-badge', function (el) {
+            el.style.display = isCheapest ? '' : 'none';
+          });
+
+          each('direct-badge', function (el) {
+            el.style.display = p.direct ? '' : 'none';
+          });
+
+          rowsBox.appendChild(row);
+        });
+      }
+    }
+
+    function init() {
+      document.querySelectorAll('[data-mu-model]').forEach(initWrapper);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  })();
+</script>
+

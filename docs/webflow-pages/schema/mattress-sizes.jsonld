@@ -1,0 +1,160 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "https://www.mattressunboxed.co.uk/mattress-sizes#webpage",
+      "url": "https://www.mattressunboxed.co.uk/mattress-sizes",
+      "name": "Mattress Sizes",
+      "description": "Every UK and EU mattress size in one place, from small single to emperor plus cot sizes, with dimensions, who each size suits and current prices.",
+      "dateModified": "2026-09-22",
+      "inLanguage": "en-GB",
+      "isPartOf": {
+        "@id": "https://www.mattressunboxed.co.uk/#website"
+      },
+      "publisher": {
+        "@id": "https://www.mattressunboxed.co.uk/#organization"
+      },
+      "mainEntity": {
+        "@id": "https://www.mattressunboxed.co.uk/mattress-sizes#sizelist"
+      },
+      "breadcrumb": {
+        "@id": "https://www.mattressunboxed.co.uk/mattress-sizes#breadcrumb"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.mattressunboxed.co.uk/mattress-sizes#sizelist",
+      "name": "UK and EU mattress sizes",
+      "numberOfItems": 18,
+      "itemListOrder": "https://schema.org/ItemListUnordered",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "UK Small Single",
+          "url": "https://www.mattressunboxed.co.uk/mattress-sizes/uk-small-single"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "UK Long Small Single",
+          "url": "https://www.mattressunboxed.co.uk/mattress-sizes/uk-long-small-single"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "UK Single",
+          "url": "https://www.mattressunboxed.co.uk/mattress-sizes/uk-single"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "UK Long Single",
+          "url": "https://www.mattressunboxed.co.uk/mattress-sizes/uk-long-single"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "UK Small Double",
+          "url": "https://www.mattressunboxed.co.uk/mattress-sizes/uk-small-double"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "UK Long Small Double",
+          "url": "https://www.mattressunboxed.co.uk/mattress-sizes/uk-long-small-double"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "UK Double",
+          "url": "https://www.mattressunboxed.co.uk/mattress-sizes/uk-double"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "UK Long Double",
+          "url": "https://www.mattressunboxed.co.uk/mattress-sizes/uk-long-double"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "UK King",
+          "url": "https://www.mattressunboxed.co.uk/mattress-sizes/uk-king"
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "name": "UK Super King",
+          "url": "https://www.mattressunboxed.co.uk/mattress-sizes/uk-super-king"
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "name": "UK Grand Super King",
+          "url": "https://www.mattressunboxed.co.uk/mattress-sizes/uk-grand-super-king"
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "name": "UK Emperor",
+          "url": "https://www.mattressunboxed.co.uk/mattress-sizes/uk-emperor"
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "name": "EU Small Single",
+          "url": "https://www.mattressunboxed.co.uk/mattress-sizes/eu-small-single"
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "name": "EU Single",
+          "url": "https://www.mattressunboxed.co.uk/mattress-sizes/eu-single"
+        },
+        {
+          "@type": "ListItem",
+          "position": 15,
+          "name": "EU Double",
+          "url": "https://www.mattressunboxed.co.uk/mattress-sizes/eu-double"
+        },
+        {
+          "@type": "ListItem",
+          "position": 16,
+          "name": "EU King",
+          "url": "https://www.mattressunboxed.co.uk/mattress-sizes/eu-king"
+        },
+        {
+          "@type": "ListItem",
+          "position": 17,
+          "name": "Cot",
+          "url": "https://www.mattressunboxed.co.uk/mattress-sizes/60x120cm"
+        },
+        {
+          "@type": "ListItem",
+          "position": 18,
+          "name": "Cot Bed",
+          "url": "https://www.mattressunboxed.co.uk/mattress-sizes/70x140cm"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.mattressunboxed.co.uk/mattress-sizes#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.mattressunboxed.co.uk/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Mattress Sizes"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,268 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "https://www.mattressunboxed.co.uk/retailers#webpage",
+      "url": "https://www.mattressunboxed.co.uk/retailers",
+      "name": "Mattress Retailers",
+      "description": "The UK mattress retailers Mattress Unboxed tracks prices at, from high street names to brands selling direct.",
+      "dateModified": "2026-09-20",
+      "inLanguage": "en-GB",
+      "isPartOf": {
+        "@id": "https://www.mattressunboxed.co.uk/#website"
+      },
+      "publisher": {
+        "@id": "https://www.mattressunboxed.co.uk/#organization"
+      },
+      "mainEntity": {
+        "@id": "https://www.mattressunboxed.co.uk/retailers#retailerlist"
+      },
+      "breadcrumb": {
+        "@id": "https://www.mattressunboxed.co.uk/retailers#breadcrumb"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.mattressunboxed.co.uk/retailers#retailerlist",
+      "name": "Mattress retailers tracked by Mattress Unboxed",
+      "numberOfItems": 36,
+      "itemListOrder": "https://schema.org/ItemListOrderAscending",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Amazon",
+          "url": "https://www.mattressunboxed.co.uk/retailers/amazon"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Archers Sleepcentre",
+          "url": "https://www.mattressunboxed.co.uk/retailers/archers-sleepcentre"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Argos",
+          "url": "https://www.mattressunboxed.co.uk/retailers/argos"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Barker & Stonehouse",
+          "url": "https://www.mattressunboxed.co.uk/retailers/barker-stonehouse"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "Bed Star",
+          "url": "https://www.mattressunboxed.co.uk/retailers/bed-star"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "Bedman",
+          "url": "https://www.mattressunboxed.co.uk/retailers/bedman"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "Bensons For Beds",
+          "url": "https://www.mattressunboxed.co.uk/retailers/bensons-for-beds"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "Brook + Wilde",
+          "url": "https://www.mattressunboxed.co.uk/retailers/brook-wilde"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "Divan Beds Centre",
+          "url": "https://www.mattressunboxed.co.uk/retailers/divan-beds-centre"
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "name": "Dormeo",
+          "url": "https://www.mattressunboxed.co.uk/retailers/dormeo"
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "name": "Dreams",
+          "url": "https://www.mattressunboxed.co.uk/retailers/dreams"
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "name": "Dunelm",
+          "url": "https://www.mattressunboxed.co.uk/retailers/dunelm"
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "name": "Emma",
+          "url": "https://www.mattressunboxed.co.uk/retailers/emma"
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "name": "Ergoflex",
+          "url": "https://www.mattressunboxed.co.uk/retailers/ergoflex"
+        },
+        {
+          "@type": "ListItem",
+          "position": 15,
+          "name": "Eve Sleep",
+          "url": "https://www.mattressunboxed.co.uk/retailers/eve-sleep"
+        },
+        {
+          "@type": "ListItem",
+          "position": 16,
+          "name": "First Furniture",
+          "url": "https://www.mattressunboxed.co.uk/retailers/first-furniture"
+        },
+        {
+          "@type": "ListItem",
+          "position": 17,
+          "name": "Furniture Choice",
+          "url": "https://www.mattressunboxed.co.uk/retailers/furniture-choice"
+        },
+        {
+          "@type": "ListItem",
+          "position": 18,
+          "name": "Furniture Village",
+          "url": "https://www.mattressunboxed.co.uk/retailers/furniture-village"
+        },
+        {
+          "@type": "ListItem",
+          "position": 19,
+          "name": "Furniture123",
+          "url": "https://www.mattressunboxed.co.uk/retailers/furniture123"
+        },
+        {
+          "@type": "ListItem",
+          "position": 20,
+          "name": "Happy Beds",
+          "url": "https://www.mattressunboxed.co.uk/retailers/happy-beds"
+        },
+        {
+          "@type": "ListItem",
+          "position": 21,
+          "name": "Ikea",
+          "url": "https://www.mattressunboxed.co.uk/retailers/ikea"
+        },
+        {
+          "@type": "ListItem",
+          "position": 22,
+          "name": "John Lewis",
+          "url": "https://www.mattressunboxed.co.uk/retailers/john-lewis"
+        },
+        {
+          "@type": "ListItem",
+          "position": 23,
+          "name": "Kiddies Kingdom",
+          "url": "https://www.mattressunboxed.co.uk/retailers/kiddies-kingdom"
+        },
+        {
+          "@type": "ListItem",
+          "position": 24,
+          "name": "Mattress Man",
+          "url": "https://www.mattressunboxed.co.uk/retailers/mattress-man"
+        },
+        {
+          "@type": "ListItem",
+          "position": 25,
+          "name": "Mattress Next Day",
+          "url": "https://www.mattressunboxed.co.uk/retailers/mattress-next-day"
+        },
+        {
+          "@type": "ListItem",
+          "position": 26,
+          "name": "Mattress Online",
+          "url": "https://www.mattressunboxed.co.uk/retailers/mattress-online"
+        },
+        {
+          "@type": "ListItem",
+          "position": 27,
+          "name": "Nectar",
+          "url": "https://www.mattressunboxed.co.uk/retailers/nectar"
+        },
+        {
+          "@type": "ListItem",
+          "position": 28,
+          "name": "Noa",
+          "url": "https://www.mattressunboxed.co.uk/retailers/noa"
+        },
+        {
+          "@type": "ListItem",
+          "position": 29,
+          "name": "Otty",
+          "url": "https://www.mattressunboxed.co.uk/retailers/otty"
+        },
+        {
+          "@type": "ListItem",
+          "position": 30,
+          "name": "Panda London",
+          "url": "https://www.mattressunboxed.co.uk/retailers/panda-london"
+        },
+        {
+          "@type": "ListItem",
+          "position": 31,
+          "name": "Rem-Fit",
+          "url": "https://www.mattressunboxed.co.uk/retailers/rem-fit"
+        },
+        {
+          "@type": "ListItem",
+          "position": 32,
+          "name": "Silentnight",
+          "url": "https://www.mattressunboxed.co.uk/retailers/silentnight"
+        },
+        {
+          "@type": "ListItem",
+          "position": 33,
+          "name": "Simba",
+          "url": "https://www.mattressunboxed.co.uk/retailers/simba"
+        },
+        {
+          "@type": "ListItem",
+          "position": 34,
+          "name": "Sleep Hubs",
+          "url": "https://www.mattressunboxed.co.uk/retailers/sleep-hubs"
+        },
+        {
+          "@type": "ListItem",
+          "position": 35,
+          "name": "Slumber Slumber",
+          "url": "https://www.mattressunboxed.co.uk/retailers/slumber-slumber"
+        },
+        {
+          "@type": "ListItem",
+          "position": 36,
+          "name": "Tempur",
+          "url": "https://www.mattressunboxed.co.uk/retailers/tempur"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.mattressunboxed.co.uk/retailers#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.mattressunboxed.co.uk/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Retailers"
+        }
+      ]
+    }
+  ]
+}

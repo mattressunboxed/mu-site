@@ -1,0 +1,70 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@id": "https://www.mattressunboxed.co.uk/categories#webpage",
+      "@type": "CollectionPage",
+      "breadcrumb": {
+        "@id": "https://www.mattressunboxed.co.uk/categories#breadcrumb"
+      },
+      "dateModified": "2026-10-19",
+      "description": "Mattress buying guides, comparisons and sleep advice, grouped by topic: from bedding and sleep tech to bedroom set-up, health and seasonal sleep.",
+      "inLanguage": "en-GB",
+      "isPartOf": {
+        "@id": "https://www.mattressunboxed.co.uk/#website"
+      },
+      "mainEntity": {
+        "@id": "https://www.mattressunboxed.co.uk/categories#categorylist"
+      },
+      "name": "Categories",
+      "publisher": {
+        "@id": "https://www.mattressunboxed.co.uk/#organization"
+      },
+      "url": "https://www.mattressunboxed.co.uk/categories"
+    },
+    {
+      "@id": "https://www.mattressunboxed.co.uk/categories#categorylist",
+      "@type": "ItemList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "name": "Buying Guides",
+          "position": 1,
+          "url": "https://www.mattressunboxed.co.uk/categories/buying-guides"
+        },
+        {
+          "@type": "ListItem",
+          "name": "Sleep & Wellness",
+          "position": 2,
+          "url": "https://www.mattressunboxed.co.uk/categories/sleep-wellness"
+        },
+        {
+          "@type": "ListItem",
+          "name": "Retailers & Discounts",
+          "position": 3,
+          "url": "https://www.mattressunboxed.co.uk/categories/retailers-discounts"
+        }
+      ],
+      "itemListOrder": "https://schema.org/ItemListUnordered",
+      "name": "Mattress Unboxed article categories",
+      "numberOfItems": 3
+    },
+    {
+      "@id": "https://www.mattressunboxed.co.uk/categories#breadcrumb",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "item": "https://www.mattressunboxed.co.uk/",
+          "name": "Home",
+          "position": 1
+        },
+        {
+          "@type": "ListItem",
+          "name": "Categories",
+          "position": 2
+        }
+      ]
+    }
+  ]
+}

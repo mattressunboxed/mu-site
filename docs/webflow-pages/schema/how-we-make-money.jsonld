@@ -1,0 +1,43 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://www.mattressunboxed.co.uk/how-we-make-money#webpage",
+      "url": "https://www.mattressunboxed.co.uk/how-we-make-money",
+      "name": "How We Make Money",
+      "description": "Unboxed is free to use and funded by affiliate commission. Here is exactly how that works, and what it never changes about our articles and rankings.",
+      "dateModified": "2026-09-19",
+      "inLanguage": "en-GB",
+      "isPartOf": {
+        "@id": "https://www.mattressunboxed.co.uk/#website"
+      },
+      "about": {
+        "@id": "https://www.mattressunboxed.co.uk/#organization"
+      },
+      "publisher": {
+        "@id": "https://www.mattressunboxed.co.uk/#organization"
+      },
+      "breadcrumb": {
+        "@id": "https://www.mattressunboxed.co.uk/how-we-make-money#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.mattressunboxed.co.uk/how-we-make-money#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.mattressunboxed.co.uk/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "How we make money"
+        }
+      ]
+    }
+  ]
+}

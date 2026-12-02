@@ -1,0 +1,77 @@
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Product",
+      "@id": "https://www.mattressunboxed.co.uk/mattresses/{{wf {&quot;path&quot;:&quot;slug&quot;,&quot;type&quot;:&quot;PlainText&quot;\} }}#product",
+      "name": "{{wf {&quot;path&quot;:&quot;name&quot;,&quot;type&quot;:&quot;PlainText&quot;\} }}",
+      "url": "https://www.mattressunboxed.co.uk/mattresses/{{wf {&quot;path&quot;:&quot;slug&quot;,&quot;type&quot;:&quot;PlainText&quot;\} }}",
+      "image": "{{wf {&quot;path&quot;:&quot;related-mattress:image-url&quot;,&quot;type&quot;:&quot;Link&quot;\} }}",
+      "description": "{{wf {&quot;path&quot;:&quot;related-mattress:short-summary&quot;,&quot;type&quot;:&quot;PlainText&quot;\} }}",
+      "size": "{{wf {&quot;path&quot;:&quot;size-4:name&quot;,&quot;type&quot;:&quot;PlainText&quot;\} }}",
+      "brand": {
+        "@type": "Brand",
+        "@id": "https://www.mattressunboxed.co.uk/brands/{{wf {&quot;path&quot;:&quot;brand:slug&quot;,&quot;type&quot;:&quot;PlainText&quot;\} }}#brand",
+        "name": "{{wf {&quot;path&quot;:&quot;brand:name&quot;,&quot;type&quot;:&quot;PlainText&quot;\} }}"
+      },
+      "offers": {
+        "@type": "AggregateOffer",
+        "lowPrice": "{{wf {&quot;path&quot;:&quot;schema-price&quot;,&quot;type&quot;:&quot;PlainText&quot;\} }}",
+        "highPrice": "{{wf {&quot;path&quot;:&quot;schema-high-price&quot;,&quot;type&quot;:&quot;PlainText&quot;\} }}",
+        "offerCount": "{{wf {&quot;path&quot;:&quot;schema-offer-count&quot;,&quot;type&quot;:&quot;Number&quot;\} }}",
+        "priceCurrency": "GBP",
+        "availability": "{{wf {&quot;path&quot;:&quot;schema-availability&quot;,&quot;type&quot;:&quot;PlainText&quot;\} }}"
+      },
+      "mainEntityOfPage": {
+        "@id": "#webpage"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "#webpage",
+      "url": "https://www.mattressunboxed.co.uk/mattresses/{{wf {&quot;path&quot;:&quot;slug&quot;,&quot;type&quot;:&quot;PlainText&quot;\} }}",
+      "dateModified": "{{wf {&quot;path&quot;:&quot;updated-on&quot;,&quot;type&quot;:&quot;Date&quot;\} }}",
+      "inLanguage": "en-GB",
+      "isPartOf": {
+        "@id": "https://www.mattressunboxed.co.uk/#website"
+      },
+      "publisher": {
+        "@id": "https://www.mattressunboxed.co.uk/#organization"
+      },
+      "breadcrumb": {
+        "@id": "#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.mattressunboxed.co.uk/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Mattresses",
+          "item": "https://www.mattressunboxed.co.uk/mattresses"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "{{wf {&quot;path&quot;:&quot;related-mattress:name&quot;,&quot;type&quot;:&quot;PlainText&quot;\} }}",
+          "item": "https://www.mattressunboxed.co.uk/mattress/{{wf {&quot;path&quot;:&quot;related-mattress:slug&quot;,&quot;type&quot;:&quot;PlainText&quot;\} }}"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "{{wf {&quot;path&quot;:&quot;size-4:name&quot;,&quot;type&quot;:&quot;PlainText&quot;\} }}"
+        }
+      ]
+    }
+  ]
+}
+</script>
