@@ -250,8 +250,8 @@ async function map(wfData) {
 
   // Supabase lookups by Webflow item id
   const [brands, retailers, models, firmnesses, types, positions, sizes, comparisons] = await Promise.all([
-    sbAll('brands?select=id,slug,webflow_item_id'),
-    sbAll('retailers?select=id,slug,webflow_item_id'),
+    sbAll('brands?select=id,slug,webflow_item_id,affiliate_link,logo_url'),
+    sbAll('retailers?select=id,slug,webflow_item_id,logo_url'),
     sbAll('mattress_models?select=id,slug,webflow_item_id,active'),
     sbAll('firmnesses?select=id,slug,webflow_item_id'),
     sbAll('mattress_types?select=id,slug,webflow_item_id'),
@@ -266,6 +266,14 @@ async function map(wfData) {
   };
   const bySlug = (rows) => new Map(rows.map((r) => [r.slug, r.id]));
   const resolve = (wfItem, ids, slugs) => ids.get(wfItem.id) || slugs.get(wfItem.fieldData?.slug) || null;
+  const rowById = (rows) => new Map(rows.map((r) => [r.id, r]));
+  // Webflow dates the templates show: Updated On drives dateModified and "Article updated on".
+  const dates = (i) => ({ webflow_created_at: i.createdOn || null, content_updated_at: i.lastUpdated || null });
+  // Live affiliate links are go links (go.mattressunboxed.co.uk/r/<base64url of the real link>).
+  const unGo = (u) => {
+    const m = /go\.mattressunboxed\.co\.uk\/r\/([A-Za-z0-9_-]+)/.exec(u || '');
+    return m ? Buffer.from(m[1], 'base64url').toString('utf8') : (u || null);
+  };
 
   const brandIds = idMap(brands), brandSlugs = bySlug(brands);
   const retailerIds = idMap(retailers), retailerSlugs = bySlug(retailers);
@@ -279,7 +287,7 @@ async function map(wfData) {
       slug: f.slug, name: f.name, job_title: text(f['job-title']), credentials: text(f.credentials),
       bio: text(f['bio-new']), schema_bio: text(f['schema-bio']), image_url: img(f['author-image']),
       image_alt: text(f['image-alt-text']), same_as: jsonArray(f['same-as-json']), knows_about: jsonArray(f['knows-about-json']),
-      also_writes_for_html: html(f['also-writes-for']), webflow_item_id: i.id,
+      also_writes_for_html: html(f['also-writes-for']), webflow_item_id: i.id, ...dates(i),
     };
   });
   const authors = await upsert('authors', authorRows, 'webflow_item_id');
@@ -289,13 +297,13 @@ async function map(wfData) {
   // Categories and tags
   const categories = await upsert('categories', items('categories').map((i) => ({
     slug: i.fieldData.slug, name: i.fieldData.name, intro_html: html(i.fieldData.intro),
-    meta_title: text(i.fieldData['seo-title']), meta_description: text(i.fieldData['meta-description']), webflow_item_id: i.id,
+    meta_title: text(i.fieldData['seo-title']), meta_description: text(i.fieldData['meta-description']), webflow_item_id: i.id, ...dates(i),
   })), 'webflow_item_id');
   const categoryIds = new Map(categories.map((c) => [c.webflow_item_id, c.id]));
   say2('Categories', categories.length);
 
   const tags = await upsert('tags', items('tags').map((i) => ({
-    slug: i.fieldData.slug, name: i.fieldData.name, intro_html: html(i.fieldData.intro), webflow_item_id: i.id,
+    slug: i.fieldData.slug, name: i.fieldData.name, intro_html: html(i.fieldData.intro), webflow_item_id: i.id, ...dates(i),
   })), 'webflow_item_id');
   const tagIds = new Map(tags.map((t) => [t.webflow_item_id, t.id]));
   say2('Tags', tags.length);
@@ -321,7 +329,7 @@ async function map(wfData) {
       hide_affiliate_disclosure: bool(f['hide-affiliate-disclosure']), show_top_banner: bool(f['show-top-banner']),
       widget_key: text(f['widget-embed-key']),
       status: i.isArchived ? 'archived' : isLive(i) ? 'published' : 'draft',
-      webflow_item_id: i.id, webflow_created_at: i.createdOn || null,
+      webflow_item_id: i.id, ...dates(i),
     };
   }), 'webflow_item_id');
   const articleIds = new Map(articles.map((a) => [a.webflow_item_id, a.id]));
@@ -341,7 +349,7 @@ async function map(wfData) {
   const glossaryItems = items('glossary');
   const glossary = await upsert('glossary_terms', glossaryItems.map((i) => ({
     slug: i.fieldData.slug, name: i.fieldData.name, description: text(i.fieldData.description), body_html: html(i.fieldData['new-content']),
-    status: i.isArchived ? 'archived' : isLive(i) ? 'published' : 'draft', webflow_item_id: i.id,
+    status: i.isArchived ? 'archived' : isLive(i) ? 'published' : 'draft', webflow_item_id: i.id, ...dates(i),
   })), 'webflow_item_id');
   const termIds = new Map(glossary.map((g) => [g.webflow_item_id, g.id]));
   if (!DRY) {
@@ -352,7 +360,7 @@ async function map(wfData) {
 
   // Policies
   const policies = await upsert('policies', items('policies').map((i) => ({
-    slug: i.fieldData.slug, name: i.fieldData.name, content_html: html(i.fieldData.content), content_2_html: html(i.fieldData['content-2']), webflow_item_id: i.id,
+    slug: i.fieldData.slug, name: i.fieldData.name, content_html: html(i.fieldData.content), content_2_html: html(i.fieldData['content-2']), webflow_item_id: i.id, ...dates(i),
   })), 'webflow_item_id');
   say2('Policies', policies.length);
 
@@ -364,7 +372,8 @@ async function map(wfData) {
   await upsert('mattress_of_the_week', motwRows, 'webflow_item_id');
   say2('Mattress of the Week', motwRows.length);
 
-  // Brands (new columns only)
+  // Brands (new columns, plus gaps in existing ones)
+  const brandRows = rowById(brands), retailerRows = rowById(retailers);
   const brandUpdates = items('brands').map((i) => {
     const id = resolve(i, brandIds, brandSlugs);
     if (!id) return null;
@@ -383,6 +392,9 @@ async function map(wfData) {
       certifications_text: text(f.certifications), certifications_detail: text(f['certifications-content']),
       faqs: faqsFromPairs(f, (n) => `q${n}`, (n) => `a${n}`),
       similar_brand_ids: (f['similar-brands'] || []).map((r) => brandIds.get(r)).filter(Boolean),
+      // Already in Supabase, but filled from Webflow where Supabase is empty and the live site shows one
+      ...(!brandRows.get(id)?.affiliate_link && f['affiliate-link'] ? { affiliate_link: unGo(f['affiliate-link']) } : {}),
+      ...(!brandRows.get(id)?.logo_url && img(f.logo) ? { logo_url: img(f.logo) } : {}),
     } };
   }).filter(Boolean);
   await patchById('brands', brandUpdates);
@@ -397,6 +409,7 @@ async function map(wfData) {
       meta_title: text(f['meta-title']), meta_description: text(f['meta-description']), logo_alt: text(f['logo-alt-text']),
       logo_colour: text(f['logo-colour']), about_html: html(f['about-retailer']), direct_link_only: bool(f['direct-link']),
       associated_brand_ids: (f['associated-brands'] || []).map((r) => brandIds.get(r)).filter(Boolean),
+      ...(!retailerRows.get(id)?.logo_url && img(f.logo) ? { logo_url: img(f.logo) } : {}),
     } };
   }).filter(Boolean);
   await patchById('retailers', retailerUpdates);
@@ -455,7 +468,7 @@ async function map(wfData) {
     const f = i.fieldData;
     return { id, fields: {
       author_id: authorIds.get(f.author) || null, editor_id: authorIds.get(f['edited-by']) || null,
-      score_1: text(f.score), score_2: text(f['mattress-2-score']),
+      score_1: text(f.score), score_2: text(f['mattress-2-score']), webflow_created_at: i.createdOn || null,
     } };
   }).filter(Boolean);
   await patchById('mattress_comparisons', cmpUpdates);

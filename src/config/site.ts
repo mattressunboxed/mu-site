@@ -10,6 +10,8 @@ export const SITE = {
   favicon: 'https://cdn.prod.website-files.com/5db6a804da948231bbeee2c6/6047adbf1937821cd2d750e2_favicon.png',
   appleTouchIcon: 'https://cdn.prod.website-files.com/5db6a804da948231bbeee2c6/6047ad5a2a7971c6a2abec47_mattress-unboxed-256px.png',
   logoPng: 'https://cdn.prod.website-files.com/5db6a804da948231bbeee2c6/6ab93924d35448ef78304de7_mattress-unboxed-logo.png',
+  /** Share image the live home page uses (og:image, twitter:image). Pages without their own image fall back to it. Moves to R2 in #133. */
+  shareImage: 'https://uploads-ssl.webflow.com/5db6a804da948231bbeee2c6/60492f9a7811a0109b3b0557_mattress-unboxed.jpg',
   gaMeasurementId: 'G-DW6TV0PDQK',
   clickCounterUrl: 'https://mu-clicks.mattressunboxed.workers.dev/e',
   legal: '© 2026 RPSG Limited trading as Mattress Unboxed. Company No. 12397970.',

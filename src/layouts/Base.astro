@@ -23,7 +23,7 @@ interface Props {
   schema?: Record<string, unknown>[];
 }
 
-const { title, description, canonical, image = SITE.logoPng, noindex = false, schema = [] } = Astro.props;
+const { title, description, canonical, image = SITE.shareImage, noindex = false, schema = [] } = Astro.props;
 const path = Astro.url.pathname;
 const canonicalUrl = canonical
   ? new URL(canonical, SITE.origin).toString().replace(/\/$/, '')
