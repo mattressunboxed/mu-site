@@ -28,6 +28,13 @@ check(missing.status === 404, 'missing page returns 404');
 const slash = await get('/style-guide/?a=1');
 check(slash.status === 301 && /\/style-guide\?a=1$/.test(slash.headers.get('location') || ''), 'trailing slash 301s to no slash, keeping the query');
 
+// Images: nothing in the page still loads from Webflow, and the copies are served
+const webflowRefs = html.match(/https:\/\/(cdn\.prod\.website-files\.com|uploads-ssl\.webflow\.com)\//g) || [];
+check(webflowRefs.length === 0, `home loads nothing from Webflow (${webflowRefs.length})`);
+const og = (html.match(/property="og:image" content="([^"]+)"/) || [])[1];
+const ogRes = og ? await fetch(og, { method: 'HEAD' }) : null;
+check(!!ogRes && ogRes.ok, 'share image is served from R2');
+
 // Redirects (rules from Supabase; fire only where the page doesn't exist)
 const r1 = await get('/glossary/firm?utm_source=test');
 check(r1.status === 301 && r1.headers.get('location') === '/firmness/firm?utm_source=test', 'redirect rule fires, keeping the query');

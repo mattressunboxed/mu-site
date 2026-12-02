@@ -1,4 +1,5 @@
 # Webflow asset library (2 Dec 2026), fonts left out: they are licensed and the new site uses Geist.
+# mattress-fire-label-example.svg left out: Webflow lists it at 0 bytes and serves nothing for it.
 https://cdn.prod.website-files.com/5db6a804da948231bbeee2c6/5db834056c50c2b908a9a3b5_logo-minimal.svg
 https://cdn.prod.website-files.com/5db6a804da948231bbeee2c6/5db854bc9431de14ee7cf55e_instagram-dark.svg
 https://cdn.prod.website-files.com/5db6a804da948231bbeee2c6/5db854bca8bd4e2387763e27_twitter-dark.svg
@@ -49,5 +50,4 @@ https://cdn.prod.website-files.com/5db6a804da948231bbeee2c6/6ab44e4cf7f0d264c9b5
 https://cdn.prod.website-files.com/5db6a804da948231bbeee2c6/6ab6ac6a29c77c264427a2b7_mattress-placeholder-p-500.webp
 https://cdn.prod.website-files.com/5db6a804da948231bbeee2c6/6ab6ac6a29c77c264427a2b7_mattress-placeholder.webp
 https://cdn.prod.website-files.com/5db6a804da948231bbeee2c6/6ab93924d35448ef78304de7_mattress-unboxed-logo.png
-https://cdn.prod.website-files.com/5db6a804da948231bbeee2c6/6ad12f9322d8e53431d7116d_mattress-fire-label-example.svg
 https://cdn.prod.website-files.com/5db6a804da948231bbeee2c6/6af059e492e91338867859f9_simba-hybrid-banner.webp
