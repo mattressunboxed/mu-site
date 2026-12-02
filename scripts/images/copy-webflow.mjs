@@ -3,7 +3,7 @@
 // so a Webflow address maps to its copy by swapping the host (src/lib/assets.ts).
 //
 // Sources: Supabase (site_webflow_assets_v: content, article HTML, the Webflow archive),
-// Webflow's asset library for the site, and Webflow addresses written in the repo's src/.
+// Webflow's asset library (data/images/webflow-library.txt), and Webflow addresses in src/.
 // Files already in R2 are skipped. Only adds files under webflow/; never deletes or overwrites.
 //
 // Env: SUPABASE_URL, SUPABASE_SECRET_KEY, WEBFLOW_TOKEN, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY,
@@ -13,7 +13,6 @@ import { createHash } from 'node:crypto';
 import { S3Client, PutObjectCommand, HeadObjectCommand, DeleteObjectCommand } from '@aws-sdk/client-s3';
 
 const env = process.env;
-const SITE_ID = '5db6a804da948231bbeee2c6';
 const PUBLIC = 'https://images.mattressunboxed.co.uk';
 const WEBFLOW_HOSTS = /^https:\/\/(cdn\.prod\.website-files\.com|uploads-ssl\.webflow\.com|assets\.website-files\.com|global-uploads\.webflow\.com|assets-global\.website-files\.com)\//;
 const say = (s = '') => { console.log(s); if (env.GITHUB_STEP_SUMMARY) return writeFile(env.GITHUB_STEP_SUMMARY, s + '\n', { flag: 'a' }); };
@@ -52,19 +51,12 @@ for (let offset = 0; ; offset += 1000) {
 }
 const fromSupabase = urls.size;
 
+// Webflow's asset library (static-page images and icons). Listed into the repo because the
+// export token can't read assets; fonts are left out (licensed, and the new site uses Geist).
 let fromLibrary = 0;
-if (env.WEBFLOW_TOKEN) {
-  for (let offset = 0; ; offset += 100) {
-    const res = await fetch(`https://api.webflow.com/v2/sites/${SITE_ID}/assets?limit=100&offset=${offset}`, { headers: { authorization: `Bearer ${env.WEBFLOW_TOKEN}` } });
-    if (!res.ok) { await say(`Webflow asset library not read (${res.status}); continuing with the rest`); break; }
-    const body = await res.json();
-    for (const a of body.assets || []) {
-      for (const u of [a.hostedUrl, a.url, ...(a.variants || []).map((v) => v.hostedUrl)]) {
-        if (u && WEBFLOW_HOSTS.test(u) && !urls.has(u)) { urls.add(u); fromLibrary++; }
-      }
-    }
-    if (!body.assets?.length || (body.pagination && offset + 100 >= body.pagination.total)) break;
-  }
+for (const line of (await readFile('data/images/webflow-library.txt', 'utf8')).split('\n')) {
+  const u = line.trim();
+  if (u && !u.startsWith('#') && !urls.has(u)) { urls.add(u); fromLibrary++; }
 }
 
 let fromRepo = 0;
