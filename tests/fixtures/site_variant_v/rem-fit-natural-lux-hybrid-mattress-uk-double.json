@@ -1,0 +1,365 @@
+[
+ {
+  "id": "01301a03-d6f8-4a05-8aa5-13b16959d54c",
+  "slug": "rem-fit-natural-lux-hybrid-mattress-uk-double",
+  "name": "Rem-Fit Natural Lux Hybrid Double Mattress",
+  "canonical_url": null,
+  "content_tier": "unique",
+  "image_url": "https://images.mattressunboxed.co.uk/mattresses/rem-fit/997942e60e2c5e715292.webp",
+  "key_benefits": "<ul><li><strong>Room for two, room to move around:</strong> At 135 x 190cm, the UK double leaves space for a wardrobe and a clear walkway in a bedroom where a UK king would crowd the furniture.</li><li><strong>Quieter sharing at close quarters:</strong> With 67.5cm each, you and a partner sleep fairly close, so the independently moving pocket springs help keep one person's fidgeting from travelling across the mattress.</li><li><strong>Cooler when two share the heat:</strong> Two bodies on a UK double generate plenty of warmth, and the Hampshire wool layer wicks away moisture, which means a drier surface on warm nights.</li><li><strong>Firm edges for a closer squeeze:</strong> The med-firm 7/10 tension keeps the full-height springs supportive across the UK double's width, which is reassuring when you use the whole surface.</li><li><strong>Bedside tables on both sides:</strong> In a room of at least 2.6m x 2.8m, a UK double usually lets each of you keep a bedside table and still get round the bed.</li></ul>",
+  "who_for": "<p>You share the bed with a partner and want a proper couples' size without the bed filling your whole room, or you're setting up a guest room where visiting couples need a comfortable night, and you'd like a bed that keeps you cool when two people share the warmth.</p>",
+  "who_not": "<p>You and your partner already feel cramped at 67.5cm each. We'd recommend the UK king instead, which gives 7.5cm more each and suits rooms of at least 2.7m x 2.9m.</p>",
+  "updated_at": "2026-11-05T20:35:31.435338+00:00",
+  "model": {
+   "id": "91e268d5-ad0d-4df8-9b9f-5153e4e280b2",
+   "name": "Rem-Fit Natural Lux Hybrid Mattress",
+   "slug": "rem-fit-natural-lux-hybrid-mattress",
+   "mu_score": null,
+   "image_alt": null,
+   "image_url": "https://images.mattressunboxed.co.uk/mattresses/rem-fit/997942e60e2c5e715292.webp",
+   "hero_intro": "The Rem-Fit Natural Lux Hybrid pairs Hampshire wool comfort layers with 1000 full-height pocket springs, which means a naturally breathable surface over responsive, zoned support.",
+   "short_name": "Rem-Fit Natural Lux Hybrid",
+   "trial_nights": 100,
+   "guarantee_years": 15,
+   "hero_highlights": "<ul><li>Hampshire wool keeps you cool</li><li>Zoned support where you need it</li><li>100-night trial &amp; 15-year guarantee</li></ul>"
+  },
+  "brand": {
+   "name": "Rem-Fit",
+   "slug": "rem-fit",
+   "logo_alt": "Rem-Fit logo",
+   "logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff70ac1bac2d59dc950cca2_rem-fit-400x400.jpg"
+  },
+  "mattress_type": {
+   "name": "Hybrid",
+   "slug": "hybrid"
+  },
+  "firmness": {
+   "name": "Medium Firm",
+   "slug": "medium-firm",
+   "order": 5
+  },
+  "size": {
+   "name": "UK Double",
+   "slug": "uk-double",
+   "min_room": "2.6m x 2.8m",
+   "width_cm": 135,
+   "length_cm": 190,
+   "who_suits": "Couples, or solo sleepers who like room to spread out; fits most UK bedrooms.",
+   "dimensions": "4ft 6in x 6ft 3in",
+   "short_name": "Double"
+  },
+  "is_available": true,
+  "best_price": 854.99,
+  "best_price_text": "£854.99",
+  "best_price_before_sale_text": "£949.99",
+  "best_price_saving_text": "Save £95",
+  "best_price_on_sale": true,
+  "retailer_count": 1,
+  "price_band_label": "£601-£800",
+  "buy_url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly9hc3NldHMuaWtobmFpZS5saW5rL2NsaWNrLmh0bWw_d2djYW1wYWlnbmlkPTE1MDExMzEmd2dwcm9ncmFtaWQ9MjY3NTA1JndndGFyZ2V0PWh0dHBzJTNBJTJGJTJGd3d3LnJlbS1maXQuY28udWslMkZwcm9kdWN0cyUyRnJlbS1maXQtbmF0dXJhbC1sdXgtaHlicmlkLW1hdHRyZXNzJTNGdmFyaWFudCUzRDU1NDI3MDE2MTMwOTQw",
+  "best_retailer_name": "Rem-Fit",
+  "best_retailer_slug": "rem-fit",
+  "best_retailer_logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff70ac1bac2d59dc950cca2_rem-fit-400x400.jpg",
+  "direct_url": null,
+  "direct_price_text": null,
+  "last_price_label": null,
+  "schema_price": 854.99,
+  "schema_high_price": 854.99,
+  "schema_offer_count": 1,
+  "schema_availability": "https://schema.org/InStock",
+  "prices_checked_label": "2 December 2026",
+  "prices": [
+   {
+    "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly9hc3NldHMuaWtobmFpZS5saW5rL2NsaWNrLmh0bWw_d2djYW1wYWlnbmlkPTE1MDExMzEmd2dwcm9ncmFtaWQ9MjY3NTA1JndndGFyZ2V0PWh0dHBzJTNBJTJGJTJGd3d3LnJlbS1maXQuY28udWslMkZwcm9kdWN0cyUyRnJlbS1maXQtbmF0dXJhbC1sdXgtaHlicmlkLW1hdHRyZXNzJTNGdmFyaWFudCUzRDU1NDI3MDE2MTMwOTQw",
+    "best": true,
+    "price": 854.99,
+    "direct": true,
+    "logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff70ac1bac2d59dc950cca2_rem-fit-400x400.jpg",
+    "retailer": "Rem-Fit",
+    "price_text": "£854.99",
+    "saving_text": "Save £95",
+    "retailer_slug": "rem-fit",
+    "before_sale_text": "£949.99",
+    "direct_link_only": false
+   }
+  ],
+  "sizes": [
+   {
+    "size": "Single",
+    "slug": "rem-fit-natural-lux-hybrid-mattress-uk-single",
+    "current": false,
+    "on_sale": true,
+    "size_name": "UK Single",
+    "dimensions": "3ft x 6ft 3in",
+    "price_text": "£629.99",
+    "is_available": true,
+    "before_sale_text": "£699.99",
+    "last_price_label": null
+   },
+   {
+    "size": "Small Double",
+    "slug": "rem-fit-natural-lux-hybrid-mattress-uk-small-double",
+    "current": false,
+    "on_sale": true,
+    "size_name": "UK Small Double",
+    "dimensions": "4ft x 6ft 3in",
+    "price_text": "£836.99",
+    "is_available": true,
+    "before_sale_text": "£929.99",
+    "last_price_label": null
+   },
+   {
+    "size": "Double",
+    "slug": "rem-fit-natural-lux-hybrid-mattress-uk-double",
+    "current": true,
+    "on_sale": true,
+    "size_name": "UK Double",
+    "dimensions": "4ft 6in x 6ft 3in",
+    "price_text": "£854.99",
+    "is_available": true,
+    "before_sale_text": "£949.99",
+    "last_price_label": null
+   },
+   {
+    "size": "King Size",
+    "slug": "rem-fit-natural-lux-hybrid-mattress-uk-king",
+    "current": false,
+    "on_sale": true,
+    "size_name": "UK King",
+    "dimensions": "5ft x 6ft 6in",
+    "price_text": "£989.99",
+    "is_available": true,
+    "before_sale_text": "£1,099.99",
+    "last_price_label": null
+   },
+   {
+    "size": "Super King",
+    "slug": "rem-fit-natural-lux-hybrid-mattress-uk-super-king",
+    "current": false,
+    "on_sale": true,
+    "size_name": "UK Super King",
+    "dimensions": "6ft x 6ft 6in",
+    "price_text": "£998.99",
+    "is_available": true,
+    "before_sale_text": "£1,109.99",
+    "last_price_label": null
+   },
+   {
+    "size": "Small Single",
+    "slug": "rem-fit-natural-lux-hybrid-mattress-uk-small-single",
+    "current": false,
+    "on_sale": true,
+    "size_name": "UK Small Single",
+    "dimensions": "2ft 6in x 6ft 3in",
+    "price_text": "£629.99",
+    "is_available": true,
+    "before_sale_text": "£699.99",
+    "last_price_label": null
+   },
+   {
+    "size": "EU Single",
+    "slug": "rem-fit-natural-lux-hybrid-mattress-eu-single",
+    "current": false,
+    "on_sale": true,
+    "size_name": "EU Single",
+    "dimensions": "3ft x 6ft 6in",
+    "price_text": "£629.99",
+    "is_available": true,
+    "before_sale_text": "£699.99",
+    "last_price_label": null
+   }
+  ],
+  "faqs": [
+   {
+    "a": "For most couples, yes, although it's a cosy fit. The UK double gives 67.5cm each, and the pocket springs move independently, so you should feel a partner's movements a little less than on a traditional sprung mattress. If either of you sprawls or you're both tall, the UK king adds 7.5cm each and 10cm of length.",
+    "q": "Is the Rem-Fit Natural Lux Hybrid UK double big enough for two people?"
+   },
+   {
+    "a": "We suggest a room of at least 2.6m x 2.8m for a UK double, with around 3m x 3m feeling comfortable. That usually leaves space for bedside tables on both sides and a wardrobe. At 28cm deep, it also sits fairly high, so allow for that under a sloping loft ceiling.",
+    "q": "Will a Rem-Fit Natural Lux Hybrid double fit in my bedroom?"
+   },
+   {
+    "a": "The UK double is 15cm narrower and 10cm shorter than the UK king, giving 7.5cm less space each. If your room is under our suggested 2.7m x 2.9m for the UK king, the UK double is the more practical choice. If you have the floor space and one of you runs hot or restless, the extra room will help.",
+    "q": "Rem-Fit Natural Lux Hybrid double or king: which suits a couple better?"
+   },
+   {
+    "a": "Sharing a UK double puts two sources of warmth close together, so the natural breathability here helps. The Hampshire wool top layer is moisture-wicking, and the open pocket-spring core lets air circulate, which should feel fresher than a dense foam mattress. Very hot sleepers may still prefer the extra gap a UK king gives.",
+    "q": "Is the Rem-Fit Natural Lux Hybrid double too hot for couples?"
+   },
+   {
+    "a": "The UK double is 15cm wider than the UK small double, and both are 190cm long. For two adults sharing every night, the UK double is the more comfortable choice. The UK small double suits a solo sleeper or a smaller room, where we suggest at least 2.4m x 2.8m rather than 2.6m x 2.8m.",
+    "q": "Should I get the Rem-Fit Natural Lux Hybrid in a double or small double?"
+   }
+  ],
+  "previous_models": [],
+  "model_details": {
+   "gallery": [
+    {
+     "url": "https://images.mattressunboxed.co.uk/mattresses/rem-fit/997942e60e2c5e715292.webp",
+     "width": 1200,
+     "height": 1200,
+     "url_small": "https://images.mattressunboxed.co.uk/mattresses/rem-fit/997942e60e2c5e715292-800.webp"
+    },
+    {
+     "url": "https://images.mattressunboxed.co.uk/mattresses/rem-fit/4dc42935e5e323969d29.webp",
+     "width": 1200,
+     "height": 1200,
+     "url_small": "https://images.mattressunboxed.co.uk/mattresses/rem-fit/4dc42935e5e323969d29-800.webp"
+    },
+    {
+     "url": "https://images.mattressunboxed.co.uk/mattresses/rem-fit/c7f4413890ff9813cfd9.webp",
+     "width": 1200,
+     "height": 1200,
+     "url_small": "https://images.mattressunboxed.co.uk/mattresses/rem-fit/c7f4413890ff9813cfd9-800.webp"
+    },
+    {
+     "url": "https://images.mattressunboxed.co.uk/mattresses/rem-fit/09d081fea638929371e2.webp",
+     "width": 1200,
+     "height": 1200,
+     "url_small": "https://images.mattressunboxed.co.uk/mattresses/rem-fit/09d081fea638929371e2-800.webp"
+    },
+    {
+     "url": "https://images.mattressunboxed.co.uk/mattresses/rem-fit/39add45a1531074ccfb7.webp",
+     "width": 1200,
+     "height": 1200,
+     "url_small": "https://images.mattressunboxed.co.uk/mattresses/rem-fit/39add45a1531074ccfb7-800.webp"
+    }
+   ],
+   "depth_cm": 28,
+   "layers_count": 2,
+   "constructions": [
+    "Hybrid",
+    "Pocket Spring",
+    "Wool"
+   ],
+   "firmness_text": "Medium Firm",
+   "layer_details": "<p><strong>Hampshire wool comfort layers</strong><br>Hampshire wool sits at the top, and it's naturally cooling, moisture-wicking and hypoallergenic. In practice that means a fresher, drier sleeping surface, particularly welcome if you tend to overheat at night.</p><p><strong>Pocket springs</strong><br>Beneath the wool are 1000 full-height pocket springs, zoned to give firmer support where your body carries more weight. Because each spring moves independently, you should feel less disturbance when a partner shifts position.</p><p><em>Layer details from rem-fit.co.uk product page, September 2026.</em></p>",
+   "short_summary": "Rem-Fit describes the Natural Lux Hybrid as a med-firm tension (7/10), so it suits most sleepers, although lightweight side sleepers may find it a little too firm. At 28cm deep it has a reassuringly substantial feel. You also get a 100-night trial and a 15-year guarantee from Rem-Fit, which gives you plenty of room to change your mind."
+  },
+  "similar": [
+   {
+    "name": "Arthur Sleep Emperor Arthur Mattress",
+    "size": "Double",
+    "slug": "arthur-sleep-emperor-arthur-mattress",
+    "brand": "Arthur Sleep",
+    "offers": [
+     {
+      "best": true,
+      "direct": false,
+      "retailer": "Mattress Man",
+      "price_text": "£854.10",
+      "before_sale_text": null
+     }
+    ],
+    "gallery": null,
+    "on_sale": false,
+    "depth_cm": null,
+    "firmness": "Medium Firm",
+    "image_alt": null,
+    "image_url": "https://www.mattressman.co.uk/images/productimages/root/emperor-arthur-ee57f4e4.png",
+    "best_price": 854.1,
+    "saving_text": null,
+    "trial_nights": 60,
+    "variant_slug": "arthur-sleep-emperor-arthur-mattress-uk-double",
+    "mattress_type": "Pocket Spring",
+    "brand_logo_url": null,
+    "retailer_count": 1,
+    "direct_price_text": null
+   },
+   {
+    "name": "Silentnight UltraGel Pocket 2000 Pillowtop Cool Mattress",
+    "size": "Double",
+    "slug": "silentnight-ultragel-pocket-2000-pillowtop-cool-mattress",
+    "brand": "Silentnight",
+    "offers": [
+     {
+      "best": true,
+      "direct": false,
+      "retailer": "Archers Sleepcentre",
+      "price_text": "£856.64",
+      "before_sale_text": null
+     }
+    ],
+    "gallery": null,
+    "on_sale": false,
+    "depth_cm": 33,
+    "firmness": "Medium Soft",
+    "image_alt": null,
+    "image_url": "https://www.archerssleepcentre.co.uk/images/products/standard/_76904.jpg",
+    "best_price": 856.64,
+    "saving_text": null,
+    "trial_nights": 60,
+    "variant_slug": "silentnight-ultragel-pocket-2000-pillowtop-cool-mattress-uk-double",
+    "mattress_type": "Pocket Spring",
+    "brand_logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/609ea185ff409fa0c29599f8_silentnight-logo.jpg",
+    "retailer_count": 1,
+    "direct_price_text": null
+   },
+   {
+    "name": "Silentnight UltraGel 3000 Pocket Soft Mattress",
+    "size": "Double",
+    "slug": "silentnight-ultragel-3000-pocket-soft-mattress",
+    "brand": "Silentnight",
+    "offers": [
+     {
+      "best": true,
+      "direct": false,
+      "retailer": "Archers Sleepcentre",
+      "price_text": "£857.53",
+      "before_sale_text": null
+     },
+     {
+      "best": false,
+      "direct": true,
+      "retailer": "Silentnight",
+      "price_text": "£999",
+      "before_sale_text": null
+     }
+    ],
+    "gallery": null,
+    "on_sale": false,
+    "depth_cm": null,
+    "firmness": "Soft",
+    "image_alt": null,
+    "image_url": "https://www.silentnight.co.uk/media/catalog/product/3/0/3000_gel_front_on_co.jpg",
+    "best_price": 857.53,
+    "saving_text": null,
+    "trial_nights": null,
+    "variant_slug": "silentnight-ultragel-3000-pocket-soft-mattress-uk-double",
+    "mattress_type": "Hybrid",
+    "brand_logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/609ea185ff409fa0c29599f8_silentnight-logo.jpg",
+    "retailer_count": 2,
+    "direct_price_text": "£999"
+   },
+   {
+    "name": "Sleepeezee ActivFlex Response 2600 Pocket Pillow Top Mattress",
+    "size": "Double",
+    "slug": "sleepeezee-activflex-response-2600-pocket-pillow-top-mattress",
+    "brand": "Sleepeezee",
+    "offers": [
+     {
+      "best": true,
+      "direct": false,
+      "retailer": "Mattress Online",
+      "price_text": "£852",
+      "before_sale_text": "£1,299"
+     }
+    ],
+    "gallery": null,
+    "on_sale": true,
+    "depth_cm": 27,
+    "firmness": "Medium",
+    "image_alt": null,
+    "image_url": "https://cdn.mattressonline.co.uk/content/products/full/sleepeezee-activflex-2600-lifestyle-front-new.webp",
+    "best_price": 852,
+    "saving_text": "Save £447",
+    "trial_nights": null,
+    "variant_slug": "sleepeezee-activflex-response-2600-pocket-pillow-top-mattress-uk-double",
+    "mattress_type": "Pocket Spring",
+    "brand_logo_url": null,
+    "retailer_count": 1,
+    "direct_price_text": null
+   }
+  ]
+ }
+]

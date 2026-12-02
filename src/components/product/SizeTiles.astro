@@ -1,0 +1,39 @@
+---
+// Size tiles (Figma "Size tile", Regular and Sale): each size links to its own page. MU visitors
+// compare, they don't add to a basket, so there's no size picker. Up to `limit` tiles; the
+// current size is left out.
+import type { SizeLink } from '../../lib/data/variant';
+interface Props { sizes: SizeLink[]; limit?: number }
+const { sizes, limit = 6 } = Astro.props;
+const shown = sizes.filter((s) => !s.current).slice(0, limit);
+---
+{shown.length > 0 && (
+  <ul class="tiles">
+    {shown.map((s) => (
+      <li>
+        <a class="tile" href={`/mattresses/${s.slug}`}>
+          <span class="tile__size">
+            <span class="p-sm medium">{s.size}</span>
+            {s.dimensions && <span class="p-xs grey">{s.dimensions}</span>}
+          </span>
+          {s.price_text ? (
+            <span class="tile__price">
+              {s.on_sale && s.before_sale_text && <s class="p-xs grey">{s.before_sale_text}</s>}
+              <span class:list={['p-sm semibold', s.on_sale && 'sale']}>{s.price_text}</span>
+            </span>
+          ) : s.last_price_label ? (
+            <span class="p-xs grey">{s.last_price_label}</span>
+          ) : null}
+        </a>
+      </li>
+    ))}
+  </ul>
+)}
+<style>
+  .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; list-style: none; margin: 0; padding: 0; }
+  .tile { display: flex; flex-direction: column; justify-content: space-between; gap: 0.75rem; height: 100%; min-height: 7.25rem; padding: 0.75rem; border: 1px solid var(--color-light-grey); border-radius: var(--radius-card); background: var(--color-white); text-decoration: none; }
+  .tile:hover { border-color: var(--color-black); }
+  .tile__size, .tile__price { display: flex; flex-direction: column; }
+  .grey { color: var(--color-slate-grey); }
+  .sale { color: var(--color-sale-red); }
+</style>

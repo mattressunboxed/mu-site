@@ -1,0 +1,416 @@
+[
+ {
+  "id": "891734be-3eb9-40dd-8d5f-8c092d851648",
+  "slug": "simba-hybrid-mattress-uk-king",
+  "name": "Simba Hybrid King Size Mattress",
+  "canonical_url": null,
+  "content_tier": "unique",
+  "image_url": "https://images.mattressunboxed.co.uk/mattresses/simba/c6a7beeb017d09b9c783.webp",
+  "key_benefits": "<ul><li><strong>Space that changes how you sleep:</strong> The UK king is 15cm wider than the UK double, which means each of you can turn over without brushing a shoulder.</li><li><strong>Movement stays on their side:</strong> Up to 1,900 Aerocoil microsprings compress individually, so an early alarm on one side is far less likely to wake the other.</li><li><strong>Length for taller sleepers:</strong> At 200cm long, a partner approaching six foot gets their feet on the mattress rather than hanging off it.</li><li><strong>Cooler across a bigger surface:</strong> The graphite infused Simbatex layer draws heat away, useful when two warm bodies share one bed every night.</li><li><strong>Support where a couple needs it:</strong> The nine zoned base firms up under hips and shoulders, and it does so for each sleeper separately across the width.</li></ul>",
+  "who_for": "<p>You share the bed every night and the UK double has started to feel cramped, especially if one of you sleeps warm or gets up hours before the other. It also suits couples where one partner is tall enough for the 200cm length to matter, or anyone sharing with a dog that claims more than its share of the mattress.</p>",
+  "who_not": "<p>Your bedroom is smaller than the 2.7m x 2.9m we suggest as a minimum for a king, a common squeeze in new build masters once wardrobes go in. We'd recommend the UK double instead, which keeps the same Simba Hybrid feel in a narrower footprint.</p>",
+  "updated_at": "2026-12-02T20:32:41.173388+00:00",
+  "model": {
+   "id": "b47e74c5-abe1-4879-9a8d-b3ddef6f9f26",
+   "name": "Simba Hybrid Mattress",
+   "slug": "simba-hybrid-mattress",
+   "mu_score": null,
+   "image_alt": "Image of Simba Hybrid Mattress",
+   "image_url": "https://images.mattressunboxed.co.uk/mattresses/simba/c6a7beeb017d09b9c783.webp",
+   "hero_intro": "The Simba Hybrid is a 25cm hybrid that pairs up to 1,900 Aerocoil® conical microsprings with graphite-infused Simbatex® foam, which means springy, responsive support with the graphite there to draw heat away as you sleep.",
+   "short_name": "Simba Hybrid",
+   "trial_nights": 200,
+   "guarantee_years": 10,
+   "hero_highlights": "<ul><li>Minimises partner disturbance</li><li>Graphite foam keeps you cooler</li><li>200-night trial &amp; 10-year guarantee</li></ul>"
+  },
+  "brand": {
+   "name": "Simba",
+   "slug": "simba",
+   "logo_alt": "Simba logo",
+   "logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff4a3fca5f09f8591115ea4_simba-400x400.jpg"
+  },
+  "mattress_type": {
+   "name": "Hybrid",
+   "slug": "hybrid"
+  },
+  "firmness": {
+   "name": "Medium Firm",
+   "slug": "medium-firm",
+   "order": 5
+  },
+  "size": {
+   "name": "UK King",
+   "slug": "uk-king",
+   "min_room": "2.7m x 2.9m",
+   "width_cm": 150,
+   "length_cm": 200,
+   "who_suits": "Couples wanting more personal space than a Double, plus extra length for taller sleepers.",
+   "dimensions": "5ft x 6ft 6in",
+   "short_name": "King Size"
+  },
+  "is_available": true,
+  "best_price": 999,
+  "best_price_text": "£999",
+  "best_price_before_sale_text": null,
+  "best_price_saving_text": null,
+  "best_price_on_sale": false,
+  "retailer_count": 3,
+  "price_band_label": "£601-£800",
+  "buy_url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL3BjbGljay5waHA_cD0zMTM1Mjc5ODI3MSZhPTgwNzgzOSZtPTE4Njc",
+  "best_retailer_name": "Mattress Online",
+  "best_retailer_slug": "mattress-online",
+  "best_retailer_logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/60057f813c9a4b3bcd48caa1_mattress-online-400x400.png",
+  "direct_url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL2NyZWFkLnBocD9hd2lubWlkPTY4NzgmYXdpbmFmZmlkPTgwNzgzOSZ1ZWQ9aHR0cHMlM0ElMkYlMkZzaW1iYXNsZWVwLmNvbSUyRnByb2R1Y3RzJTJGbWF0dHJlc3MlM0Z2YXJpYW50JTNEMzAzNjA4MTUyNzIwMjI",
+  "direct_price_text": "£999",
+  "last_price_label": null,
+  "schema_price": 999,
+  "schema_high_price": 999.99,
+  "schema_offer_count": 3,
+  "schema_availability": "https://schema.org/InStock",
+  "prices_checked_label": "2 December 2026",
+  "prices": [
+   {
+    "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL3BjbGljay5waHA_cD0zMTM1Mjc5ODI3MSZhPTgwNzgzOSZtPTE4Njc",
+    "best": true,
+    "price": 999,
+    "direct": false,
+    "logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/60057f813c9a4b3bcd48caa1_mattress-online-400x400.png",
+    "retailer": "Mattress Online",
+    "price_text": "£999",
+    "saving_text": null,
+    "retailer_slug": "mattress-online",
+    "before_sale_text": null,
+    "direct_link_only": false
+   },
+   {
+    "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL2NyZWFkLnBocD9hd2lubWlkPTY4NzgmYXdpbmFmZmlkPTgwNzgzOSZ1ZWQ9aHR0cHMlM0ElMkYlMkZzaW1iYXNsZWVwLmNvbSUyRnByb2R1Y3RzJTJGbWF0dHJlc3MlM0Z2YXJpYW50JTNEMzAzNjA4MTUyNzIwMjI",
+    "best": false,
+    "price": 999,
+    "direct": true,
+    "logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff4a3fca5f09f8591115ea4_simba-400x400.jpg",
+    "retailer": "Simba",
+    "price_text": "£999",
+    "saving_text": null,
+    "retailer_slug": "simba",
+    "before_sale_text": null,
+    "direct_link_only": false
+   },
+   {
+    "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly9pb24uYmVuc29uc2ZvcmJlZHMuY28udWsvdC90P2E9MjEyNzA4ODAyNSZhcz0yMTA4Mzg3NTk1JnQ9MiZ0az0xJmN1cGFfc2t1PVM4Njg2MDAwMDQmZmlkPTMzMDImdXJsPWh0dHBzOi8vd3d3LmJlbnNvbnNmb3JiZWRzLmNvLnVrL3Byb2R1Y3RzL3NpbWJhLXNsZWVwLWh5YnJpZC1tYXR0cmVzcy9TODY4NjAwMDA0Lw",
+    "best": false,
+    "price": 999.99,
+    "direct": false,
+    "logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff704b71c767e991f6289a4_bensons-for-beds-400x400.jpeg",
+    "retailer": "Bensons For Beds",
+    "price_text": "£999.99",
+    "saving_text": null,
+    "retailer_slug": "bensons-for-beds",
+    "before_sale_text": null,
+    "direct_link_only": false
+   }
+  ],
+  "sizes": [
+   {
+    "size": "Single",
+    "slug": "simba-hybrid-mattress-uk-single",
+    "current": false,
+    "on_sale": false,
+    "size_name": "UK Single",
+    "dimensions": "3ft x 6ft 3in",
+    "price_text": "£699",
+    "is_available": true,
+    "before_sale_text": null,
+    "last_price_label": null
+   },
+   {
+    "size": "Small Double",
+    "slug": "simba-hybrid-mattress-uk-small-double",
+    "current": false,
+    "on_sale": false,
+    "size_name": "UK Small Double",
+    "dimensions": "4ft x 6ft 3in",
+    "price_text": "£899",
+    "is_available": true,
+    "before_sale_text": null,
+    "last_price_label": null
+   },
+   {
+    "size": "Double",
+    "slug": "simba-hybrid-mattress-uk-double",
+    "current": false,
+    "on_sale": false,
+    "size_name": "UK Double",
+    "dimensions": "4ft 6in x 6ft 3in",
+    "price_text": "£899",
+    "is_available": true,
+    "before_sale_text": null,
+    "last_price_label": null
+   },
+   {
+    "size": "King Size",
+    "slug": "simba-hybrid-mattress-uk-king",
+    "current": true,
+    "on_sale": false,
+    "size_name": "UK King",
+    "dimensions": "5ft x 6ft 6in",
+    "price_text": "£999",
+    "is_available": true,
+    "before_sale_text": null,
+    "last_price_label": null
+   },
+   {
+    "size": "Super King",
+    "slug": "simba-hybrid-mattress-uk-super-king",
+    "current": false,
+    "on_sale": false,
+    "size_name": "UK Super King",
+    "dimensions": "6ft x 6ft 6in",
+    "price_text": "£1,099",
+    "is_available": true,
+    "before_sale_text": null,
+    "last_price_label": null
+   },
+   {
+    "size": "EU Single",
+    "slug": "simba-hybrid-mattress-eu-single",
+    "current": false,
+    "on_sale": false,
+    "size_name": "EU Single",
+    "dimensions": "3ft x 6ft 6in",
+    "price_text": "£699",
+    "is_available": true,
+    "before_sale_text": null,
+    "last_price_label": null
+   },
+   {
+    "size": "EU Double",
+    "slug": "simba-hybrid-mattress-eu-double",
+    "current": false,
+    "on_sale": false,
+    "size_name": "EU Double",
+    "dimensions": "4ft 7in x 6ft 6in",
+    "price_text": "£999",
+    "is_available": true,
+    "before_sale_text": null,
+    "last_price_label": null
+   },
+   {
+    "size": "EU King",
+    "slug": "simba-hybrid-mattress-eu-king",
+    "current": false,
+    "on_sale": false,
+    "size_name": "EU King",
+    "dimensions": "5ft 3in x 6ft 6in",
+    "price_text": "£1,099",
+    "is_available": true,
+    "before_sale_text": null,
+    "last_price_label": null
+   }
+  ],
+  "faqs": [
+   {
+    "a": "Comfortably, for most. The UK king measures 150 x 200cm, giving 75cm each for two people sharing, and the microspring layer keeps one sleeper's movement from travelling across the bed. If one of you sprawls, or a pet routinely joins in, the UK super king at 30cm wider is the roomier option.",
+    "q": "Is a UK king Simba Hybrid big enough for a couple?"
+   },
+   {
+    "a": "We suggest a room of at least 2.7m x 2.9m for a UK king, which leaves space to walk round and open drawers. Measure with wardrobes and bedside tables in place: new build master bedrooms often feel tighter than the floor plan suggests. If the room falls short, the UK double is the safer fit.",
+    "q": "Will a UK king Simba Hybrid fit in my bedroom?"
+   },
+   {
+    "a": "The UK king runs to 200cm, or 5ft x 6ft 6in overall, so someone approaching six foot has headroom to spare. That extra length is often the real reason to size up from a UK double, which is shorter as well as 15cm narrower.",
+    "q": "Is the king long enough for a tall sleeper?"
+   },
+   {
+    "a": "The UK double at 135cm is 15cm narrower than the UK king, and the UK super king at 180cm is 30cm wider. The king sits in the middle: a noticeable upgrade in personal space without the room a super king demands, which is why so many couples land on it.",
+    "q": "How much wider is the king than the sizes either side?"
+   },
+   {
+    "a": "Prices for the Simba Hybrid in a UK king move around, so we list live figures rather than printing one here. Compare the retailers shown on this page: the prices update as retailers change them, which makes it easy to see who is cheapest today rather than last month.",
+    "q": "Where can I compare prices on this size?"
+   }
+  ],
+  "previous_models": [],
+  "model_details": {
+   "gallery": [
+    {
+     "url": "https://images.mattressunboxed.co.uk/mattresses/simba/c6a7beeb017d09b9c783.webp",
+     "width": 1600,
+     "height": 1600,
+     "url_small": "https://images.mattressunboxed.co.uk/mattresses/simba/c6a7beeb017d09b9c783-800.webp"
+    },
+    {
+     "url": "https://images.mattressunboxed.co.uk/mattresses/simba/bbdb9c13292f3fac1dbb.webp",
+     "width": 1600,
+     "height": 1149,
+     "url_small": "https://images.mattressunboxed.co.uk/mattresses/simba/bbdb9c13292f3fac1dbb-800.webp"
+    },
+    {
+     "url": "https://images.mattressunboxed.co.uk/mattresses/simba/5c5f4dfefc8b4ed2c1ff.webp",
+     "width": 1600,
+     "height": 1149,
+     "url_small": "https://images.mattressunboxed.co.uk/mattresses/simba/5c5f4dfefc8b4ed2c1ff-800.webp"
+    },
+    {
+     "url": "https://images.mattressunboxed.co.uk/mattresses/simba/4f57002626426dae59f5.webp",
+     "width": 1600,
+     "height": 1150,
+     "url_small": "https://images.mattressunboxed.co.uk/mattresses/simba/4f57002626426dae59f5-800.webp"
+    },
+    {
+     "url": "https://images.mattressunboxed.co.uk/mattresses/simba/383e7685df8c6d51900d.webp",
+     "width": 1600,
+     "height": 1150,
+     "url_small": "https://images.mattressunboxed.co.uk/mattresses/simba/383e7685df8c6d51900d-800.webp"
+    },
+    {
+     "url": "https://images.mattressunboxed.co.uk/mattresses/simba/7feac20eeba6c2f3d218.webp",
+     "width": 1600,
+     "height": 1150,
+     "url_small": "https://images.mattressunboxed.co.uk/mattresses/simba/7feac20eeba6c2f3d218-800.webp"
+    },
+    {
+     "url": "https://images.mattressunboxed.co.uk/mattresses/simba/09330ba2737b4cc6372c.webp",
+     "width": 1600,
+     "height": 1150,
+     "url_small": "https://images.mattressunboxed.co.uk/mattresses/simba/09330ba2737b4cc6372c-800.webp"
+    }
+   ],
+   "depth_cm": 25,
+   "layers_count": 5,
+   "constructions": [
+    "Foam",
+    "Hybrid",
+    "Pocket Spring",
+    "Rolled"
+   ],
+   "firmness_text": "Medium Firm",
+   "layer_details": "<p><strong>Breathable knitted cover</strong><br>A soft knitted cover with a zip off top layer you can machine wash.</p><p><strong>Simbatex comfort layer</strong><br>An extra deep, open structure foam infused with graphite, designed to cushion while moving heat away from the body.</p><p><strong>Aerocoil microspring layer</strong><br>Up to 1,900 conical titanium alloy microsprings, made in Leeds, that compress individually, which means support that follows your body and less movement felt across the bed.</p><p><strong>Stabilising core foam</strong><br>A thick, open structure CertiPUR certified foam layer that aids structural support and airflow.</p><p><strong>Nine zoned support base</strong><br>A zoned CertiPUR foam base giving firmer support where heavier areas like hips and shoulders need it.</p><p><em>Specification: Simba, September 2026.</em></p>",
+   "short_summary": "Underneath, the Simba Hybrid has a foam base with nine support zones, giving heavier areas like hips and shoulders extra support. Simba rates the feel medium-firm. It comes in UK Single to Super King plus EU sizes, with a 200-night trial and a 10-year guarantee. Lighter side sleepers may find it a little firm at the shoulder."
+  },
+  "similar": [
+   {
+    "name": "Dream Team Burley 1200 Pocket Latex Mattress",
+    "size": "King Size",
+    "slug": "dream-team-burley-1200-pocket-latex-mattress",
+    "brand": "Dream Team",
+    "offers": [
+     {
+      "best": true,
+      "direct": false,
+      "retailer": "Dreams",
+      "price_text": "£999",
+      "before_sale_text": null
+     }
+    ],
+    "gallery": null,
+    "on_sale": false,
+    "depth_cm": 21,
+    "firmness": "Extra Firm",
+    "image_alt": null,
+    "image_url": "https://img.dreams.co.uk/i/dreams/135-01894_cut-out_01_burley-latex-1200-k-mattress?.jpg",
+    "best_price": 999,
+    "saving_text": null,
+    "trial_nights": 100,
+    "variant_slug": "dream-team-burley-1200-pocket-latex-mattress-uk-king",
+    "mattress_type": "Pocket Spring",
+    "brand_logo_url": null,
+    "retailer_count": 1,
+    "direct_price_text": null
+   },
+   {
+    "name": "Dream Team Tenby Combination Pillow Top Mattress",
+    "size": "King Size",
+    "slug": "dream-team-tenby-combination-pillow-top-mattress",
+    "brand": "Dream Team",
+    "offers": [
+     {
+      "best": true,
+      "direct": false,
+      "retailer": "Dreams",
+      "price_text": "£999",
+      "before_sale_text": null
+     }
+    ],
+    "gallery": null,
+    "on_sale": false,
+    "depth_cm": 29,
+    "firmness": "Medium",
+    "image_alt": "Image of Dream Team Tenby Combination Pillow Top Mattress",
+    "image_url": "https://img.dreams.co.uk/i/dreams/131-01092_lead-image_01_tenby-mattress?.jpg",
+    "best_price": 999,
+    "saving_text": null,
+    "trial_nights": 100,
+    "variant_slug": "dream-team-tenby-combination-pillow-top-mattress-uk-king",
+    "mattress_type": "Pocket Spring",
+    "brand_logo_url": null,
+    "retailer_count": 1,
+    "direct_price_text": null
+   },
+   {
+    "name": "Emma Helix Hybrid Deluxe Mattress",
+    "size": "King Size",
+    "slug": "emma-helix-hybrid-deluxe-mattress",
+    "brand": "Emma",
+    "offers": [
+     {
+      "best": true,
+      "direct": false,
+      "retailer": "Furniture Village",
+      "price_text": "£999",
+      "before_sale_text": null
+     },
+     {
+      "best": false,
+      "direct": false,
+      "retailer": "Mattress Online",
+      "price_text": "£1,119",
+      "before_sale_text": "£1,529"
+     }
+    ],
+    "gallery": null,
+    "on_sale": false,
+    "depth_cm": 27,
+    "firmness": "Medium Soft",
+    "image_alt": null,
+    "image_url": "https://media.furniturevillage.co.uk/i/fv/PRODZFRSP000000000062246_helix-hybrid-deluxe_mattress_5ft?$large$",
+    "best_price": 999,
+    "saving_text": null,
+    "trial_nights": 200,
+    "variant_slug": "emma-helix-hybrid-deluxe-mattress-uk-king",
+    "mattress_type": "Hybrid",
+    "brand_logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff716a19bcaab36ac33f04a_emma-400x400.png",
+    "retailer_count": 2,
+    "direct_price_text": null
+   },
+   {
+    "name": "Harrison Spinks Levisham 3750 Pocket Mattress",
+    "size": "King Size",
+    "slug": "harrison-spinks-levisham-3750-pocket-mattress",
+    "brand": "Harrison Spinks",
+    "offers": [
+     {
+      "best": true,
+      "direct": false,
+      "retailer": "Mattress Online",
+      "price_text": "£999",
+      "before_sale_text": "£1,439"
+     }
+    ],
+    "gallery": null,
+    "on_sale": true,
+    "depth_cm": 24,
+    "firmness": "Medium Firm",
+    "image_alt": null,
+    "image_url": "https://cdn.mattressonline.co.uk/content/products/full/harrison-spinks-levisham-3250-pocket-mattress-full-roomset.jpg",
+    "best_price": 999,
+    "saving_text": "Save £440",
+    "trial_nights": 100,
+    "variant_slug": "harrison-spinks-levisham-3750-pocket-mattress-uk-king",
+    "mattress_type": "Pocket Spring",
+    "brand_logo_url": null,
+    "retailer_count": 1,
+    "direct_price_text": null
+   }
+  ]
+ }
+]

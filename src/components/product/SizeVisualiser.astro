@@ -1,0 +1,111 @@
+---
+// Size visualiser (Figma 35:12178): the bed drawn to scale in the corner of a room, with the spare
+// width and length. Three room presets; "Typical double" is shown first and in the HTML.
+interface Props { sizeName: string; widthCm: number; lengthCm: number; dimensions?: string | null }
+const { sizeName, widthCm, lengthCm, dimensions } = Astro.props;
+const ROOMS = [
+  { id: 'compact', label: 'Compact', w: 260, l: 300 },
+  { id: 'typical', label: 'Typical double', w: 320, l: 340 },
+  { id: 'large', label: 'Large', w: 400, l: 380 },
+];
+const start = ROOMS[1];
+const m = (cm: number) => (cm / 100).toLocaleString('en-GB', { maximumFractionDigits: 1 });
+const spare = (room: { w: number; l: number }) => ({ w: room.w - widthCm, l: room.l - lengthCm });
+const s = spare(start);
+const message = (w: number, l: number) =>
+  w < 60 || l < 60
+    ? `Leaves ${Math.max(w, 0)}cm of spare width and ${Math.max(l, 0)}cm of spare length, which is tight once you allow about 60cm to walk past the bed.`
+    : `Leaves ${w}cm of spare width and ${l}cm of spare length to arrange however suits your room.`;
+---
+<div class="vis" data-vis data-bed-w={widthCm} data-bed-l={lengthCm} data-rooms={JSON.stringify(ROOMS)}>
+  <div class="vis__head">
+    <p class="p-sm">Size visualiser</p>
+    <h3 class="h2 vis__q">Will a {sizeName} fit your room?</h3>
+    <p>Pick a room size and see how much space is left over.</p>
+  </div>
+  <div class="vis__rooms" role="group" aria-label="Room size">
+    {ROOMS.map((r) => (
+      <button type="button" class="chip" data-room={r.id} aria-pressed={r.id === start.id ? 'true' : 'false'}>{r.label} ({m(r.w)} x {m(r.l)}m)</button>
+    ))}
+  </div>
+  <figure class="vis__figure">
+    <svg class="vis__svg" data-vis-svg viewBox={`0 0 ${start.w} ${start.l}`} role="img" aria-label={`A ${sizeName} in a ${m(start.w)} x ${m(start.l)}m room`}>
+      <rect class="room" x="0" y="0" width={start.w} height={start.l} />
+      <rect class="bed" data-bed x="0" y="0" width={widthCm} height={lengthCm} />
+      <text class="bed-label" data-bed-label x={widthCm / 2} y="22" text-anchor="middle">{sizeName}</text>
+      <line class="measure" data-w-line x1={widthCm} x2={start.w} y1="30" y2="30" />
+      <text class="measure-label" data-w-label x={(widthCm + start.w) / 2} y="22" text-anchor="middle">{s.w}cm</text>
+      <line class="measure" data-l-line x1="30" x2="30" y1={lengthCm} y2={start.l} />
+      <text class="measure-label" data-l-label x="36" y={(lengthCm + start.l) / 2}>{s.l}cm</text>
+    </svg>
+    <figcaption class="p-xs" data-vis-caption>{start.label} bedroom · {m(start.w)} x {m(start.l)}m (illustrative)</figcaption>
+  </figure>
+  <p class="vis__msg p-sm" data-vis-msg>{message(s.w, s.l)}</p>
+  <table class="vis__table p-sm">
+    <tr><th scope="row">Mattress size</th><td>{widthCm} × {lengthCm}cm{dimensions ? ` (${dimensions})` : ''}</td></tr>
+    <tr><th scope="row">Spare width</th><td data-vis-w>{s.w}cm across the room</td></tr>
+    <tr><th scope="row">Spare length</th><td data-vis-l>{s.l}cm top to bottom</td></tr>
+  </table>
+  <p class="vis__note p-xs">A simplified, to-scale guide. The bed is drawn in a corner so the spare space is easy to read: real rooms differ in shape, door position and layout, so treat this as a starting point rather than a floor plan.</p>
+</div>
+<style>
+  .vis { display: flex; flex-direction: column; gap: 1.25rem; padding: 1.5rem; border: 1px solid var(--color-extra-light-grey); border-radius: var(--radius-card); }
+  .vis__head { display: flex; flex-direction: column; gap: 0.25rem; }
+  .vis__head p, .vis__q { margin: 0; }
+  .vis__q { font-size: var(--p-lg-size); }
+  .vis__rooms { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .vis__rooms .chip { cursor: pointer; font-weight: var(--weight-regular); }
+  .vis__rooms .chip[aria-pressed='true'] { background: var(--color-light-grey); border-color: var(--color-light-grey); }
+  .vis__figure { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; margin: 0; }
+  .vis__svg { width: min(100%, 15rem); height: auto; overflow: visible; }
+  .room { fill: var(--color-off-white); stroke: var(--color-light-grey); stroke-width: 1.5; }
+  .bed { fill: var(--color-light-blue); stroke: var(--color-dark-purple); stroke-width: 1.5; }
+  .bed-label { font-size: 15px; font-weight: 600; fill: var(--color-black); }
+  .measure { stroke: var(--color-best-price); stroke-width: 1.5; }
+  .measure-label { font-size: 15px; font-weight: 500; fill: var(--color-best-price); }
+  .vis__figure figcaption { color: var(--color-slate-grey); }
+  .vis__msg { margin: 0; padding: 0.75rem 1rem; border-radius: var(--radius-button); background: var(--color-faded-green); color: var(--color-best-price); }
+  .vis__table { width: 100%; border-collapse: collapse; }
+  .vis__table th, .vis__table td { padding: 0.5rem 0; border-bottom: 1px solid var(--color-black); text-align: left; vertical-align: top; }
+  .vis__table th { width: 40%; font-weight: var(--weight-semibold); }
+  .vis__note { margin: 0; padding-top: 1rem; border-top: 1px solid var(--color-extra-light-grey); color: var(--color-slate-grey); }
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-vis]').forEach((root) => {
+    const bw = Number(root.dataset.bedW);
+    const bl = Number(root.dataset.bedL);
+    const rooms = JSON.parse(root.dataset.rooms || '[]') as { id: string; label: string; w: number; l: number }[];
+    const $ = <T extends Element>(s: string) => root.querySelector<T>(s);
+    const svg = $<SVGSVGElement>('[data-vis-svg]');
+    const m = (cm: number) => (cm / 100).toLocaleString('en-GB', { maximumFractionDigits: 1 });
+    root.querySelectorAll<HTMLButtonElement>('[data-room]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const r = rooms.find((x) => x.id === btn.dataset.room);
+        if (!r || !svg) return;
+        root.querySelectorAll('[data-room]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        const w = r.w - bw;
+        const l = r.l - bl;
+        svg.setAttribute('viewBox', `0 0 ${r.w} ${r.l}`);
+        svg.setAttribute('aria-label', svg.getAttribute('aria-label')!.replace(/in a .*room/, `in a ${m(r.w)} x ${m(r.l)}m room`));
+        const room = svg.querySelector('.room')!;
+        room.setAttribute('width', String(r.w));
+        room.setAttribute('height', String(r.l));
+        $('[data-w-line]')!.setAttribute('x2', String(r.w));
+        const wl = $('[data-w-label]')!;
+        wl.setAttribute('x', String((bw + r.w) / 2));
+        wl.textContent = `${w}cm`;
+        $('[data-l-line]')!.setAttribute('y2', String(r.l));
+        const ll = $('[data-l-label]')!;
+        ll.setAttribute('y', String((bl + r.l) / 2));
+        ll.textContent = `${l}cm`;
+        $('[data-vis-caption]')!.textContent = `${r.label} bedroom · ${m(r.w)} x ${m(r.l)}m (illustrative)`;
+        $('[data-vis-w]')!.textContent = `${w}cm across the room`;
+        $('[data-vis-l]')!.textContent = `${l}cm top to bottom`;
+        $('[data-vis-msg]')!.textContent =
+          w < 60 || l < 60
+            ? `Leaves ${Math.max(w, 0)}cm of spare width and ${Math.max(l, 0)}cm of spare length, which is tight once you allow about 60cm to walk past the bed.`
+            : `Leaves ${w}cm of spare width and ${l}cm of spare length to arrange however suits your room.`;
+      });
+    });
+  });
+</script>

@@ -1,0 +1,21 @@
+---
+// Breadcrumb (Figma 29:8218): Paragraph SM, "/" separators in slate grey; the last item is the page.
+interface Props { items: { name: string; href?: string }[] }
+const { items } = Astro.props;
+---
+<nav class="crumbs p-sm" aria-label="Breadcrumb">
+  <ol>
+    {items.map((it, i) => (
+      <li>
+        {i > 0 && <span class="sep" aria-hidden="true">/</span>}
+        {it.href && i < items.length - 1 ? <a href={it.href}>{it.name}</a> : <span aria-current="page">{it.name}</span>}
+      </li>
+    ))}
+  </ol>
+</nav>
+<style>
+  .crumbs ol { display: flex; flex-wrap: wrap; gap: 0.25rem; list-style: none; margin: 0; padding: 0; }
+  .crumbs li { display: inline-flex; gap: 0.25rem; }
+  .crumbs a { text-decoration: underline; }
+  .sep { color: var(--color-slate-grey); }
+</style>

@@ -1,0 +1,45 @@
+---
+// Where to buy (Figma "Price listing row"): every retailer at this size, cheapest first. The
+// cheapest row says "Cheapest" in green; sale prices show the struck-through price, the red sale
+// price and a "Save £X" pill. Buttons say "Get deal".
+import type { PriceRow } from '../../lib/data/variant';
+import { asset } from '../../lib/assets';
+interface Props { prices: PriceRow[]; mattress: string }
+const { prices, mattress } = Astro.props;
+// One row per retailer (its lowest price), cheapest first.
+const rows = [...new Map([...prices].sort((a, b) => a.price - b.price).map((p) => [p.retailer_slug, p])).values()];
+---
+<ul class="rows">
+  {rows.map((p, i) => (
+    <li class="row">
+      <span class="row__retailer">
+        {p.logo_url ? <img src={asset(p.logo_url)} alt="" width="24" height="24" loading="lazy" /> : <span class="row__blank" />}
+        <span class="p-sm semibold">
+          {i === 0 && <span class="cheapest">Cheapest</span>}
+          <span>{p.retailer}</span>
+        </span>
+      </span>
+      <span class="row__buy">
+        <span class="row__price">
+          {p.before_sale_text && <s class="p-sm grey">{p.before_sale_text}</s>}
+          <span class:list={['p-lg-regular', p.before_sale_text && 'sale']}>{p.price_text}</span>
+          {p.saving_text && <span class="pill p-xs medium">{p.saving_text}</span>}
+        </span>
+        <a class="btn btn--primary btn--sm" href={p.url} target="_blank" rel="sponsored noopener" data-retailer={p.retailer} data-mattress={mattress}>Get deal</a>
+      </span>
+    </li>
+  ))}
+</ul>
+<style>
+  .rows { display: flex; flex-direction: column; gap: 0.5rem; list-style: none; margin: 0; padding: 0; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem; border: 1px solid var(--color-extra-light-grey); border-radius: var(--radius-card); }
+  .row__retailer { display: flex; align-items: center; gap: 0.625rem; min-width: 0; }
+  .row__retailer img, .row__blank { flex: none; width: 1.5rem; height: 1.5rem; border-radius: 50%; object-fit: cover; background: var(--color-off-white); }
+  .row__retailer > span { display: flex; flex-direction: column; }
+  .cheapest { color: var(--color-best-price); }
+  .row__buy { display: flex; align-items: center; gap: 1rem; }
+  .row__price { display: flex; flex-direction: column; align-items: flex-end; }
+  .grey { color: var(--color-slate-grey); }
+  .sale { color: var(--color-sale-red); font-weight: var(--weight-semibold); }
+  .pill { margin-top: 0.375rem; padding: 0.125rem 0.375rem; border-radius: var(--radius-button); background: var(--color-sale-red); color: var(--color-white); white-space: nowrap; }
+</style>

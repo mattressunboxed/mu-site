@@ -1,0 +1,144 @@
+[
+ {
+  "id": "f77d5e9e-a5b3-4757-8751-7c9ab73e754e",
+  "slug": "hokkasen-pocket-sprung-mattress-uk-super-king",
+  "name": "Ikea Hokkasen Pocket Sprung Super King Mattress",
+  "canonical_url": null,
+  "content_tier": "unique",
+  "image_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/679064681f82688fdcfc1c92_6006091a3e6d223dd9c0bb73_hokkasen-pocket-sprung-mattress.jpeg",
+  "key_benefits": "<ul><li><strong>90cm each for two sharing:</strong> You each get 90cm of width, which means a restless partner can turn over well out of reach rather than an elbow's length away.</li><li><strong>Pocket springs plus distance:</strong> Each spring moves independently, so what little movement does travel across 180cm of mattress is unlikely to wake you.</li><li><strong>Space for night-time visitors:</strong> When a child pads in at 3am, or the dog treats the bed as routine, this width absorbs the extra body without anyone perching on an edge.</li><li><strong>Foam side support at full width:</strong> The high density foam around the perimeter means the edges stay usable, so even the outermost stretch of this 6ft width is proper sleeping space.</li><li><strong>Suits a larger master:</strong> In a generous main bedroom a UK king can look a little lost; the UK super king fills the space and sleeps like it.</li></ul>",
+  "who_for": "<p>You share the bed every night and one of you moves around enough that distance matters more than any comfort layer, or your children and pets treat your bed as partly theirs and everyone still needs a fair share. It also fits if you have a large master bedroom, allowing at least 3m x 2.9m, and a smaller size would leave the room feeling underfurnished.</p>",
+  "who_not": "<p>Your bedroom falls short of the 3m x 2.9m we suggest for the UK super king, or you'd struggle to get something this size up the stairs. We'd recommend the UK king instead, which is 30cm narrower, the same length, and needs around 2.7m x 2.9m.</p>",
+  "updated_at": "2026-10-03T16:02:39.593445+00:00",
+  "model": {
+   "id": "695ae6b2-074d-4c74-87d2-c92ba3086a4b",
+   "name": "Ikea Hokkasen Pocket Sprung Mattress",
+   "slug": "hokkasen-pocket-sprung-mattress",
+   "mu_score": null,
+   "image_alt": "Image of Ikea Hokkasen Pocket Sprung Mattress",
+   "image_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/679064681f82688fdcfc1c92_6006091a3e6d223dd9c0bb73_hokkasen-pocket-sprung-mattress.jpeg",
+   "hero_intro": "The Ikea Hokkasen is a pocket sprung mattress, which means each spring sits in its own fabric pocket and moves independently, so you feel less of your partner shifting about in the night.",
+   "short_name": "Ikea Hokkasen",
+   "trial_nights": null,
+   "guarantee_years": null,
+   "hero_highlights": "<ul><li>Minimises partner disturbance</li><li>Soft mini springs &amp; latex comfort</li><li>High-density foam edge support</li></ul>"
+  },
+  "brand": {
+   "name": "Ikea",
+   "slug": "ikea",
+   "logo_alt": "Ikea logo",
+   "logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff70d1fd8792f3156a24ca6_ikea-400x400.png"
+  },
+  "mattress_type": {
+   "name": "Pocket Spring",
+   "slug": "pocket-spring"
+  },
+  "firmness": null,
+  "size": {
+   "name": "UK Super King",
+   "slug": "uk-super-king",
+   "min_room": "3m x 2.9m",
+   "width_cm": 180,
+   "length_cm": 200,
+   "who_suits": "Couples wanting maximum space, or parents sharing with young children.",
+   "dimensions": "6ft x 6ft 6in",
+   "short_name": "Super King"
+  },
+  "is_available": false,
+  "best_price": null,
+  "best_price_text": null,
+  "best_price_before_sale_text": null,
+  "best_price_saving_text": null,
+  "best_price_on_sale": false,
+  "retailer_count": 0,
+  "price_band_label": "£301-£400",
+  "buy_url": null,
+  "best_retailer_name": null,
+  "best_retailer_slug": null,
+  "best_retailer_logo_url": null,
+  "direct_url": null,
+  "direct_price_text": null,
+  "last_price_label": "Last seen for £499 at Ikea on 23 June 2026",
+  "schema_price": 499,
+  "schema_high_price": 499,
+  "schema_offer_count": 1,
+  "schema_availability": "https://schema.org/OutOfStock",
+  "prices_checked_label": null,
+  "prices": [],
+  "sizes": [
+   {
+    "size": "Double",
+    "slug": "hokkasen-pocket-sprung-mattress-uk-double",
+    "current": false,
+    "on_sale": false,
+    "size_name": "UK Double",
+    "dimensions": "4ft 6in x 6ft 3in",
+    "price_text": null,
+    "is_available": false,
+    "before_sale_text": null,
+    "last_price_label": "Last seen for £379 at Ikea on 23 June 2026"
+   },
+   {
+    "size": "King Size",
+    "slug": "hokkasen-pocket-sprung-mattress-uk-king",
+    "current": false,
+    "on_sale": false,
+    "size_name": "UK King",
+    "dimensions": "5ft x 6ft 6in",
+    "price_text": null,
+    "is_available": false,
+    "before_sale_text": null,
+    "last_price_label": "Last seen for £429 at Ikea on 23 June 2026"
+   },
+   {
+    "size": "Super King",
+    "slug": "hokkasen-pocket-sprung-mattress-uk-super-king",
+    "current": true,
+    "on_sale": false,
+    "size_name": "UK Super King",
+    "dimensions": "6ft x 6ft 6in",
+    "price_text": null,
+    "is_available": false,
+    "before_sale_text": null,
+    "last_price_label": "Last seen for £499 at Ikea on 23 June 2026"
+   }
+  ],
+  "faqs": [
+   {
+    "a": "It measures 180 x 200cm, which is 6ft x 6ft 6in. That works out at 90cm each for two people sharing, and the construction is the same as the other sizes: a latex comfort layer over mini pocket springs, then individually wrapped pocket springs with foam side support.",
+    "q": "How big is the Ikea Hokkasen in a UK super king?"
+   },
+   {
+    "a": "It's the most practical size for it. With 90cm of width per adult, a young child climbing in during the night doesn't automatically push someone to the edge, and the independent pocket springs mean their wriggling travels less through the mattress. Two adults, a child and a dog is still a squeeze, but a workable one.",
+    "q": "Is the Ikea Hokkasen super king big enough for a family sharing?"
+   },
+   {
+    "a": "We suggest a room of at least 3m x 2.9m for a UK super king, which leaves space to walk round the bed and open drawers. In a loft conversion, check the slope: at 180cm wide, the wall the bed sits against often gets decided for you. Measure door swings and landing turns before ordering too.",
+    "q": "Will the Ikea Hokkasen super king fit in my bedroom?"
+   },
+   {
+    "a": "The UK super king is 30cm wider than the UK king; they're the same length. If one of you sleeps restlessly, that extra width does more for you than any comfort layer could. The UK king suits rooms of around 2.7m x 2.9m, so if yours is tighter than the 3m x 2.9m we suggest here, size down.",
+    "q": "Should I choose the UK king or the UK super king Hokkasen?"
+   },
+   {
+    "a": "Far less. The Hokkasen's pocket springs each sit in their own fabric pocket and compress independently, so movement doesn't ripple across the bed the way it does on a connected spring unit. Add 90cm of personal width and most turning, fidgeting and duvet-wrestling happens too far away to register.",
+    "q": "Does a restless partner still disturb you on a super king?"
+   }
+  ],
+  "previous_models": [],
+  "model_details": {
+   "gallery": [],
+   "depth_cm": null,
+   "layers_count": null,
+   "constructions": [
+    "Foam",
+    "Gel",
+    "Pocket Spring"
+   ],
+   "firmness_text": null,
+   "layer_details": "<p><strong>Cover</strong><br>Stretch fabric on topside of the mattress moves with you to maximise comfort</p><p><strong>Top Layer</strong><br>Latex comfort layer</p><p><strong>Layer 2</strong><br>A soft layer of mini pocket springs</p><p><strong>Layer 3</strong><br>Individually wrapped pocket springs with foam side support</p><p><strong>Layer 4</strong><br>High density foam side support</p>",
+   "short_summary": "The Ikea Hokkasen comes in UK Double, King and Super King. There's no Single option, so it's aimed at couples or anyone wanting a larger bed. Detailed specifications from Ikea's own product page aren't available here."
+  },
+  "similar": []
+ }
+]

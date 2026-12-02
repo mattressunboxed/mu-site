@@ -1,0 +1,170 @@
+[
+ {
+  "id": "6885e10c-bcaa-49f0-b041-a910c62a6f57",
+  "slug": "british-bed-company-the-legend-ortho-mattress-uk-king",
+  "name": "British Bed Company The Legend Ortho King Size Mattress",
+  "canonical_url": null,
+  "content_tier": "unique",
+  "image_url": "https://www.mattressman.co.uk/images/productimages/root/the-legend-ortho-01951529.png",
+  "key_benefits": "<ul><li><strong>75cm each for two people sharing:</strong> You each get 75cm of width, which on an extra firm surface means room to lie flat and stay put without negotiating territory.</li><li><strong>Pocket springs limit partner disturbance:</strong> Pocket springs move individually, which means an early alarm or a restless partner on one side transfers less across the bed.</li><li><strong>Extra length for taller sleepers:</strong> At 200cm long, the UK king is 10cm longer than the UK double, a genuine relief if either of you is approaching six foot.</li><li><strong>Firm support across the full width:</strong> The extra firm spring unit keeps the surface consistent edge to edge, so neither sleeper rolls towards a soft spot in the middle.</li><li><strong>A little give before the firm core:</strong> The dense cushion layer and cotton-rich cover add a touch of surface comfort, which means the extra width feels usable rather than board-like.</li></ul>",
+  "who_for": "<p>You share the bed every night and a double has started to feel cramped, especially since you both prefer a firm, supportive surface with no roll-together. Or one of you is tall enough that your feet reach the end of a standard 190cm mattress, and the 200cm length of the UK king solves that. Your room can take our suggested minimum of 2.7m x 2.9m.</p>",
+  "who_not": "<p>Your bedroom falls short of our suggested 2.7m x 2.9m, or you sleep alone. We'd recommend the UK double instead, which is 15cm narrower and 10cm shorter, needing at least 2.6m x 2.8m.</p>",
+  "updated_at": "2026-10-18T20:30:44.48906+00:00",
+  "model": {
+   "id": "c4c6d4f0-0b0d-4dd0-8a82-65d635ab98e6",
+   "name": "British Bed Company The Legend Ortho Mattress",
+   "slug": "british-bed-company-the-legend-ortho-mattress",
+   "mu_score": null,
+   "image_alt": null,
+   "image_url": "https://www.mattressman.co.uk/images/productimages/root/the-legend-ortho-01951529.png",
+   "hero_intro": "The Legend Ortho from British Bed Company is a pocket spring mattress described on the brand page as a firm and comfortable bed, aimed at sleepers who want a supportive, no-nonsense feel.",
+   "short_name": "British Bed Company The Legend Ortho",
+   "trial_nights": 60,
+   "guarantee_years": 5,
+   "hero_highlights": "<ul><li>Extra-firm for back &amp; front sleepers</li><li>Dense cushion layer softens the top</li><li>Breathable cotton-rich cover</li></ul>"
+  },
+  "brand": {
+   "name": "British Bed Company",
+   "slug": "british-bed-company",
+   "logo_alt": null,
+   "logo_url": null
+  },
+  "mattress_type": {
+   "name": "Pocket Spring",
+   "slug": "pocket-spring"
+  },
+  "firmness": {
+   "name": "Extra Firm",
+   "slug": "extra-firm",
+   "order": 7
+  },
+  "size": {
+   "name": "UK King",
+   "slug": "uk-king",
+   "min_room": "2.7m x 2.9m",
+   "width_cm": 150,
+   "length_cm": 200,
+   "who_suits": "Couples wanting more personal space than a Double, plus extra length for taller sleepers.",
+   "dimensions": "5ft x 6ft 6in",
+   "short_name": "King Size"
+  },
+  "is_available": false,
+  "best_price": null,
+  "best_price_text": null,
+  "best_price_before_sale_text": null,
+  "best_price_saving_text": null,
+  "best_price_on_sale": false,
+  "retailer_count": 0,
+  "price_band_label": "£601-£800",
+  "buy_url": null,
+  "best_retailer_name": null,
+  "best_retailer_slug": null,
+  "best_retailer_logo_url": null,
+  "direct_url": null,
+  "direct_price_text": null,
+  "last_price_label": "Last seen for £814.50 at Mattress Man on 18 October 2026",
+  "schema_price": 814.5,
+  "schema_high_price": 814.5,
+  "schema_offer_count": 1,
+  "schema_availability": "https://schema.org/OutOfStock",
+  "prices_checked_label": null,
+  "prices": [],
+  "sizes": [
+   {
+    "size": "Single",
+    "slug": "british-bed-company-the-legend-ortho-mattress-uk-single",
+    "current": false,
+    "on_sale": false,
+    "size_name": "UK Single",
+    "dimensions": "3ft x 6ft 3in",
+    "price_text": null,
+    "is_available": false,
+    "before_sale_text": null,
+    "last_price_label": "Last seen for £508.50 at Mattress Man on 1 October 2026"
+   },
+   {
+    "size": "Small Double",
+    "slug": "british-bed-company-the-legend-ortho-mattress-uk-small-double",
+    "current": false,
+    "on_sale": false,
+    "size_name": "UK Small Double",
+    "dimensions": "4ft x 6ft 3in",
+    "price_text": null,
+    "is_available": false,
+    "before_sale_text": null,
+    "last_price_label": "Last seen for £701.10 at Mattress Man on 1 October 2026"
+   },
+   {
+    "size": "Double",
+    "slug": "british-bed-company-the-legend-ortho-mattress-uk-double",
+    "current": false,
+    "on_sale": false,
+    "size_name": "UK Double",
+    "dimensions": "4ft 6in x 6ft 3in",
+    "price_text": null,
+    "is_available": false,
+    "before_sale_text": null,
+    "last_price_label": "Last seen for £701.10 at Mattress Man on 31 October 2026"
+   },
+   {
+    "size": "King Size",
+    "slug": "british-bed-company-the-legend-ortho-mattress-uk-king",
+    "current": true,
+    "on_sale": false,
+    "size_name": "UK King",
+    "dimensions": "5ft x 6ft 6in",
+    "price_text": null,
+    "is_available": false,
+    "before_sale_text": null,
+    "last_price_label": "Last seen for £814.50 at Mattress Man on 18 October 2026"
+   },
+   {
+    "size": "Super King",
+    "slug": "british-bed-company-the-legend-ortho-mattress-uk-super-king",
+    "current": false,
+    "on_sale": false,
+    "size_name": "UK Super King",
+    "dimensions": "6ft x 6ft 6in",
+    "price_text": null,
+    "is_available": false,
+    "before_sale_text": null,
+    "last_price_label": "Last seen for £871.25 at Mattress Man on 29 October 2026"
+   }
+  ],
+  "faqs": [
+   {
+    "a": "It should be. At 150cm wide you get 75cm each for two people sharing, and the pocket spring construction means movement on one side transfers less to the other. On an extra firm mattress you also stay on your own patch rather than drifting into a dip in the middle, which helps restless couples.",
+    "q": "Is a UK king Legend Ortho big enough for a couple who both move around at night?"
+   },
+   {
+    "a": "The UK king is 200cm long, which is 10cm longer than the UK single, small double and double. If either of you is approaching six foot, that extra length stops feet hanging off the end. Anyone comfortably over six foot may still want to lie on it in-store first, but for most tall sleepers the length is the point of this size.",
+    "q": "Will the king size Legend Ortho suit a tall sleeper?"
+   },
+   {
+    "a": "We suggest at least 2.7m x 2.9m, which leaves room to walk round the bed and open drawers. In a new build master bedroom, measure with the wardrobes in place before committing, as these rooms often feel smaller once furniture goes in. If space is tight, the UK double needs at least 2.6m x 2.8m.",
+    "q": "What room size do I need for the Legend Ortho in a UK king?"
+   },
+   {
+    "a": "The UK king is 30cm narrower than the UK super king, and the two are the same length. If you share with a dog who claims a stripe of the bed most nights, or you simply want maximum space, the UK super king is the answer, but allow at least 3m x 2.9m of room. For most couples the UK king is the practical middle ground.",
+    "q": "Should I get the Legend Ortho in a king or a super king?"
+   },
+   {
+    "a": "No, the extra firm feel is the same across every size, so the UK king feels identical underfoot to the smaller ones. What changes is how that firmness works for two people: with 75cm each, you can both lie in your preferred position without compromising, which is where a firm mattress and a wider size complement each other.",
+    "q": "Does the extra firm feel change in the larger sizes of the Legend Ortho?"
+   }
+  ],
+  "previous_models": [],
+  "model_details": {
+   "gallery": [],
+   "depth_cm": null,
+   "layers_count": 3,
+   "constructions": [
+    "Pocket Spring"
+   ],
+   "firmness_text": "Extra Firm",
+   "layer_details": "<p><strong>Cover</strong><br>A cotton-rich cover sits on top. Cotton is breathable, which means it helps the sleep surface stay a little cooler than fully synthetic fabrics.</p><p><strong>Cushion layer</strong><br>A dense cushion layer provides comfort to an already firm mattress. In practice, that means a touch of give at the surface before you reach the firmer support beneath.</p><p><strong>Spring unit</strong><br>The spring unit forms the supportive core of the mattress. This is where the firm, orthopaedic-style feel comes from.</p><p><em>Layer details from mattressman.co.uk product page, September 2026.</em></p>",
+   "short_summary": "The Legend Ortho pairs a cotton-rich cover with a dense cushion layer over a spring unit, which means you get some surface softness without losing that firm base. It's available in five UK sizes, from Single up to Super King. It comes with a 60-night trial and a 5-year guarantee. If you prefer a soft, sink-in feel, this is not the one for you."
+  },
+  "similar": []
+ }
+]

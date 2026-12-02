@@ -1,0 +1,440 @@
+[
+ {
+  "id": "369055ac-4ed7-4ac1-97e3-704fe9e9cd66",
+  "slug": "tempur-pro-smartcool-medium-firm-mattress-uk-emperor",
+  "name": "Tempur Pro SmartCool Medium Firm Emperor Mattress",
+  "canonical_url": "https://www.mattressunboxed.co.uk/mattress/tempur-pro-smartcool-medium-firm-mattress",
+  "content_tier": "canonical",
+  "image_url": "https://images.mattressunboxed.co.uk/mattresses/tempur/dca1286810d3b78f7f40.webp",
+  "key_benefits": null,
+  "who_for": null,
+  "who_not": null,
+  "updated_at": "2026-12-01T20:31:08.842026+00:00",
+  "model": {
+   "id": "26eae159-299c-481e-aca0-bb9a41add9b6",
+   "name": "Tempur Pro SmartCool Medium Firm Mattress",
+   "slug": "tempur-pro-smartcool-medium-firm-mattress",
+   "mu_score": null,
+   "image_alt": null,
+   "image_url": "https://images.mattressunboxed.co.uk/mattresses/tempur/dca1286810d3b78f7f40.webp",
+   "hero_intro": "The Tempur Pro SmartCool Medium Firm is an all-foam mattress built around TEMPUR® Advanced Material, a slow-response foam that moulds closely to your body, which means pressure points like hips and shoulders get gentle, even support rather than push-back.",
+   "short_name": "Tempur Pro SmartCool Medium Firm",
+   "trial_nights": 60,
+   "guarantee_years": 20,
+   "hero_highlights": "<ul><li>Deep pressure relief, no spring feel</li><li>Minimises partner disturbance</li><li>Long sizes for taller sleepers</li></ul>"
+  },
+  "brand": {
+   "name": "Tempur",
+   "slug": "tempur",
+   "logo_alt": "Tempur logo",
+   "logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff709cc991bba47fb5c25c0_tempur-400x400.jpg"
+  },
+  "mattress_type": {
+   "name": "Memory Foam",
+   "slug": "memory-foam"
+  },
+  "firmness": {
+   "name": "Medium Firm",
+   "slug": "medium-firm",
+   "order": 5
+  },
+  "size": {
+   "name": "UK Emperor",
+   "slug": "uk-emperor",
+   "min_room": "3.2m x 2.9m",
+   "width_cm": 200,
+   "length_cm": 200,
+   "who_suits": "Couples wanting hotel-suite levels of space; needs a large master bedroom.",
+   "dimensions": "6ft 6in x 6ft 6in",
+   "short_name": "Emperor"
+  },
+  "is_available": true,
+  "best_price": 2499,
+  "best_price_text": "£2,499",
+  "best_price_before_sale_text": null,
+  "best_price_saving_text": null,
+  "best_price_on_sale": false,
+  "retailer_count": 2,
+  "price_band_label": "£1001-£1500",
+  "buy_url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly9wZHQudHJhZGVkb3VibGVyLmNvbS9jbGljaz9hKDMxOTY5MzApcCgzNDY0MjkpcHJvZHVjdCg1MjAxOC1QUk1GNjY2Nk1BVC0wMDEpdHRpZCgxOSl1cmwoaHR0cHMlM0ElMkYlMkZ3d3cuZnVybml0dXJldmlsbGFnZS5jby51ayUyRnByby1zbWFydGNvb2wtbWVkaXVtLWZpcm0tbWF0dHJlc3MlMkZQUk1GNjY2Nk1BVC0wMDEuaHRtbCk",
+  "best_retailer_name": "Furniture Village",
+  "best_retailer_slug": "furniture-village",
+  "best_retailer_logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff715c249b03e6a07b07088_furniture-village-400x400.jpeg",
+  "direct_url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL3BjbGljay5waHA_cD00NTg2MzAwNzYxNCZhPTgwNzgzOSZtPTUwNzM3",
+  "direct_price_text": "£3,399",
+  "last_price_label": null,
+  "schema_price": 2499,
+  "schema_high_price": 3399,
+  "schema_offer_count": 2,
+  "schema_availability": "https://schema.org/InStock",
+  "prices_checked_label": "2 December 2026",
+  "prices": [
+   {
+    "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly9wZHQudHJhZGVkb3VibGVyLmNvbS9jbGljaz9hKDMxOTY5MzApcCgzNDY0MjkpcHJvZHVjdCg1MjAxOC1QUk1GNjY2Nk1BVC0wMDEpdHRpZCgxOSl1cmwoaHR0cHMlM0ElMkYlMkZ3d3cuZnVybml0dXJldmlsbGFnZS5jby51ayUyRnByby1zbWFydGNvb2wtbWVkaXVtLWZpcm0tbWF0dHJlc3MlMkZQUk1GNjY2Nk1BVC0wMDEuaHRtbCk",
+    "best": true,
+    "price": 2499,
+    "direct": false,
+    "logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff715c249b03e6a07b07088_furniture-village-400x400.jpeg",
+    "retailer": "Furniture Village",
+    "price_text": "£2,499",
+    "saving_text": null,
+    "retailer_slug": "furniture-village",
+    "before_sale_text": null,
+    "direct_link_only": false
+   },
+   {
+    "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL3BjbGljay5waHA_cD00NTg2MzAwNzYxNCZhPTgwNzgzOSZtPTUwNzM3",
+    "best": false,
+    "price": 3399,
+    "direct": true,
+    "logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff709cc991bba47fb5c25c0_tempur-400x400.jpg",
+    "retailer": "Tempur",
+    "price_text": "£3,399",
+    "saving_text": null,
+    "retailer_slug": "tempur",
+    "before_sale_text": null,
+    "direct_link_only": false
+   }
+  ],
+  "sizes": [
+   {
+    "size": "Single",
+    "slug": "tempur-pro-smartcool-medium-firm-mattress-uk-single",
+    "current": false,
+    "on_sale": false,
+    "size_name": "UK Single",
+    "dimensions": "3ft x 6ft 3in",
+    "price_text": "£1,249",
+    "is_available": true,
+    "before_sale_text": null,
+    "last_price_label": null
+   },
+   {
+    "size": "Small Double",
+    "slug": "tempur-pro-smartcool-medium-firm-mattress-uk-small-double",
+    "current": false,
+    "on_sale": false,
+    "size_name": "UK Small Double",
+    "dimensions": "4ft x 6ft 3in",
+    "price_text": "£1,549",
+    "is_available": true,
+    "before_sale_text": null,
+    "last_price_label": null
+   },
+   {
+    "size": "Double",
+    "slug": "tempur-pro-smartcool-medium-firm-mattress-uk-double",
+    "current": false,
+    "on_sale": false,
+    "size_name": "UK Double",
+    "dimensions": "4ft 6in x 6ft 3in",
+    "price_text": "£1,649",
+    "is_available": true,
+    "before_sale_text": null,
+    "last_price_label": null
+   },
+   {
+    "size": "King Size",
+    "slug": "tempur-pro-smartcool-medium-firm-mattress-uk-king",
+    "current": false,
+    "on_sale": false,
+    "size_name": "UK King",
+    "dimensions": "5ft x 6ft 6in",
+    "price_text": "£1,899",
+    "is_available": true,
+    "before_sale_text": null,
+    "last_price_label": null
+   },
+   {
+    "size": "Super King",
+    "slug": "tempur-pro-smartcool-medium-firm-mattress-uk-super-king",
+    "current": false,
+    "on_sale": false,
+    "size_name": "UK Super King",
+    "dimensions": "6ft x 6ft 6in",
+    "price_text": "£2,149",
+    "is_available": true,
+    "before_sale_text": null,
+    "last_price_label": null
+   },
+   {
+    "size": "Small Single",
+    "slug": "tempur-pro-smartcool-medium-firm-mattress-uk-small-single",
+    "current": false,
+    "on_sale": false,
+    "size_name": "UK Small Single",
+    "dimensions": "2ft 6in x 6ft 3in",
+    "price_text": "£1,149",
+    "is_available": true,
+    "before_sale_text": null,
+    "last_price_label": null
+   },
+   {
+    "size": "Long Single",
+    "slug": "tempur-pro-smartcool-medium-firm-mattress-uk-long-single",
+    "current": false,
+    "on_sale": false,
+    "size_name": "UK Long Single",
+    "dimensions": "3ft x 6ft 6in",
+    "price_text": "£1,249",
+    "is_available": true,
+    "before_sale_text": null,
+    "last_price_label": null
+   },
+   {
+    "size": "Long Small Double",
+    "slug": "tempur-pro-smartcool-medium-firm-mattress-uk-long-small-double",
+    "current": false,
+    "on_sale": false,
+    "size_name": "UK Long Small Double",
+    "dimensions": "4ft x 6ft 6in",
+    "price_text": "£1,549",
+    "is_available": true,
+    "before_sale_text": null,
+    "last_price_label": null
+   },
+   {
+    "size": "Long Double",
+    "slug": "tempur-pro-smartcool-medium-firm-mattress-uk-long-double",
+    "current": false,
+    "on_sale": false,
+    "size_name": "UK Long Double",
+    "dimensions": "4ft 6in x 6ft 6in",
+    "price_text": "£1,649",
+    "is_available": true,
+    "before_sale_text": null,
+    "last_price_label": null
+   },
+   {
+    "size": "Emperor",
+    "slug": "tempur-pro-smartcool-medium-firm-mattress-uk-emperor",
+    "current": true,
+    "on_sale": false,
+    "size_name": "UK Emperor",
+    "dimensions": "6ft 6in x 6ft 6in",
+    "price_text": "£2,499",
+    "is_available": true,
+    "before_sale_text": null,
+    "last_price_label": null
+   },
+   {
+    "size": "EU Single",
+    "slug": "tempur-pro-smartcool-medium-firm-mattress-eu-single",
+    "current": false,
+    "on_sale": false,
+    "size_name": "EU Single",
+    "dimensions": "3ft x 6ft 6in",
+    "price_text": "£1,749",
+    "is_available": true,
+    "before_sale_text": null,
+    "last_price_label": null
+   },
+   {
+    "size": "EU King",
+    "slug": "tempur-pro-smartcool-medium-firm-mattress-eu-king",
+    "current": false,
+    "on_sale": false,
+    "size_name": "EU King",
+    "dimensions": "5ft 3in x 6ft 6in",
+    "price_text": "£1,999",
+    "is_available": true,
+    "before_sale_text": null,
+    "last_price_label": null
+   }
+  ],
+  "faqs": [],
+  "previous_models": [],
+  "model_details": {
+   "gallery": [
+    {
+     "url": "https://images.mattressunboxed.co.uk/mattresses/tempur/dca1286810d3b78f7f40.webp",
+     "width": 1600,
+     "height": 1184,
+     "url_small": "https://images.mattressunboxed.co.uk/mattresses/tempur/dca1286810d3b78f7f40-800.webp"
+    },
+    {
+     "url": "https://images.mattressunboxed.co.uk/mattresses/tempur/6e79d1e073385ccdb651.webp",
+     "width": 1600,
+     "height": 1184,
+     "url_small": "https://images.mattressunboxed.co.uk/mattresses/tempur/6e79d1e073385ccdb651-800.webp"
+    },
+    {
+     "url": "https://images.mattressunboxed.co.uk/mattresses/tempur/6876217763bca449ec68.webp",
+     "width": 1600,
+     "height": 1184,
+     "url_small": "https://images.mattressunboxed.co.uk/mattresses/tempur/6876217763bca449ec68-800.webp"
+    },
+    {
+     "url": "https://images.mattressunboxed.co.uk/mattresses/tempur/d9a0422cd06f196863b7.webp",
+     "width": 1600,
+     "height": 1184,
+     "url_small": "https://images.mattressunboxed.co.uk/mattresses/tempur/d9a0422cd06f196863b7-800.webp"
+    },
+    {
+     "url": "https://images.mattressunboxed.co.uk/mattresses/tempur/755f9073ddfa5bb6d03e.webp",
+     "width": 1600,
+     "height": 1184,
+     "url_small": "https://images.mattressunboxed.co.uk/mattresses/tempur/755f9073ddfa5bb6d03e-800.webp"
+    },
+    {
+     "url": "https://images.mattressunboxed.co.uk/mattresses/tempur/3ad4bfe417afdc3f12dc.webp",
+     "width": 1600,
+     "height": 1184,
+     "url_small": "https://images.mattressunboxed.co.uk/mattresses/tempur/3ad4bfe417afdc3f12dc-800.webp"
+    }
+   ],
+   "depth_cm": 21,
+   "layers_count": 2,
+   "constructions": [
+    "Foam"
+   ],
+   "firmness_text": "Medium Firm",
+   "layer_details": "<p><strong>Cover</strong><br>A QuickRefresh™ cover with SmartCool™ technology, designed to help the surface of the mattress feel cooler to the touch. It sits directly against you, so it shapes the first impression of the mattress each night.</p><p><strong>Filling</strong><br>TEMPUR® Advanced Material, the brand's signature slow-response foam. It softens with body heat and moulds to your shape, which means pressure is spread evenly rather than concentrated at the hips and shoulders.</p><p><em>Layer details from furniturevillage.co.uk product page, September 2026.</em></p>",
+   "short_summary": "At 21cm deep, the Tempur Pro SmartCool Medium Firm sits under a QuickRefresh™ cover with SmartCool™ technology, designed to help the sleep surface feel cooler than traditional memory foam. Firmness is Medium Firm, so it suits most back and combination sleepers, although anyone who prefers a bouncy, springy feel may find the hug of the foam takes getting used to. It's a serious spend, but Tempur's material is a step up from standard memory foam."
+  },
+  "similar": [
+   {
+    "name": "Flaxby Natural Woolcroft Loft 4500 Pillow Top Mattress",
+    "size": "Emperor",
+    "slug": "flaxby-natural-woolcroft-loft-4500-pillow-top-mattress",
+    "brand": "Flaxby",
+    "offers": [
+     {
+      "best": true,
+      "direct": false,
+      "retailer": "Dreams",
+      "price_text": "£2,499",
+      "before_sale_text": null
+     }
+    ],
+    "gallery": null,
+    "on_sale": false,
+    "depth_cm": null,
+    "firmness": null,
+    "image_alt": null,
+    "image_url": "https://img.dreams.co.uk/i/dreams/135-01832_cut-out_01_flaxby-woolcroft-pillowtop?.jpg",
+    "best_price": 2499,
+    "saving_text": null,
+    "trial_nights": null,
+    "variant_slug": "flaxby-natural-woolcroft-loft-4500-pillow-top-mattress-uk-emperor",
+    "mattress_type": "Natural Mattress",
+    "brand_logo_url": null,
+    "retailer_count": 1,
+    "direct_price_text": null
+   },
+   {
+    "name": "Harrison Spinks Chaucer Mattress",
+    "size": "Emperor",
+    "slug": "harrison-spinks-chaucer-mattress",
+    "brand": "Harrison Spinks",
+    "offers": [
+     {
+      "best": true,
+      "direct": false,
+      "retailer": "Feather & Black",
+      "price_text": "£2,499",
+      "before_sale_text": null
+     }
+    ],
+    "gallery": null,
+    "on_sale": false,
+    "depth_cm": 24,
+    "firmness": "Firm",
+    "image_alt": "Harrison Spinks Chaucer Mattress",
+    "image_url": "https://assets.featherandblack.com/products/mattresses/chaucer-new/new-2025/sku_main-shot_01_harrisons-chaucer_s_v2.jpg",
+    "best_price": 2499,
+    "saving_text": null,
+    "trial_nights": 100,
+    "variant_slug": "harrison-spinks-chaucer-mattress-uk-emperor",
+    "mattress_type": "Pocket Spring",
+    "brand_logo_url": null,
+    "retailer_count": 1,
+    "direct_price_text": null
+   },
+   {
+    "name": "Tempur Pro SmartCool Firm Mattress",
+    "size": "Emperor",
+    "slug": "tempur-pro-smartcool-firm-mattress",
+    "brand": "Tempur",
+    "offers": [
+     {
+      "best": true,
+      "direct": false,
+      "retailer": "Furniture Village",
+      "price_text": "£2,499",
+      "before_sale_text": null
+     },
+     {
+      "best": false,
+      "direct": true,
+      "retailer": "Tempur",
+      "price_text": "£3,399",
+      "before_sale_text": null
+     }
+    ],
+    "gallery": [
+     "https://images.mattressunboxed.co.uk/mattresses/tempur/721b54f029ebd7760a67-800.webp",
+     "https://images.mattressunboxed.co.uk/mattresses/tempur/4b2b18493c506d6b466d-800.webp",
+     "https://images.mattressunboxed.co.uk/mattresses/tempur/6876217763bca449ec68-800.webp",
+     "https://images.mattressunboxed.co.uk/mattresses/tempur/d9a0422cd06f196863b7-800.webp",
+     "https://images.mattressunboxed.co.uk/mattresses/tempur/755f9073ddfa5bb6d03e-800.webp"
+    ],
+    "on_sale": false,
+    "depth_cm": 21,
+    "firmness": "Firm",
+    "image_alt": null,
+    "image_url": "https://images.mattressunboxed.co.uk/mattresses/tempur/721b54f029ebd7760a67.webp",
+    "best_price": 2499,
+    "saving_text": null,
+    "trial_nights": 60,
+    "variant_slug": "tempur-pro-smartcool-firm-mattress-uk-emperor",
+    "mattress_type": "Memory Foam",
+    "brand_logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff709cc991bba47fb5c25c0_tempur-400x400.jpg",
+    "retailer_count": 2,
+    "direct_price_text": "£3,399"
+   },
+   {
+    "name": "Tempur Pro SmartCool Medium Mattress",
+    "size": "Emperor",
+    "slug": "tempur-pro-smartcool-medium-mattress",
+    "brand": "Tempur",
+    "offers": [
+     {
+      "best": true,
+      "direct": false,
+      "retailer": "Furniture Village",
+      "price_text": "£2,499",
+      "before_sale_text": null
+     },
+     {
+      "best": false,
+      "direct": true,
+      "retailer": "Tempur",
+      "price_text": "£3,399",
+      "before_sale_text": null
+     }
+    ],
+    "gallery": [
+     "https://images.mattressunboxed.co.uk/mattresses/tempur/260f75f25f76d2a025bf-800.webp",
+     "https://images.mattressunboxed.co.uk/mattresses/tempur/4e60ad56cd216cbfe434-800.webp",
+     "https://images.mattressunboxed.co.uk/mattresses/tempur/6876217763bca449ec68-800.webp",
+     "https://images.mattressunboxed.co.uk/mattresses/tempur/d9a0422cd06f196863b7-800.webp",
+     "https://images.mattressunboxed.co.uk/mattresses/tempur/755f9073ddfa5bb6d03e-800.webp"
+    ],
+    "on_sale": false,
+    "depth_cm": 21,
+    "firmness": "Medium",
+    "image_alt": null,
+    "image_url": "https://images.mattressunboxed.co.uk/mattresses/tempur/260f75f25f76d2a025bf.webp",
+    "best_price": 2499,
+    "saving_text": null,
+    "trial_nights": 60,
+    "variant_slug": "tempur-pro-smartcool-medium-mattress-uk-emperor",
+    "mattress_type": "Memory Foam",
+    "brand_logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff709cc991bba47fb5c25c0_tempur-400x400.jpg",
+    "retailer_count": 2,
+    "direct_price_text": "£3,399"
+   }
+  ]
+ }
+]

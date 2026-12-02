@@ -12,6 +12,9 @@ Task #131. Applied to production on 2 Dec 2026 with Steven's go-ahead. File name
 | `20261202183939_site_publish_status.sql` | Published / draft / archived for comparisons, categories and tags, following Webflow; the model page lists only published comparisons. |
 | `20261202200544_site_redirects.sql` | `site_redirects_v` (the redirect rules the site reads) and `site_redirect_hit` (counts each use of a rule). The rules themselves are loaded by the "Load redirects into Supabase" Action. |
 | `20261202201030_site_sitemap.sql` | `site_sitemap_v`: every CMS page the sitemap lists, by file, with the September rules (no Tier B size pages, brands with live mattresses, retailers with prices on live size pages, published content only), plus `in_sitemap` overrides on brands and retailers. |
+| `20261202210213_site_webflow_assets.sql` | `site_webflow_assets_v`: every Webflow-hosted file Supabase points at, for the image copy (service role only). |
+| `20261202213013_site_assets.sql` | `site_assets`: the matching table of original Webflow address to tidy R2 address. |
+| `20261202215417_site_variant_page.sql` | `site_variant_v` gains model details, size tile dimensions and last-seen prices, and up to four similar mattresses at the same size and price band for the listing cards. |
 
 Checks on 2 Dec 2026:
 - Dry run first: all applied inside one transaction on production and rolled back.

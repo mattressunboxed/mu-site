@@ -35,6 +35,22 @@ const og = (html.match(/property="og:image" content="([^"]+)"/) || [])[1];
 const ogRes = og ? await fetch(og, { method: 'HEAD' }) : null;
 check(!!ogRes && ogRes.ok && og.startsWith('https://images.mattressunboxed.co.uk/assets/'), 'share image is served from R2 under /assets/');
 
+// Size page (real Supabase data)
+const sp = await get('/mattresses/simba-hybrid-mattress-uk-king');
+const spHtml = await sp.text();
+check(sp.status === 200, 'size page returns 200');
+check(/<h1>Simba Hybrid King Size Mattress<\/h1>|<h1>[^<]*Simba Hybrid[^<]*<\/h1>/.test(spHtml), 'size page has its H1');
+check(/<title>[^<]*Simba Hybrid[^<]*<\/title>/.test(spHtml), 'size page title is the mattress name');
+check(/name="description" content="Shop the Simba Hybrid Mattress in UK King\./.test(spHtml), 'size page description follows the Webflow pattern');
+check(/"@type":"Product"/.test(spHtml) && /"@type":"AggregateOffer"/.test(spHtml) && /"@type":"BreadcrumbList"/.test(spHtml), 'size page has Product, AggregateOffer and BreadcrumbList schema');
+check(/href="https:\/\/go\.mattressunboxed\.co\.uk\/r\/[^"]+"[^>]*rel="sponsored noopener"/.test(spHtml), 'buy links are go links with rel=sponsored');
+check(!/(cdn\.prod\.website-files\.com|uploads-ssl\.webflow\.com)\//.test(spHtml), 'size page loads nothing from Webflow');
+check(!/FAQPage/.test(spHtml), 'size page has no FAQPage schema');
+const nope = await get('/mattresses/this-mattress-does-not-exist');
+check(nope.status === 404, 'unknown size page returns 404');
+const old = await get('/mattresses/leesa-premium-foam-mattress-uk-single');
+check(old.status === 301 && old.headers.get('location') === '/mattresses', 'retired size page redirects by its rule');
+
 // Redirects (rules from Supabase; fire only where the page doesn't exist)
 const r1 = await get('/glossary/firm?utm_source=test');
 check(r1.status === 301 && r1.headers.get('location') === '/firmness/firm?utm_source=test', 'redirect rule fires, keeping the query');

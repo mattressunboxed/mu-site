@@ -1,0 +1,318 @@
+[
+ {
+  "id": "001500be-09b4-4916-a3de-f0a09f267b4d",
+  "slug": "hypnos-denhome-luxury-comfort-mattress-uk-emperor",
+  "name": "Hypnos Denhome Luxury Comfort Emperor Mattress",
+  "canonical_url": "https://www.mattressunboxed.co.uk/mattress/hypnos-denhome-luxury-comfort-mattress",
+  "content_tier": "canonical",
+  "image_url": "https://cdn.mattressonline.co.uk/content/products/full/hypnos-denhome-luxury-full-lifestyle.jpg",
+  "key_benefits": null,
+  "who_for": null,
+  "who_not": null,
+  "updated_at": "2026-10-03T16:02:39.593445+00:00",
+  "model": {
+   "id": "62121a1f-8017-438b-a0e4-74caf557cfdf",
+   "name": "Hypnos Denhome Luxury Comfort Mattress",
+   "slug": "hypnos-denhome-luxury-comfort-mattress",
+   "mu_score": null,
+   "image_alt": null,
+   "image_url": "https://cdn.mattressonline.co.uk/content/products/full/hypnos-denhome-luxury-full-lifestyle.jpg",
+   "hero_intro": "The Hypnos Denhome Luxury Comfort is a 30cm pocket spring mattress with natural fillings and a medium feel.",
+   "short_name": "Hypnos Denhome Luxury Comfort",
+   "trial_nights": 100,
+   "guarantee_years": 10,
+   "hero_highlights": "<ul><li>Certified wool &amp; recycled fillings</li><li>Wool &amp; cotton keep you cooler</li><li>Firmer edges, no roll-off feeling</li></ul>"
+  },
+  "brand": {
+   "name": "Hypnos",
+   "slug": "hypnos",
+   "logo_alt": null,
+   "logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/68b943ffb4ba3d24854d5303_hypnos-organic-4.webp"
+  },
+  "mattress_type": {
+   "name": "Pocket Spring",
+   "slug": "pocket-spring"
+  },
+  "firmness": {
+   "name": "Medium Firm",
+   "slug": "medium-firm",
+   "order": 5
+  },
+  "size": {
+   "name": "UK Emperor",
+   "slug": "uk-emperor",
+   "min_room": "3.2m x 2.9m",
+   "width_cm": 200,
+   "length_cm": 200,
+   "who_suits": "Couples wanting hotel-suite levels of space; needs a large master bedroom.",
+   "dimensions": "6ft 6in x 6ft 6in",
+   "short_name": "Emperor"
+  },
+  "is_available": true,
+  "best_price": 2699,
+  "best_price_text": "£2,699",
+  "best_price_before_sale_text": "£3,364.03",
+  "best_price_saving_text": "Save £665.03",
+  "best_price_on_sale": true,
+  "retailer_count": 1,
+  "price_band_label": "£1001-£1500",
+  "buy_url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL3BjbGljay5waHA_cD00MzM2MTc1OTAyMSZhPTgwNzgzOSZtPTE4Njc",
+  "best_retailer_name": "Mattress Online",
+  "best_retailer_slug": "mattress-online",
+  "best_retailer_logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/60057f813c9a4b3bcd48caa1_mattress-online-400x400.png",
+  "direct_url": null,
+  "direct_price_text": null,
+  "last_price_label": null,
+  "schema_price": 2699,
+  "schema_high_price": 2699,
+  "schema_offer_count": 1,
+  "schema_availability": "https://schema.org/InStock",
+  "prices_checked_label": "2 December 2026",
+  "prices": [
+   {
+    "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL3BjbGljay5waHA_cD00MzM2MTc1OTAyMSZhPTgwNzgzOSZtPTE4Njc",
+    "best": true,
+    "price": 2699,
+    "direct": false,
+    "logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/60057f813c9a4b3bcd48caa1_mattress-online-400x400.png",
+    "retailer": "Mattress Online",
+    "price_text": "£2,699",
+    "saving_text": "Save £665.03",
+    "retailer_slug": "mattress-online",
+    "before_sale_text": "£3,364.03",
+    "direct_link_only": false
+   }
+  ],
+  "sizes": [
+   {
+    "size": "Single",
+    "slug": "hypnos-denhome-luxury-comfort-mattress-uk-single",
+    "current": false,
+    "on_sale": true,
+    "size_name": "UK Single",
+    "dimensions": "3ft x 6ft 3in",
+    "price_text": "£1,369",
+    "is_available": true,
+    "before_sale_text": "£1,667.64",
+    "last_price_label": null
+   },
+   {
+    "size": "Small Double",
+    "slug": "hypnos-denhome-luxury-comfort-mattress-uk-small-double",
+    "current": false,
+    "on_sale": true,
+    "size_name": "UK Small Double",
+    "dimensions": "4ft x 6ft 3in",
+    "price_text": "£1,569",
+    "is_available": true,
+    "before_sale_text": "£1,916.83",
+    "last_price_label": null
+   },
+   {
+    "size": "Double",
+    "slug": "hypnos-denhome-luxury-comfort-mattress-uk-double",
+    "current": false,
+    "on_sale": true,
+    "size_name": "UK Double",
+    "dimensions": "4ft 6in x 6ft 3in",
+    "price_text": "£1,569",
+    "is_available": true,
+    "before_sale_text": "£1,916.83",
+    "last_price_label": null
+   },
+   {
+    "size": "King Size",
+    "slug": "hypnos-denhome-luxury-comfort-mattress-uk-king",
+    "current": false,
+    "on_sale": true,
+    "size_name": "UK King",
+    "dimensions": "5ft x 6ft 6in",
+    "price_text": "£1,839",
+    "is_available": true,
+    "before_sale_text": "£2,242.69",
+    "last_price_label": null
+   },
+   {
+    "size": "Super King",
+    "slug": "hypnos-denhome-luxury-comfort-mattress-uk-super-king",
+    "current": false,
+    "on_sale": true,
+    "size_name": "UK Super King",
+    "dimensions": "6ft x 6ft 6in",
+    "price_text": "£2,289",
+    "is_available": true,
+    "before_sale_text": "£2,803.36",
+    "last_price_label": null
+   },
+   {
+    "size": "Emperor",
+    "slug": "hypnos-denhome-luxury-comfort-mattress-uk-emperor",
+    "current": true,
+    "on_sale": true,
+    "size_name": "UK Emperor",
+    "dimensions": "6ft 6in x 6ft 6in",
+    "price_text": "£2,699",
+    "is_available": true,
+    "before_sale_text": "£3,364.03",
+    "last_price_label": null
+   },
+   {
+    "size": "EU Double",
+    "slug": "hypnos-denhome-luxury-comfort-mattress-eu-double",
+    "current": false,
+    "on_sale": true,
+    "size_name": "EU Double",
+    "dimensions": "4ft 7in x 6ft 6in",
+    "price_text": "£1,799",
+    "is_available": true,
+    "before_sale_text": "£2,204.35",
+    "last_price_label": null
+   },
+   {
+    "size": "EU King",
+    "slug": "hypnos-denhome-luxury-comfort-mattress-eu-king",
+    "current": false,
+    "on_sale": true,
+    "size_name": "EU King",
+    "dimensions": "5ft 3in x 6ft 6in",
+    "price_text": "£1,999",
+    "is_available": true,
+    "before_sale_text": "£2,466.96",
+    "last_price_label": null
+   }
+  ],
+  "faqs": [],
+  "previous_models": [],
+  "model_details": {
+   "gallery": [],
+   "depth_cm": 30,
+   "layers_count": 5,
+   "constructions": [
+    "Natural",
+    "Pocket Spring",
+    "Wool"
+   ],
+   "firmness_text": "Medium Firm",
+   "layer_details": "<p><strong>Cover</strong><br>A blend of cotton, viscose and damask fibres with a chemical-free fire retardant treatment, which means it meets fire safety standards while staying kind to your skin. It's a soft, traditional-feeling surface rather than a synthetic one.</p><p><strong>Comfort layer</strong><br>Solotex padding made from recycled plastic sits just beneath the cover. It creates the cushioned initial feel you notice when you first lie down.</p><p><strong>Wool filling</strong><br>British wool, certified to the Responsible Wool Standard, acts as a natural insulator. Its breathable structure adjusts to your body temperature, so you're less likely to wake up too hot or too cold.</p><p><strong>Cotton filling</strong><br>Natural cotton fibres wick away moisture and help regulate temperature through the night. If you're a hot sleeper, this layer works alongside the wool to keep things fresh.</p><p><strong>Support system</strong><br>A core of 1200 ReActivePro six-turn pocket springs responds to each part of your body independently, which means your partner's movements are less likely to disturb you. Three rows of extra durable springs around the border firm up the edges.</p><p><em>Layer details from mattressonline.co.uk product page, September 2026.</em></p>",
+   "short_summary": "Hypnos describes the Denhome Luxury Comfort as medium, a feel that suits most sleepers, although lightweight side sleepers may find it a touch firmer than expected. Inside, 1200 six-turn pocket springs sit beneath layers of British wool and cotton, which means the mattress can adjust to your body temperature and wick away moisture rather than trapping heat. It comes in eight sizes, from a UK Single up to an Emperor, plus two EU sizes. Mattress Online offers a 100-night trial and a 10-year guarantee, which gives you real time to decide."
+  },
+  "similar": [
+   {
+    "name": "Flaxby Natural Hempstead Dual Season Mattress",
+    "size": "Emperor",
+    "slug": "flaxby-natural-hempstead-dual-season-mattress",
+    "brand": "Flaxby",
+    "offers": [
+     {
+      "best": true,
+      "direct": false,
+      "retailer": "Dreams",
+      "price_text": "£2,599",
+      "before_sale_text": null
+     }
+    ],
+    "gallery": null,
+    "on_sale": false,
+    "depth_cm": 35,
+    "firmness": null,
+    "image_alt": null,
+    "image_url": "https://img.dreams.co.uk/i/dreams/135-01839_cut-out_01_flaxby-hempstead?.jpg",
+    "best_price": 2599,
+    "saving_text": null,
+    "trial_nights": null,
+    "variant_slug": "flaxby-natural-hempstead-dual-season-mattress-uk-emperor",
+    "mattress_type": "Pocket Spring",
+    "brand_logo_url": null,
+    "retailer_count": 1,
+    "direct_price_text": null
+   },
+   {
+    "name": "Hypnos Witney Latex Supreme Mattress",
+    "size": "Emperor",
+    "slug": "hypnos-witney-latex-supreme-mattress",
+    "brand": "Hypnos",
+    "offers": [
+     {
+      "best": true,
+      "direct": false,
+      "retailer": "Mattress Online",
+      "price_text": "£2,555",
+      "before_sale_text": "£3,781.52"
+     }
+    ],
+    "gallery": null,
+    "on_sale": true,
+    "depth_cm": 28,
+    "firmness": "Medium Firm",
+    "image_alt": null,
+    "image_url": "https://cdn.mattressonline.co.uk/content/products/full/hypnos-witney-lifestyle-angle-semidressed.jpg",
+    "best_price": 2555,
+    "saving_text": "Save £1,226.52",
+    "trial_nights": 100,
+    "variant_slug": "hypnos-witney-latex-supreme-mattress-uk-emperor",
+    "mattress_type": "Hybrid",
+    "brand_logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/68b943ffb4ba3d24854d5303_hypnos-organic-4.webp",
+    "retailer_count": 1,
+    "direct_price_text": null
+   },
+   {
+    "name": "Hypnos Honley Extra Firm Mattress",
+    "size": "Emperor",
+    "slug": "hypnos-honley-extra-firm-mattress",
+    "brand": "Hypnos",
+    "offers": [
+     {
+      "best": true,
+      "direct": false,
+      "retailer": "Mattress Online",
+      "price_text": "£2,519",
+      "before_sale_text": "£3,572.45"
+     }
+    ],
+    "gallery": null,
+    "on_sale": true,
+    "depth_cm": 30,
+    "firmness": "Extra Firm",
+    "image_alt": null,
+    "image_url": "https://cdn.mattressonline.co.uk/content/products/full/hypnos-honley-lfiestyle-semidressed.webp",
+    "best_price": 2519,
+    "saving_text": "Save £1,053.45",
+    "trial_nights": 100,
+    "variant_slug": "hypnos-honley-extra-firm-mattress-uk-emperor",
+    "mattress_type": "Pocket Spring",
+    "brand_logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/68b943ffb4ba3d24854d5303_hypnos-organic-4.webp",
+    "retailer_count": 1,
+    "direct_price_text": null
+   },
+   {
+    "name": "Flaxby Natural Woolcroft Loft 4500 Pillow Top Mattress",
+    "size": "Emperor",
+    "slug": "flaxby-natural-woolcroft-loft-4500-pillow-top-mattress",
+    "brand": "Flaxby",
+    "offers": [
+     {
+      "best": true,
+      "direct": false,
+      "retailer": "Dreams",
+      "price_text": "£2,499",
+      "before_sale_text": null
+     }
+    ],
+    "gallery": null,
+    "on_sale": false,
+    "depth_cm": null,
+    "firmness": null,
+    "image_alt": null,
+    "image_url": "https://img.dreams.co.uk/i/dreams/135-01832_cut-out_01_flaxby-woolcroft-pillowtop?.jpg",
+    "best_price": 2499,
+    "saving_text": null,
+    "trial_nights": null,
+    "variant_slug": "flaxby-natural-woolcroft-loft-4500-pillow-top-mattress-uk-emperor",
+    "mattress_type": "Natural Mattress",
+    "brand_logo_url": null,
+    "retailer_count": 1,
+    "direct_price_text": null
+   }
+  ]
+ }
+]

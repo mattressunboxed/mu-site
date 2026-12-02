@@ -1,0 +1,344 @@
+[
+ {
+  "id": "f9812aaa-6f9f-4ee7-b525-f6b70aec5417",
+  "slug": "silentnight-ultragel-cooltouch-3000-soft-mattress-uk-single",
+  "name": "Silentnight UltraGel CoolTouch 3000 Soft Single Mattress",
+  "canonical_url": null,
+  "content_tier": "unique",
+  "image_url": "https://www.silentnight.co.uk/media/catalog/product/3/0/3000_gel_cooltouch_front_on_co.jpg",
+  "key_benefits": "<ul><li><strong>Leaves floor space free:</strong> At 3ft x 6ft 3in, the UK single leaves space for a wardrobe, desk and toy storage in a compact bedroom, and we suggest a room of at least 2.1m x 2.8m.</li><li><strong>Two beds in one spare room:</strong> Two UK singles can sit side by side with a walkway between them, which suits siblings sharing a room or a guest room that sleeps two friends apart.</li><li><strong>A cool surface for warm sleepers:</strong> The SensICE fabric feels cool when a teenager or guest first gets in, which helps because a soft pillowtop lets you sink further into warmer layers.</li><li><strong>Cushioned feel for side sleepers:</strong> The plush pillowtop over 2,000 Mirapocket springs and 1,000 mini springs gives a sink-in softness that lighter side sleepers, including many older children, tend to find comfortable.</li><li><strong>A sensible upgrade for a student room:</strong> If a first flat or student room comes with a single frame but no decent mattress, the UK single slots straight in and feels far plusher than a basic foam one.</li></ul>",
+  "who_for": "<p>You sleep alone and like a soft, cushioned bed that feels cool when you get in, or you're furnishing a child's or teenager's room where the bed has to share space with a desk and storage. It also suits a spare room that doubles as an office, where a narrow bed keeps the rest of the floor usable.</p>",
+  "who_not": "<p>You share the bed, or you're tall and want extra length. We'd recommend the UK king instead: it gives 75cm each for two sharing, and we suggest at least 2.7m x 2.9m for the UK king.</p>",
+  "updated_at": "2026-10-24T10:31:10.968669+00:00",
+  "model": {
+   "id": "1037c3b1-f22e-4540-ab1b-d0c1a951ad35",
+   "name": "Silentnight UltraGel CoolTouch 3000 Soft Mattress",
+   "slug": "silentnight-ultragel-cooltouch-3000-soft-mattress",
+   "mu_score": null,
+   "image_alt": null,
+   "image_url": "https://www.silentnight.co.uk/media/catalog/product/3/0/3000_gel_cooltouch_front_on_co.jpg",
+   "hero_intro": "The Silentnight UltraGel CoolTouch 3000 is a soft hybrid mattress built around 3,000 springs in total, 2,000 Mirapocket springs plus 1,000 mini springs, topped with a gel infused comfort layer and a cool-to-touch SensICE surface.",
+   "short_name": "Silentnight UltraGel CoolTouch 3000 Soft",
+   "trial_nights": 60,
+   "guarantee_years": 5,
+   "hero_highlights": "<ul><li>Soft feel without the trapped heat</li><li>Minimises partner disturbance</li><li>60-night trial &amp; 5-year guarantee</li></ul>"
+  },
+  "brand": {
+   "name": "Silentnight",
+   "slug": "silentnight",
+   "logo_alt": "Silentnight logo",
+   "logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/609ea185ff409fa0c29599f8_silentnight-logo.jpg"
+  },
+  "mattress_type": {
+   "name": "Hybrid",
+   "slug": "hybrid"
+  },
+  "firmness": {
+   "name": "Soft",
+   "slug": "soft",
+   "order": 2
+  },
+  "size": {
+   "name": "UK Single",
+   "slug": "uk-single",
+   "min_room": "2.1m x 2.8m",
+   "width_cm": 90,
+   "length_cm": 190,
+   "who_suits": "Children and single adults; the standard UK one-person size.",
+   "dimensions": "3ft x 6ft 3in",
+   "short_name": "Single"
+  },
+  "is_available": true,
+  "best_price": 578,
+  "best_price_text": "£578",
+  "best_price_before_sale_text": "£879",
+  "best_price_saving_text": "Save £301",
+  "best_price_on_sale": true,
+  "retailer_count": 3,
+  "price_band_label": "£401-£600",
+  "buy_url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL3BjbGljay5waHA_cD00MTYxNjQ2MDkwMSZhPTgwNzgzOSZtPTE4Njc",
+  "best_retailer_name": "Mattress Online",
+  "best_retailer_slug": "mattress-online",
+  "best_retailer_logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/60057f813c9a4b3bcd48caa1_mattress-online-400x400.png",
+  "direct_url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL3BjbGljay5waHA_cD00MzIwMzk3MTgzOCZhPTgwNzgzOSZtPTIxMjU5",
+  "direct_price_text": "£789",
+  "last_price_label": null,
+  "schema_price": 578,
+  "schema_high_price": 789,
+  "schema_offer_count": 3,
+  "schema_availability": "https://schema.org/InStock",
+  "prices_checked_label": "2 December 2026",
+  "prices": [
+   {
+    "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL3BjbGljay5waHA_cD00MTYxNjQ2MDkwMSZhPTgwNzgzOSZtPTE4Njc",
+    "best": true,
+    "price": 578,
+    "direct": false,
+    "logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/60057f813c9a4b3bcd48caa1_mattress-online-400x400.png",
+    "retailer": "Mattress Online",
+    "price_text": "£578",
+    "saving_text": "Save £301",
+    "retailer_slug": "mattress-online",
+    "before_sale_text": "£879",
+    "direct_link_only": false
+   },
+   {
+    "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL3BjbGljay5waHA_cD00MTUwMDkyNzQ5OSZhPTgwNzgzOSZtPTI2NzEx",
+    "best": false,
+    "price": 703.04,
+    "direct": false,
+    "logo_url": null,
+    "retailer": "Archers Sleepcentre",
+    "price_text": "£703.04",
+    "saving_text": null,
+    "retailer_slug": "archers-sleepcentre",
+    "before_sale_text": null,
+    "direct_link_only": false
+   },
+   {
+    "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL3BjbGljay5waHA_cD00MzIwMzk3MTgzOCZhPTgwNzgzOSZtPTIxMjU5",
+    "best": false,
+    "price": 789,
+    "direct": true,
+    "logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/609ea185ff409fa0c29599f8_silentnight-logo.jpg",
+    "retailer": "Silentnight",
+    "price_text": "£789",
+    "saving_text": null,
+    "retailer_slug": "silentnight",
+    "before_sale_text": null,
+    "direct_link_only": false
+   }
+  ],
+  "sizes": [
+   {
+    "size": "Single",
+    "slug": "silentnight-ultragel-cooltouch-3000-soft-mattress-uk-single",
+    "current": true,
+    "on_sale": true,
+    "size_name": "UK Single",
+    "dimensions": "3ft x 6ft 3in",
+    "price_text": "£578",
+    "is_available": true,
+    "before_sale_text": "£879",
+    "last_price_label": null
+   },
+   {
+    "size": "Small Double",
+    "slug": "silentnight-ultragel-cooltouch-3000-soft-mattress-uk-small-double",
+    "current": false,
+    "on_sale": true,
+    "size_name": "UK Small Double",
+    "dimensions": "4ft x 6ft 3in",
+    "price_text": "£748",
+    "is_available": true,
+    "before_sale_text": "£1,149",
+    "last_price_label": null
+   },
+   {
+    "size": "Double",
+    "slug": "silentnight-ultragel-cooltouch-3000-soft-mattress-uk-double",
+    "current": false,
+    "on_sale": false,
+    "size_name": "UK Double",
+    "dimensions": "4ft 6in x 6ft 3in",
+    "price_text": "£921.60",
+    "is_available": true,
+    "before_sale_text": null,
+    "last_price_label": null
+   },
+   {
+    "size": "King Size",
+    "slug": "silentnight-ultragel-cooltouch-3000-soft-mattress-uk-king",
+    "current": false,
+    "on_sale": true,
+    "size_name": "UK King",
+    "dimensions": "5ft x 6ft 6in",
+    "price_text": "£1,024",
+    "is_available": true,
+    "before_sale_text": "£1,389",
+    "last_price_label": null
+   },
+   {
+    "size": "Super King",
+    "slug": "silentnight-ultragel-cooltouch-3000-soft-mattress-uk-super-king",
+    "current": false,
+    "on_sale": true,
+    "size_name": "UK Super King",
+    "dimensions": "6ft x 6ft 6in",
+    "price_text": "£1,227",
+    "is_available": true,
+    "before_sale_text": "£1,679",
+    "last_price_label": null
+   }
+  ],
+  "faqs": [
+   {
+    "a": "It will fit the 90 x 190cm base of a standard UK single frame, but depth is the catch. At 37cm, it's a lot taller than most bunk mattresses, and raised frames usually set a maximum depth so the safety rail stays high enough. Check the frame maker's limit before buying, and choose a lower-profile mattress if the UltraGel exceeds it.",
+    "q": "Will the UltraGel CoolTouch 3000 single fit a bunk bed or mid sleeper?"
+   },
+   {
+    "a": "For a teenager on a standard-height bed it can suit well, particularly one who sleeps on their side or runs warm, since the SensICE surface feels cool on contact. It's a soft mattress, so a child who sleeps mainly on their front may be better on something firmer. For younger children in raised beds, the 37cm depth is the main thing to check.",
+    "q": "Is the Silentnight UltraGel CoolTouch 3000 single good for a child or teenager?"
+   },
+   {
+    "a": "We suggest allowing at least 2.1m x 2.8m of floor space for a UK single. That gives room to walk around the bed and open drawers. If you're fitting two singles for siblings or guests, plan for a clear walkway between them as well.",
+    "q": "What size room do I need for a Silentnight UltraGel CoolTouch 3000 single?"
+   },
+   {
+    "a": "For one adult of average height, the UK single's 90 x 190cm (3ft x 6ft 3in) is workable, and plenty of solo adults sleep well on it. If you're tall, bear in mind that the UK king is 10cm longer. If you like to spread out, the UK small double is 30cm wider and the same length.",
+    "q": "Is a UK single UltraGel CoolTouch 3000 big enough for an adult?"
+   },
+   {
+    "a": "Yes, if your guests tend to prefer a soft bed. The pillowtop gives an immediately cushioned feel that most visitors find welcoming. Two UK singles also let you host friends who won't share a bed. Guests who need a firm surface for back or front sleeping may find it a little too soft.",
+    "q": "Is the UltraGel CoolTouch 3000 single a good choice for a guest room?"
+   }
+  ],
+  "previous_models": [],
+  "model_details": {
+   "gallery": [],
+   "depth_cm": 37,
+   "layers_count": 5,
+   "constructions": [
+    "Foam",
+    "Gel",
+    "Hybrid",
+    "Memory Foam",
+    "Pocket Spring"
+   ],
+   "firmness_text": "Soft",
+   "layer_details": "<p><strong>Cool-to-touch sleep surface</strong><br>The SensICE fabric gives an instant cooling effect against your skin, drawing heat away from your body. In practice, that means the bed feels cool when you climb in rather than warming up straight away.</p><p><strong>Gel infused comfort layer</strong><br>A responsive gel infused layer that adapts as you move and bounces back. You get cushioning without the slow, stuck-in feeling some soft foams can have.</p><p><strong>Extremely breathable foam</strong><br>Silentnight states this foam is 5X more breathable than memory foam, working alongside the gel layer. Air moves through it more freely, which helps stop heat gathering under you overnight.</p><p><strong>Plush pillowtop</strong><br>A boxtop layer that adds a soft, soothing top surface. It's a big part of why this mattress feels so cushioned on first contact.</p><p><strong>Spring support system</strong><br>2,000 Mirapocket springs combine with 1,000 mini springs for pressure relief and undisturbed sleep. Each spring moves on its own, so you feel supported where you need it and less of your partner's movement.</p><p><em>Layer details from silentnight.co.uk product page, September 2026.</em></p>",
+   "short_summary": "At 37cm deep with a plush pillowtop, the Silentnight UltraGel CoolTouch 3000 feels noticeably cushioned from the moment you lie down, which suits side sleepers and anyone who likes to sink in a little. It comes in five UK sizes, and Silentnight backs it with a 60-night trial and a 5 year guarantee. If you sleep warm but want a genuinely soft feel, this is one of the more sensible pairings around."
+  },
+  "similar": [
+   {
+    "name": "Tempur Ease 20cm Mattress",
+    "size": "Single",
+    "slug": "tempur-ease-20cm-mattress",
+    "brand": "Tempur",
+    "offers": [
+     {
+      "best": true,
+      "direct": false,
+      "retailer": "Bensons For Beds",
+      "price_text": "£578.99",
+      "before_sale_text": null
+     },
+     {
+      "best": false,
+      "direct": false,
+      "retailer": "Mattress Online",
+      "price_text": "£648",
+      "before_sale_text": "£899"
+     }
+    ],
+    "gallery": [
+     "https://images.mattressunboxed.co.uk/mattresses/tempur/f8ec4de68f2335da4c95-800.webp",
+     "https://images.mattressunboxed.co.uk/mattresses/tempur/e5de0ced7ee4eb86c26e-800.webp",
+     "https://images.mattressunboxed.co.uk/mattresses/tempur/b1bc7a8a70e1b86cbb1f-800.webp",
+     "https://images.mattressunboxed.co.uk/mattresses/tempur/824fa886b266dca71f7f-800.webp",
+     "https://images.mattressunboxed.co.uk/mattresses/tempur/7f15c0a61fe2b28a8d60-800.webp"
+    ],
+    "on_sale": false,
+    "depth_cm": 20,
+    "firmness": "Medium Firm",
+    "image_alt": null,
+    "image_url": "https://images.mattressunboxed.co.uk/mattresses/tempur/f8ec4de68f2335da4c95.webp",
+    "best_price": 578.99,
+    "saving_text": null,
+    "trial_nights": 100,
+    "variant_slug": "tempur-ease-20cm-mattress-uk-single",
+    "mattress_type": "Memory Foam",
+    "brand_logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff709cc991bba47fb5c25c0_tempur-400x400.jpg",
+    "retailer_count": 2,
+    "direct_price_text": null
+   },
+   {
+    "name": "Sealy Waltham Mattress",
+    "size": "Single",
+    "slug": "sealy-waltham-mattress",
+    "brand": "Sealy",
+    "offers": [
+     {
+      "best": true,
+      "direct": false,
+      "retailer": "Furniture Village",
+      "price_text": "£579",
+      "before_sale_text": null
+     }
+    ],
+    "gallery": null,
+    "on_sale": false,
+    "depth_cm": 29,
+    "firmness": "Medium",
+    "image_alt": null,
+    "image_url": "https://media.furniturevillage.co.uk/i/fv/PRODZFRSP000000000052697_waltham_mattress_3ft?$large$",
+    "best_price": 579,
+    "saving_text": null,
+    "trial_nights": null,
+    "variant_slug": "sealy-waltham-mattress-uk-single",
+    "mattress_type": "Latex",
+    "brand_logo_url": null,
+    "retailer_count": 1,
+    "direct_price_text": null
+   },
+   {
+    "name": "Silentnight British Wool 1600 Mattress",
+    "size": "Single",
+    "slug": "silentnight-british-wool-1600-mattress",
+    "brand": "Silentnight",
+    "offers": [
+     {
+      "best": true,
+      "direct": true,
+      "retailer": "Silentnight",
+      "price_text": "£579",
+      "before_sale_text": null
+     }
+    ],
+    "gallery": null,
+    "on_sale": false,
+    "depth_cm": 29,
+    "firmness": "Medium",
+    "image_alt": null,
+    "image_url": "https://cdn.mattressonline.co.uk/content/products/full/british-wool-1600-lifestyle-semi-dressed-side-angle.jpg",
+    "best_price": 579,
+    "saving_text": null,
+    "trial_nights": 60,
+    "variant_slug": "silentnight-british-wool-1600-mattress-uk-single",
+    "mattress_type": "Pocket Spring",
+    "brand_logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/609ea185ff409fa0c29599f8_silentnight-logo.jpg",
+    "retailer_count": 1,
+    "direct_price_text": null
+   },
+   {
+    "name": "Sleepeezee Serene 2000 Mattress",
+    "size": "Single",
+    "slug": "sleepeezee-serene-2000-mattress",
+    "brand": "Sleepeezee",
+    "offers": [
+     {
+      "best": true,
+      "direct": false,
+      "retailer": "Mattress Man",
+      "price_text": "£579",
+      "before_sale_text": null
+     }
+    ],
+    "gallery": null,
+    "on_sale": false,
+    "depth_cm": null,
+    "firmness": null,
+    "image_alt": null,
+    "image_url": "https://www.mattressman.co.uk/images/productimages/root/serene-2000-4b113161.png",
+    "best_price": 579,
+    "saving_text": null,
+    "trial_nights": 60,
+    "variant_slug": "sleepeezee-serene-2000-mattress-uk-single",
+    "mattress_type": "Pocket Spring",
+    "brand_logo_url": null,
+    "retailer_count": 1,
+    "direct_price_text": null
+   }
+  ]
+ }
+]

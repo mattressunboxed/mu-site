@@ -1,0 +1,483 @@
+[
+ {
+  "id": "93dde5c5-16fd-4187-ab3f-6b54092189ac",
+  "slug": "tempur-pro-plus-smartcool-soft-mattress-uk-king",
+  "name": "Tempur Pro Plus SmartCool Soft King Size Mattress",
+  "canonical_url": null,
+  "content_tier": "unique",
+  "image_url": "https://images.mattressunboxed.co.uk/mattresses/tempur/1183b4af6c02ece4af33.webp",
+  "key_benefits": "<ul><li><strong>Real personal space for two:</strong> At 75cm each for two people sharing, you can both sink into the foam without settling into each other's dip.</li><li><strong>Less partner disturbance:</strong> Slow-response TEMPUR Advanced Material absorbs movement, so an early riser slipping out at 6am is far less likely to wake the other side.</li><li><strong>Length for taller sleepers:</strong> The UK king is 10cm longer than the UK double at 200cm, which keeps feet on the mattress if either of you is nearing 6ft.</li><li><strong>Pressure relief across the full width:</strong> The soft foam cradles hips and shoulders wherever you settle, useful when pregnancy or recovery has you shifting position through the night.</li><li><strong>A washable cover at this scale:</strong> The QuickRefresh cover unzips all the way round, which means you can strip a king-sized mattress for a 60°C wash without a wrestling match.</li></ul>",
+  "who_for": "<p>You share the bed every night and a double has started to feel cramped, especially with a soft, contouring mattress where you sink in rather than lie on top. It also fits if one of you gets up hours before the other, since the extra width and slow-moving foam keep disturbance low, or if either partner is tall enough to appreciate the 200cm length.</p>",
+  "who_not": "<p>Your bedroom can't offer the 2.7m x 2.9m we suggest as a minimum for a UK king. In that case we'd recommend the UK double instead: you keep the same soft Tempur feel in a footprint that leaves room to move around the bed.</p>",
+  "updated_at": "2026-12-01T20:31:08.842026+00:00",
+  "model": {
+   "id": "a04c89a8-346e-452b-88ea-416ef491befc",
+   "name": "Tempur Pro Plus SmartCool Soft Mattress",
+   "slug": "tempur-pro-plus-smartcool-soft-mattress",
+   "mu_score": null,
+   "image_alt": null,
+   "image_url": "https://images.mattressunboxed.co.uk/mattresses/tempur/1183b4af6c02ece4af33.webp",
+   "hero_intro": "The Tempur Pro Plus SmartCool Soft is a 25cm deep all-foam mattress built around TEMPUR Advanced Material, a slow-response foam designed to mould closely to your body, which means pressure points like hips and shoulders feel cradled rather than pushed against.",
+   "short_name": "Tempur Pro Plus SmartCool Soft",
+   "trial_nights": 60,
+   "guarantee_years": 20,
+   "hero_highlights": "<ul><li>Gradual, contouring pressure relief</li><li>Soft feel suits side sleepers</li><li>Removable cover washes at 60°C</li></ul>"
+  },
+  "brand": {
+   "name": "Tempur",
+   "slug": "tempur",
+   "logo_alt": "Tempur logo",
+   "logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff709cc991bba47fb5c25c0_tempur-400x400.jpg"
+  },
+  "mattress_type": {
+   "name": "Memory Foam",
+   "slug": "memory-foam"
+  },
+  "firmness": {
+   "name": "Soft",
+   "slug": "soft",
+   "order": 2
+  },
+  "size": {
+   "name": "UK King",
+   "slug": "uk-king",
+   "min_room": "2.7m x 2.9m",
+   "width_cm": 150,
+   "length_cm": 200,
+   "who_suits": "Couples wanting more personal space than a Double, plus extra length for taller sleepers.",
+   "dimensions": "5ft x 6ft 6in",
+   "short_name": "King Size"
+  },
+  "is_available": true,
+  "best_price": 2199,
+  "best_price_text": "£2,199",
+  "best_price_before_sale_text": null,
+  "best_price_saving_text": null,
+  "best_price_on_sale": false,
+  "retailer_count": 2,
+  "price_band_label": "£1001-£1500",
+  "buy_url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly9wZHQudHJhZGVkb3VibGVyLmNvbS9jbGljaz9hKDMxOTY5MzApcCgzNDY0MjkpcHJvZHVjdCg1MjAxOC1QUFMtNTA2Nk1BVC0wMDEpdHRpZCgxOSl1cmwoaHR0cHMlM0ElMkYlMkZ3d3cuZnVybml0dXJldmlsbGFnZS5jby51ayUyRnByby1wbHVzLXNtYXJ0Y29vbC1zb2Z0LW1hdHRyZXNzJTJGUFBTLTUwNjZNQVQtMDAxLmh0bWwp",
+  "best_retailer_name": "Furniture Village",
+  "best_retailer_slug": "furniture-village",
+  "best_retailer_logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff715c249b03e6a07b07088_furniture-village-400x400.jpeg",
+  "direct_url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL3BjbGljay5waHA_cD00MjY5MDcwMjcwMiZhPTgwNzgzOSZtPTUwNzM3",
+  "direct_price_text": "£2,999",
+  "last_price_label": null,
+  "schema_price": 2199,
+  "schema_high_price": 2999,
+  "schema_offer_count": 2,
+  "schema_availability": "https://schema.org/InStock",
+  "prices_checked_label": "2 December 2026",
+  "prices": [
+   {
+    "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly9wZHQudHJhZGVkb3VibGVyLmNvbS9jbGljaz9hKDMxOTY5MzApcCgzNDY0MjkpcHJvZHVjdCg1MjAxOC1QUFMtNTA2Nk1BVC0wMDEpdHRpZCgxOSl1cmwoaHR0cHMlM0ElMkYlMkZ3d3cuZnVybml0dXJldmlsbGFnZS5jby51ayUyRnByby1wbHVzLXNtYXJ0Y29vbC1zb2Z0LW1hdHRyZXNzJTJGUFBTLTUwNjZNQVQtMDAxLmh0bWwp",
+    "best": true,
+    "price": 2199,
+    "direct": false,
+    "logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff715c249b03e6a07b07088_furniture-village-400x400.jpeg",
+    "retailer": "Furniture Village",
+    "price_text": "£2,199",
+    "saving_text": null,
+    "retailer_slug": "furniture-village",
+    "before_sale_text": null,
+    "direct_link_only": false
+   },
+   {
+    "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL3BjbGljay5waHA_cD00MjY5MDcwMjcwMiZhPTgwNzgzOSZtPTUwNzM3",
+    "best": false,
+    "price": 2999,
+    "direct": true,
+    "logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff709cc991bba47fb5c25c0_tempur-400x400.jpg",
+    "retailer": "Tempur",
+    "price_text": "£2,999",
+    "saving_text": null,
+    "retailer_slug": "tempur",
+    "before_sale_text": null,
+    "direct_link_only": false
+   }
+  ],
+  "sizes": [
+   {
+    "size": "Single",
+    "slug": "tempur-pro-plus-smartcool-soft-mattress-uk-single",
+    "current": false,
+    "on_sale": false,
+    "size_name": "UK Single",
+    "dimensions": "3ft x 6ft 3in",
+    "price_text": "£1,399",
+    "is_available": true,
+    "before_sale_text": null,
+    "last_price_label": null
+   },
+   {
+    "size": "Small Double",
+    "slug": "tempur-pro-plus-smartcool-soft-mattress-uk-small-double",
+    "current": false,
+    "on_sale": false,
+    "size_name": "UK Small Double",
+    "dimensions": "4ft x 6ft 3in",
+    "price_text": "£1,699",
+    "is_available": true,
+    "before_sale_text": null,
+    "last_price_label": null
+   },
+   {
+    "size": "Double",
+    "slug": "tempur-pro-plus-smartcool-soft-mattress-uk-double",
+    "current": false,
+    "on_sale": false,
+    "size_name": "UK Double",
+    "dimensions": "4ft 6in x 6ft 3in",
+    "price_text": "£1,899",
+    "is_available": true,
+    "before_sale_text": null,
+    "last_price_label": null
+   },
+   {
+    "size": "King Size",
+    "slug": "tempur-pro-plus-smartcool-soft-mattress-uk-king",
+    "current": true,
+    "on_sale": false,
+    "size_name": "UK King",
+    "dimensions": "5ft x 6ft 6in",
+    "price_text": "£2,199",
+    "is_available": true,
+    "before_sale_text": null,
+    "last_price_label": null
+   },
+   {
+    "size": "Super King",
+    "slug": "tempur-pro-plus-smartcool-soft-mattress-uk-super-king",
+    "current": false,
+    "on_sale": false,
+    "size_name": "UK Super King",
+    "dimensions": "6ft x 6ft 6in",
+    "price_text": "£2,499",
+    "is_available": true,
+    "before_sale_text": null,
+    "last_price_label": null
+   },
+   {
+    "size": "Small Single",
+    "slug": "tempur-pro-plus-smartcool-soft-mattress-uk-small-single",
+    "current": false,
+    "on_sale": false,
+    "size_name": "UK Small Single",
+    "dimensions": "2ft 6in x 6ft 3in",
+    "price_text": "£1,299",
+    "is_available": true,
+    "before_sale_text": null,
+    "last_price_label": null
+   },
+   {
+    "size": "Long Small Single",
+    "slug": "tempur-pro-plus-smartcool-soft-mattress-uk-long-small-single",
+    "current": false,
+    "on_sale": false,
+    "size_name": "UK Long Small Single",
+    "dimensions": "2ft 6in x 6ft 6in",
+    "price_text": "£1,849",
+    "is_available": true,
+    "before_sale_text": null,
+    "last_price_label": null
+   },
+   {
+    "size": "Long Single",
+    "slug": "tempur-pro-plus-smartcool-soft-mattress-uk-long-single",
+    "current": false,
+    "on_sale": false,
+    "size_name": "UK Long Single",
+    "dimensions": "3ft x 6ft 6in",
+    "price_text": "£1,399",
+    "is_available": true,
+    "before_sale_text": null,
+    "last_price_label": null
+   },
+   {
+    "size": "Long Small Double",
+    "slug": "tempur-pro-plus-smartcool-soft-mattress-uk-long-small-double",
+    "current": false,
+    "on_sale": false,
+    "size_name": "UK Long Small Double",
+    "dimensions": "4ft x 6ft 6in",
+    "price_text": "£1,699",
+    "is_available": true,
+    "before_sale_text": null,
+    "last_price_label": null
+   },
+   {
+    "size": "Long Double",
+    "slug": "tempur-pro-plus-smartcool-soft-mattress-uk-long-double",
+    "current": false,
+    "on_sale": false,
+    "size_name": "UK Long Double",
+    "dimensions": "4ft 6in x 6ft 6in",
+    "price_text": "£1,899",
+    "is_available": true,
+    "before_sale_text": null,
+    "last_price_label": null
+   },
+   {
+    "size": "Emperor",
+    "slug": "tempur-pro-plus-smartcool-soft-mattress-uk-emperor",
+    "current": false,
+    "on_sale": false,
+    "size_name": "UK Emperor",
+    "dimensions": "6ft 6in x 6ft 6in",
+    "price_text": "£2,999",
+    "is_available": true,
+    "before_sale_text": null,
+    "last_price_label": null
+   },
+   {
+    "size": "EU Single",
+    "slug": "tempur-pro-plus-smartcool-soft-mattress-eu-single",
+    "current": false,
+    "on_sale": false,
+    "size_name": "EU Single",
+    "dimensions": "3ft x 6ft 6in",
+    "price_text": "£1,949",
+    "is_available": true,
+    "before_sale_text": null,
+    "last_price_label": null
+   },
+   {
+    "size": "EU King",
+    "slug": "tempur-pro-plus-smartcool-soft-mattress-eu-king",
+    "current": false,
+    "on_sale": false,
+    "size_name": "EU King",
+    "dimensions": "5ft 3in x 6ft 6in",
+    "price_text": "£2,399",
+    "is_available": true,
+    "before_sale_text": null,
+    "last_price_label": null
+   }
+  ],
+  "faqs": [
+   {
+    "a": "Yes, and arguably more so than firmer mattresses in this size. Soft, slow-response foam means you sink in, so the 75cm each for two people sharing stops you feeling crowded into one another's space. The foam also absorbs movement well, so a restless or early-rising partner disturbs you less than on a springier bed.",
+    "q": "Is the Tempur Pro Plus SmartCool in a UK king good for couples?"
+   },
+   {
+    "a": "At 200cm, the UK king is 10cm longer than the UK double, and that difference is often the whole point of the upgrade for taller sleepers. On a soft foam mattress your heels would otherwise hang past the edge and lose support, so the extra length is felt rather than theoretical.",
+    "q": "Is a UK king Tempur long enough for someone over 6ft?"
+   },
+   {
+    "a": "We suggest at least 2.7m x 2.9m, with around 3.2m x 3.2m feeling comfortable once wardrobes and bedside tables are in. New build master bedrooms can be tighter than they first appear, so measure with your existing furniture in place before committing to the 150 x 200cm footprint.",
+    "q": "What room size do I need for the Tempur Pro Plus SmartCool UK king?"
+   },
+   {
+    "a": "If you share nightly, the UK king is 15cm wider than the UK double, and on a soft mattress that gap is felt every night because you settle into the foam rather than lying on top. Size down only if the room genuinely can't take it; the mattress itself is identical in feel and construction.",
+    "q": "Should I pick the UK king or size down to the UK double?"
+   },
+   {
+    "a": "Tempur prices vary between retailers, and larger sizes like the UK king are where the differences tend to widen. The prices shown on this page are updated as retailers change them, so compare the retailers listed here rather than assuming the brand's own site is cheapest.",
+    "q": "Where can I find the best price on this mattress in a UK king?"
+   }
+  ],
+  "previous_models": [
+   {
+    "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL3BjbGljay5waHA_cD00MjYxMDE5MDQzNSZhPTgwNzgzOSZtPTUwNzM3",
+    "label": "Ex-display",
+    "retailer": "Tempur",
+    "price_text": "£1,939",
+    "saving_text": "Save £260",
+    "retailer_slug": "tempur",
+    "before_sale_text": null
+   }
+  ],
+  "model_details": {
+   "gallery": [
+    {
+     "url": "https://images.mattressunboxed.co.uk/mattresses/tempur/1183b4af6c02ece4af33.webp",
+     "width": 1600,
+     "height": 1184,
+     "url_small": "https://images.mattressunboxed.co.uk/mattresses/tempur/1183b4af6c02ece4af33-800.webp"
+    },
+    {
+     "url": "https://images.mattressunboxed.co.uk/mattresses/tempur/11e00e9a3006f35deee4.webp",
+     "width": 1600,
+     "height": 1182,
+     "url_small": "https://images.mattressunboxed.co.uk/mattresses/tempur/11e00e9a3006f35deee4-800.webp"
+    },
+    {
+     "url": "https://images.mattressunboxed.co.uk/mattresses/tempur/6876217763bca449ec68.webp",
+     "width": 1600,
+     "height": 1184,
+     "url_small": "https://images.mattressunboxed.co.uk/mattresses/tempur/6876217763bca449ec68-800.webp"
+    },
+    {
+     "url": "https://images.mattressunboxed.co.uk/mattresses/tempur/d9a0422cd06f196863b7.webp",
+     "width": 1600,
+     "height": 1184,
+     "url_small": "https://images.mattressunboxed.co.uk/mattresses/tempur/d9a0422cd06f196863b7-800.webp"
+    },
+    {
+     "url": "https://images.mattressunboxed.co.uk/mattresses/tempur/755f9073ddfa5bb6d03e.webp",
+     "width": 1600,
+     "height": 1184,
+     "url_small": "https://images.mattressunboxed.co.uk/mattresses/tempur/755f9073ddfa5bb6d03e-800.webp"
+    },
+    {
+     "url": "https://images.mattressunboxed.co.uk/mattresses/tempur/3ad4bfe417afdc3f12dc.webp",
+     "width": 1600,
+     "height": 1184,
+     "url_small": "https://images.mattressunboxed.co.uk/mattresses/tempur/3ad4bfe417afdc3f12dc-800.webp"
+    }
+   ],
+   "depth_cm": 25,
+   "layers_count": 2,
+   "constructions": [
+    "Foam"
+   ],
+   "firmness_text": "Soft",
+   "layer_details": "<p><strong>QuickRefresh™ cover</strong><br>A cover with SmartCool™ technology that unzips all the way round, which means you can remove it without wrestling the mattress. It washes at 60°C, hot enough to deal with dust mites and allergens.</p><p><strong>TEMPUR® Advanced Material</strong><br>A generous layer of Tempur's slow-response foam, which the brand describes as its best pressure relief yet. It moulds to your shape as it warms, easing weight away from hips and shoulders.</p><p><em>Layer details from furniturevillage.co.uk product page, September 2026.</em></p>",
+   "short_summary": "The Tempur Pro Plus SmartCool Soft has a soft feel, so it suits sleepers who like sinking in rather than resting on top. One thing to know: the foam is temperature-sensitive, so it feels firmer at first and softens to its stated feel with use. It comes in a wide range of sizes, from small single up to Emperor, including several EU sizes."
+  },
+  "similar": [
+   {
+    "name": "Dream Team Gold Helmsdale Ortho Combination Mattress",
+    "size": "King Size",
+    "slug": "dream-team-gold-helmsdale-ortho-combination-mattress",
+    "brand": "Dream Team",
+    "offers": [
+     {
+      "best": true,
+      "direct": false,
+      "retailer": "Dreams",
+      "price_text": "£2,199",
+      "before_sale_text": null
+     }
+    ],
+    "gallery": null,
+    "on_sale": false,
+    "depth_cm": 34,
+    "firmness": "Firm",
+    "image_alt": "Image of Dream Team Gold Helmsdale Ortho Combination Mattress",
+    "image_url": "https://img.dreams.co.uk/i/dreams/131-01100_lead-image_01_helmsdale-mattress?.jpg",
+    "best_price": 2199,
+    "saving_text": null,
+    "trial_nights": 100,
+    "variant_slug": "dream-team-gold-helmsdale-ortho-combination-mattress-uk-king",
+    "mattress_type": "Pocket Spring",
+    "brand_logo_url": null,
+    "retailer_count": 1,
+    "direct_price_text": null
+   },
+   {
+    "name": "Flaxby Natural Mohair Crest Pillow Top 6750 Pocket Sprung Mattress",
+    "size": "King Size",
+    "slug": "flaxby-natural-mohair-crest-pillow-top-6750-pocket-sprung-mattress",
+    "brand": "Flaxby",
+    "offers": [
+     {
+      "best": true,
+      "direct": false,
+      "retailer": "Dreams",
+      "price_text": "£2,199",
+      "before_sale_text": null
+     }
+    ],
+    "gallery": null,
+    "on_sale": false,
+    "depth_cm": null,
+    "firmness": null,
+    "image_alt": null,
+    "image_url": "https://img.dreams.co.uk/i/dreams/135-01844_cut-out_01_flaxby-mohaircrest?.jpg",
+    "best_price": 2199,
+    "saving_text": null,
+    "trial_nights": null,
+    "variant_slug": "flaxby-natural-mohair-crest-pillow-top-6750-pocket-sprung-mattress-uk-king",
+    "mattress_type": "Pocket Spring",
+    "brand_logo_url": null,
+    "retailer_count": 1,
+    "direct_price_text": null
+   },
+   {
+    "name": "Tempur Pro Plus SmartCool Firm Mattress",
+    "size": "King Size",
+    "slug": "tempur-pro-plus-smartcool-firm-mattress",
+    "brand": "Tempur",
+    "offers": [
+     {
+      "best": true,
+      "direct": false,
+      "retailer": "Furniture Village",
+      "price_text": "£2,199",
+      "before_sale_text": null
+     },
+     {
+      "best": false,
+      "direct": true,
+      "retailer": "Tempur",
+      "price_text": "£2,999",
+      "before_sale_text": null
+     }
+    ],
+    "gallery": [
+     "https://images.mattressunboxed.co.uk/mattresses/tempur/41f75f6571095a495d41-800.webp",
+     "https://images.mattressunboxed.co.uk/mattresses/tempur/fc8133d7111cbca32455-800.webp",
+     "https://images.mattressunboxed.co.uk/mattresses/tempur/6876217763bca449ec68-800.webp",
+     "https://images.mattressunboxed.co.uk/mattresses/tempur/d9a0422cd06f196863b7-800.webp",
+     "https://images.mattressunboxed.co.uk/mattresses/tempur/755f9073ddfa5bb6d03e-800.webp"
+    ],
+    "on_sale": false,
+    "depth_cm": 25,
+    "firmness": "Firm",
+    "image_alt": null,
+    "image_url": "https://images.mattressunboxed.co.uk/mattresses/tempur/41f75f6571095a495d41.webp",
+    "best_price": 2199,
+    "saving_text": null,
+    "trial_nights": 60,
+    "variant_slug": "tempur-pro-plus-smartcool-firm-mattress-uk-king",
+    "mattress_type": "Memory Foam",
+    "brand_logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff709cc991bba47fb5c25c0_tempur-400x400.jpg",
+    "retailer_count": 2,
+    "direct_price_text": "£2,999"
+   },
+   {
+    "name": "Tempur Pro Plus SmartCool Medium Firm Mattress",
+    "size": "King Size",
+    "slug": "tempur-pro-plus-smartcool-medium-firm-mattress",
+    "brand": "Tempur",
+    "offers": [
+     {
+      "best": true,
+      "direct": false,
+      "retailer": "Furniture Village",
+      "price_text": "£2,199",
+      "before_sale_text": null
+     },
+     {
+      "best": false,
+      "direct": true,
+      "retailer": "Tempur",
+      "price_text": "£2,999",
+      "before_sale_text": null
+     }
+    ],
+    "gallery": [
+     "https://images.mattressunboxed.co.uk/mattresses/tempur/388e72fdfcdfc5a878c1-800.webp",
+     "https://images.mattressunboxed.co.uk/mattresses/tempur/dfc816a3b6123eee3e84-800.webp",
+     "https://images.mattressunboxed.co.uk/mattresses/tempur/6876217763bca449ec68-800.webp",
+     "https://images.mattressunboxed.co.uk/mattresses/tempur/d9a0422cd06f196863b7-800.webp",
+     "https://images.mattressunboxed.co.uk/mattresses/tempur/755f9073ddfa5bb6d03e-800.webp"
+    ],
+    "on_sale": false,
+    "depth_cm": 25,
+    "firmness": "Medium Firm",
+    "image_alt": null,
+    "image_url": "https://images.mattressunboxed.co.uk/mattresses/tempur/388e72fdfcdfc5a878c1.webp",
+    "best_price": 2199,
+    "saving_text": null,
+    "trial_nights": 60,
+    "variant_slug": "tempur-pro-plus-smartcool-medium-firm-mattress-uk-king",
+    "mattress_type": "Memory Foam",
+    "brand_logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff709cc991bba47fb5c25c0_tempur-400x400.jpg",
+    "retailer_count": 2,
+    "direct_price_text": "£2,999"
+   }
+  ]
+ }
+]

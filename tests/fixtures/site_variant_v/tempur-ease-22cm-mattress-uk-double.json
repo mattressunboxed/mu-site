@@ -1,0 +1,467 @@
+[
+ {
+  "id": "0ca02f57-2df0-44e3-9413-b16a15c5e937",
+  "slug": "tempur-ease-22cm-mattress-uk-double",
+  "name": "Tempur Ease 22cm Double Mattress",
+  "canonical_url": null,
+  "content_tier": "unique",
+  "image_url": "https://images.mattressunboxed.co.uk/mattresses/tempur/c28c0b5d9f398c5c32e7.webp",
+  "key_benefits": "<ul><li><strong>A footprint most bedrooms can take:</strong> At 135 x 190cm, or 4ft 6in x 6ft 3in, it fits typical UK bedrooms; we suggest allowing at least 2.6m x 2.8m of floor space.</li><li><strong>Room for bedside tables on both sides:</strong> Being 15cm narrower than the UK king often makes the difference between two bedside tables fitting comfortably and one being squeezed out.</li><li><strong>Pressure relief where couples need it:</strong> The 3cm Adapt top layer and 9cm of memory foam cushion hips and shoulders, which matters when 67.5cm each keeps you both sleeping in one position range.</li><li><strong>Stable to the edge of a shared bed:</strong> The 10cm high density foam base stops the softer layers sinking too far, so the medium to firm feel holds up even with two different body weights aboard.</li><li><strong>Easy to dress on any budget:</strong> Standard double sheets and a 200 x 200cm duvet are stocked everywhere, which helps if you're kitting out a guest room or a first flat.</li></ul>",
+  "who_for": "<p>You're a couple who've always slept on a double and your room comfortably allows our suggested 2.6m x 2.8m minimum, you're furnishing a guest room that visiting pairs will use, or you sleep alone and want space to spread out, perhaps with a dog or cat claiming the corner by your feet.</p>",
+  "who_not": "<p>You share every night and one of you is a restless or broad-shouldered sleeper, because 67.5cm each is workable rather than generous. If your room allows it, we'd recommend the UK king instead: 15cm wider and 10cm longer.</p>",
+  "updated_at": "2026-12-01T20:31:08.842026+00:00",
+  "model": {
+   "id": "56fcf8fb-09df-4a16-bbc2-8705fdb1fd12",
+   "name": "Tempur Ease 22cm Mattress",
+   "slug": "tempur-ease-22cm-mattress",
+   "mu_score": null,
+   "image_alt": null,
+   "image_url": "https://images.mattressunboxed.co.uk/mattresses/tempur/c28c0b5d9f398c5c32e7.webp",
+   "hero_intro": "The Tempur Ease is a 22cm all-foam mattress built from three layers: a 3cm top of TEMPUR Adapt material, 9cm of memory foam and a 10cm high density foam base.",
+   "short_name": "Tempur Ease 22cm",
+   "trial_nights": 100,
+   "guarantee_years": 10,
+   "hero_highlights": "<ul><li>Eases pressure at hips &amp; shoulders</li><li>Stable base for heavier sleepers</li><li>Genuine Tempur Adapt top layer</li></ul>"
+  },
+  "brand": {
+   "name": "Tempur",
+   "slug": "tempur",
+   "logo_alt": "Tempur logo",
+   "logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff709cc991bba47fb5c25c0_tempur-400x400.jpg"
+  },
+  "mattress_type": {
+   "name": "Memory Foam",
+   "slug": "memory-foam"
+  },
+  "firmness": {
+   "name": "Medium Firm",
+   "slug": "medium-firm",
+   "order": 5
+  },
+  "size": {
+   "name": "UK Double",
+   "slug": "uk-double",
+   "min_room": "2.6m x 2.8m",
+   "width_cm": 135,
+   "length_cm": 190,
+   "who_suits": "Couples, or solo sleepers who like room to spread out; fits most UK bedrooms.",
+   "dimensions": "4ft 6in x 6ft 3in",
+   "short_name": "Double"
+  },
+  "is_available": true,
+  "best_price": 887.73,
+  "best_price_text": "£887.73",
+  "best_price_before_sale_text": null,
+  "best_price_saving_text": null,
+  "best_price_on_sale": false,
+  "retailer_count": 6,
+  "price_band_label": "£401-£600",
+  "buy_url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL3BjbGljay5waHA_cD00MjcyMTUxMjY0OSZhPTgwNzgzOSZtPTI2NzEx",
+  "best_retailer_name": "Archers Sleepcentre",
+  "best_retailer_slug": "archers-sleepcentre",
+  "best_retailer_logo_url": null,
+  "direct_url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL3BjbGljay5waHA_cD00MjIzNjYwMDA5NyZhPTgwNzgzOSZtPTUwNzM3",
+  "direct_price_text": "£1,299",
+  "last_price_label": null,
+  "schema_price": 887.73,
+  "schema_high_price": 1299,
+  "schema_offer_count": 6,
+  "schema_availability": "https://schema.org/InStock",
+  "prices_checked_label": "2 December 2026",
+  "prices": [
+   {
+    "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL3BjbGljay5waHA_cD00MjcyMTUxMjY0OSZhPTgwNzgzOSZtPTI2NzEx",
+    "best": true,
+    "price": 887.73,
+    "direct": false,
+    "logo_url": null,
+    "retailer": "Archers Sleepcentre",
+    "price_text": "£887.73",
+    "saving_text": null,
+    "retailer_slug": "archers-sleepcentre",
+    "before_sale_text": null,
+    "direct_link_only": false
+   },
+   {
+    "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL3BjbGljay5waHA_cD00MDkyMDA5NDk5MSZhPTgwNzgzOSZtPTEyOTg",
+    "best": false,
+    "price": 894.6,
+    "direct": false,
+    "logo_url": null,
+    "retailer": "Mattress Man",
+    "price_text": "£894.60",
+    "saving_text": null,
+    "retailer_slug": "mattress-man",
+    "before_sale_text": null,
+    "direct_link_only": false
+   },
+   {
+    "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL3BjbGljay5waHA_cD00NDUwODY0MjEwNSZhPTgwNzgzOSZtPTE4Njc",
+    "best": false,
+    "price": 998,
+    "direct": false,
+    "logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/60057f813c9a4b3bcd48caa1_mattress-online-400x400.png",
+    "retailer": "Mattress Online",
+    "price_text": "£998",
+    "saving_text": "Save £201",
+    "retailer_slug": "mattress-online",
+    "before_sale_text": "£1,199",
+    "direct_link_only": false
+   },
+   {
+    "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly9pb24uYmVuc29uc2ZvcmJlZHMuY28udWsvdC90P2E9MjEyNzA4ODAyNSZhcz0yMTA4Mzg3NTk1JnQ9MiZ0az0xJmN1cGFfc2t1PVM4NzA2MDAwMDMmZmlkPTMzMDImdXJsPWh0dHBzOi8vd3d3LmJlbnNvbnNmb3JiZWRzLmNvLnVrL3Byb2R1Y3RzL3RlbXB1ci1lYXNlLTIyY20tbWF0dHJlc3MvUzg3MDYwMDAwMy8",
+    "best": false,
+    "price": 998.99,
+    "direct": false,
+    "logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff704b71c767e991f6289a4_bensons-for-beds-400x400.jpeg",
+    "retailer": "Bensons For Beds",
+    "price_text": "£998.99",
+    "saving_text": null,
+    "retailer_slug": "bensons-for-beds",
+    "before_sale_text": null,
+    "direct_link_only": false
+   },
+   {
+    "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly9wZHQudHJhZGVkb3VibGVyLmNvbS9jbGljaz9hKDMxOTY5MzApcCgzNDY0MjkpcHJvZHVjdCg1MjAxOC1FQVNFMjJNVDQ2LTAwMSl0dGlkKDE5KXVybChodHRwcyUzQSUyRiUyRnd3dy5mdXJuaXR1cmV2aWxsYWdlLmNvLnVrJTJGZWFzZS0yMmNtLW1hdHRyZXNzJTJGRUFTRTIyTVQ0Ni0wMDEuaHRtbCk",
+    "best": false,
+    "price": 999,
+    "direct": false,
+    "logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff715c249b03e6a07b07088_furniture-village-400x400.jpeg",
+    "retailer": "Furniture Village",
+    "price_text": "£999",
+    "saving_text": null,
+    "retailer_slug": "furniture-village",
+    "before_sale_text": null,
+    "direct_link_only": false
+   },
+   {
+    "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL3BjbGljay5waHA_cD00MjIzNjYwMDA5NyZhPTgwNzgzOSZtPTUwNzM3",
+    "best": false,
+    "price": 1299,
+    "direct": true,
+    "logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff709cc991bba47fb5c25c0_tempur-400x400.jpg",
+    "retailer": "Tempur",
+    "price_text": "£1,299",
+    "saving_text": null,
+    "retailer_slug": "tempur",
+    "before_sale_text": null,
+    "direct_link_only": false
+   }
+  ],
+  "sizes": [
+   {
+    "size": "Single",
+    "slug": "tempur-ease-22cm-mattress-uk-single",
+    "current": false,
+    "on_sale": false,
+    "size_name": "UK Single",
+    "dimensions": "3ft x 6ft 3in",
+    "price_text": "£628.99",
+    "is_available": true,
+    "before_sale_text": null,
+    "last_price_label": null
+   },
+   {
+    "size": "Double",
+    "slug": "tempur-ease-22cm-mattress-uk-double",
+    "current": true,
+    "on_sale": false,
+    "size_name": "UK Double",
+    "dimensions": "4ft 6in x 6ft 3in",
+    "price_text": "£887.73",
+    "is_available": true,
+    "before_sale_text": null,
+    "last_price_label": null
+   },
+   {
+    "size": "King Size",
+    "slug": "tempur-ease-22cm-mattress-uk-king",
+    "current": false,
+    "on_sale": false,
+    "size_name": "UK King",
+    "dimensions": "5ft x 6ft 6in",
+    "price_text": "£924.80",
+    "is_available": true,
+    "before_sale_text": null,
+    "last_price_label": null
+   },
+   {
+    "size": "Super King",
+    "slug": "tempur-ease-22cm-mattress-uk-super-king",
+    "current": false,
+    "on_sale": false,
+    "size_name": "UK Super King",
+    "dimensions": "6ft x 6ft 6in",
+    "price_text": "£1,198.99",
+    "is_available": true,
+    "before_sale_text": null,
+    "last_price_label": null
+   },
+   {
+    "size": "Small Single",
+    "slug": "tempur-ease-22cm-mattress-uk-small-single",
+    "current": false,
+    "on_sale": false,
+    "size_name": "UK Small Single",
+    "dimensions": "2ft 6in x 6ft 3in",
+    "price_text": "£599",
+    "is_available": true,
+    "before_sale_text": null,
+    "last_price_label": null
+   },
+   {
+    "size": "Long Small Single",
+    "slug": "tempur-ease-22cm-mattress-uk-long-small-single",
+    "current": false,
+    "on_sale": false,
+    "size_name": "UK Long Small Single",
+    "dimensions": "2ft 6in x 6ft 6in",
+    "price_text": "£598.99",
+    "is_available": true,
+    "before_sale_text": null,
+    "last_price_label": null
+   },
+   {
+    "size": "Long Single",
+    "slug": "tempur-ease-22cm-mattress-uk-long-single",
+    "current": false,
+    "on_sale": false,
+    "size_name": "UK Long Single",
+    "dimensions": "3ft x 6ft 6in",
+    "price_text": "£629",
+    "is_available": true,
+    "before_sale_text": null,
+    "last_price_label": null
+   },
+   {
+    "size": "EU Single",
+    "slug": "tempur-ease-22cm-mattress-eu-single",
+    "current": false,
+    "on_sale": false,
+    "size_name": "EU Single",
+    "dimensions": "3ft x 6ft 6in",
+    "price_text": "£671.40",
+    "is_available": true,
+    "before_sale_text": null,
+    "last_price_label": null
+   }
+  ],
+  "faqs": [
+   {
+    "a": "Two people sharing the Tempur Ease UK double get 67.5cm of width each. That's the long standing UK standard for couples, and the memory foam layers cushion hips and shoulders within that space, although broader couples or restless sleepers may prefer the extra 15cm of width a UK king provides.",
+    "q": "How much space does each person get on the Tempur Ease double?"
+   },
+   {
+    "a": "Usually, yes. At 135 x 190cm it's the size most UK bedrooms were furnished around. We suggest a room of at least 2.6m x 2.8m, with around 3m x 3m the comfortable norm, which leaves space for a wardrobe, drawers and walking room on both sides of the bed.",
+    "q": "Will the Tempur Ease UK double fit in a smaller bedroom?"
+   },
+   {
+    "a": "It works well. The UK double accommodates visiting couples without dominating the room, and the medium to firm feel suits a range of guests rather than dividing opinion the way a very soft surface can. Bedding is easy too: standard double sheets and a 200 x 200cm duvet.",
+    "q": "Is the Tempur Ease double a good choice for a guest room?"
+   },
+   {
+    "a": "No. The UK double and the UK single are the same length at 190cm; the UK double is 45cm wider. If either sleeper is tall and you'd like extra length, the UK king adds 10cm, taking the mattress to 200cm long as well as 15cm wider.",
+    "q": "Is the Tempur Ease UK double longer than the single?"
+   },
+   {
+    "a": "Prices for the UK double vary between retailers and change often, so we don't print figures here. Compare the retailers listed on this page instead: the prices shown are updated as retailers change them, which makes it easy to see who currently has the best offer on this exact size.",
+    "q": "Where can I compare prices for the Tempur Ease double?"
+   }
+  ],
+  "previous_models": [
+   {
+    "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL3BjbGljay5waHA_cD00NzAxMDc0NDc4MSZhPTgwNzgzOSZtPTI2NzEx",
+    "label": "Clearance",
+    "retailer": "Archers Sleepcentre",
+    "price_text": "£599.99",
+    "saving_text": "Save £287.74",
+    "retailer_slug": "archers-sleepcentre",
+    "before_sale_text": null
+   }
+  ],
+  "model_details": {
+   "gallery": [
+    {
+     "url": "https://images.mattressunboxed.co.uk/mattresses/tempur/c28c0b5d9f398c5c32e7.webp",
+     "width": 1600,
+     "height": 1184,
+     "url_small": "https://images.mattressunboxed.co.uk/mattresses/tempur/c28c0b5d9f398c5c32e7-800.webp"
+    },
+    {
+     "url": "https://images.mattressunboxed.co.uk/mattresses/tempur/5590985e28ced807f4e5.webp",
+     "width": 1600,
+     "height": 1184,
+     "url_small": "https://images.mattressunboxed.co.uk/mattresses/tempur/5590985e28ced807f4e5-800.webp"
+    },
+    {
+     "url": "https://images.mattressunboxed.co.uk/mattresses/tempur/d491fda1629ce067dc11.webp",
+     "width": 1600,
+     "height": 1184,
+     "url_small": "https://images.mattressunboxed.co.uk/mattresses/tempur/d491fda1629ce067dc11-800.webp"
+    },
+    {
+     "url": "https://images.mattressunboxed.co.uk/mattresses/tempur/f222be52804824cf286f.webp",
+     "width": 1600,
+     "height": 1184,
+     "url_small": "https://images.mattressunboxed.co.uk/mattresses/tempur/f222be52804824cf286f-800.webp"
+    },
+    {
+     "url": "https://images.mattressunboxed.co.uk/mattresses/tempur/7f15c0a61fe2b28a8d60.webp",
+     "width": 1600,
+     "height": 1184,
+     "url_small": "https://images.mattressunboxed.co.uk/mattresses/tempur/7f15c0a61fe2b28a8d60-800.webp"
+    },
+    {
+     "url": "https://images.mattressunboxed.co.uk/mattresses/tempur/36f81fa17265147e0d2d.webp",
+     "width": 1600,
+     "height": 1132,
+     "url_small": "https://images.mattressunboxed.co.uk/mattresses/tempur/36f81fa17265147e0d2d-800.webp"
+    },
+    {
+     "url": "https://images.mattressunboxed.co.uk/mattresses/tempur/920b8c911eac158f29c8.webp",
+     "width": 1600,
+     "height": 1132,
+     "url_small": "https://images.mattressunboxed.co.uk/mattresses/tempur/920b8c911eac158f29c8-800.webp"
+    },
+    {
+     "url": "https://images.mattressunboxed.co.uk/mattresses/tempur/f849f65829c26f568937.webp",
+     "width": 1600,
+     "height": 1132,
+     "url_small": "https://images.mattressunboxed.co.uk/mattresses/tempur/f849f65829c26f568937-800.webp"
+    },
+    {
+     "url": "https://images.mattressunboxed.co.uk/mattresses/tempur/da0cf1fc7b47bdabc851.webp",
+     "width": 1600,
+     "height": 1132,
+     "url_small": "https://images.mattressunboxed.co.uk/mattresses/tempur/da0cf1fc7b47bdabc851-800.webp"
+    }
+   ],
+   "depth_cm": 22,
+   "layers_count": 3,
+   "constructions": [
+    "Foam"
+   ],
+   "firmness_text": "Medium Firm",
+   "layer_details": "<p><strong>TEMPUR Adapt material</strong><br>A 3cm top layer of Tempur's Adapt material, which shapes around your body and adjusts to your movement, weight and temperature. In practice, this means a soft, cradling surface feel that responds as you change position.</p><p><strong>Memory foam</strong><br>Beneath that sits 9cm of memory foam, adding a deeper, cosier hug and extra pressure relief. This is the layer that eases pressure on hips and shoulders, particularly if you sleep on your side.</p><p><strong>High density foam</strong><br>The base is 10cm of high density foam, giving the mattress its secure, firm foundation. It keeps the softer layers above from sinking too far, which is where the medium to firm feel comes from.</p><p><em>Layer details from mattressonline.co.uk product page, September 2026.</em></p>",
+   "short_summary": "The Tempur Ease sits at medium to firm, which means you get that slow, contouring memory foam feel with a stable footing underneath rather than a soft sink-all-the-way-down experience. Seven sizes are available, including UK Super King and an EU Single. It comes with a 10-year guarantee, and MattressOnline lists a 100-night trial if you buy there. It costs more than many foam mattresses, but you are paying for Tempur's own pressure-relieving material."
+  },
+  "similar": [
+   {
+    "name": "Sleepeezee Luxury Cool 3000 Pocket Pillow Top Mattress",
+    "size": "Double",
+    "slug": "sleepeezee-luxury-cool-3000-pocket-pillow-top-mattress",
+    "brand": "Sleepeezee",
+    "offers": [
+     {
+      "best": true,
+      "direct": false,
+      "retailer": "Mattress Online",
+      "price_text": "£886",
+      "before_sale_text": "£1,599"
+     }
+    ],
+    "gallery": null,
+    "on_sale": true,
+    "depth_cm": 30,
+    "firmness": "Medium Soft",
+    "image_alt": null,
+    "image_url": "https://cdn.mattressonline.co.uk/content/products/full/sleepeezee-luxury-cool-3000-lifestyle.jpg",
+    "best_price": 886,
+    "saving_text": "Save £713",
+    "trial_nights": null,
+    "variant_slug": "sleepeezee-luxury-cool-3000-pocket-pillow-top-mattress-uk-double",
+    "mattress_type": "Hybrid",
+    "brand_logo_url": null,
+    "retailer_count": 1,
+    "direct_price_text": null
+   },
+   {
+    "name": "Millbrook Wool Sublime Pocket 6000 Mattress",
+    "size": "Double",
+    "slug": "millbrook-wool-sublime-pocket-6000-mattress",
+    "brand": "Millbrook",
+    "offers": [
+     {
+      "best": true,
+      "direct": false,
+      "retailer": "Archers Sleepcentre",
+      "price_text": "£889.64",
+      "before_sale_text": null
+     }
+    ],
+    "gallery": null,
+    "on_sale": false,
+    "depth_cm": 32,
+    "firmness": "Medium Soft",
+    "image_alt": null,
+    "image_url": "https://www.archerssleepcentre.co.uk/images/products/standard/_40062.jpg",
+    "best_price": 889.64,
+    "saving_text": null,
+    "trial_nights": null,
+    "variant_slug": "millbrook-wool-sublime-pocket-6000-mattress-uk-double",
+    "mattress_type": "Pocket Spring",
+    "brand_logo_url": null,
+    "retailer_count": 1,
+    "direct_price_text": null
+   },
+   {
+    "name": "Silentnight UltraGel 3000 Cool-To-Touch Boxtop Medium Soft Mattress",
+    "size": "Double",
+    "slug": "silentnight-ultragel-3000-cool-to-touch-boxtop-medium-soft-mattress",
+    "brand": "Silentnight",
+    "offers": [
+     {
+      "best": true,
+      "direct": false,
+      "retailer": "Mattress Man",
+      "price_text": "£890.10",
+      "before_sale_text": null
+     }
+    ],
+    "gallery": null,
+    "on_sale": false,
+    "depth_cm": null,
+    "firmness": "Medium Soft",
+    "image_alt": null,
+    "image_url": "https://www.mattressman.co.uk/images/productimages/root/ultragel-3000-cool-to-touch-boxtop-medium-soft-454516c1.png",
+    "best_price": 890.1,
+    "saving_text": null,
+    "trial_nights": 60,
+    "variant_slug": "silentnight-ultragel-3000-cool-to-touch-boxtop-medium-soft-mattress-uk-double",
+    "mattress_type": "Hybrid",
+    "brand_logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/609ea185ff409fa0c29599f8_silentnight-logo.jpg",
+    "retailer_count": 1,
+    "direct_price_text": null
+   },
+   {
+    "name": "Kaymed Smart Phase 1600 Pocket Hybrid Mattress",
+    "size": "Double",
+    "slug": "kaymed-smart-phase-1600-pocket-hybrid-mattress",
+    "brand": "Kaymed",
+    "offers": [
+     {
+      "best": true,
+      "direct": false,
+      "retailer": "Mattress Online",
+      "price_text": "£878",
+      "before_sale_text": "£1,320"
+     }
+    ],
+    "gallery": null,
+    "on_sale": true,
+    "depth_cm": 27,
+    "firmness": "Medium Firm",
+    "image_alt": null,
+    "image_url": "https://cdn.mattressonline.co.uk/content/products/full/kaymed-smart-phase-1600-lifestyle.jpg",
+    "best_price": 878,
+    "saving_text": "Save £442",
+    "trial_nights": 100,
+    "variant_slug": "kaymed-smart-phase-1600-pocket-hybrid-mattress-uk-double",
+    "mattress_type": "Hybrid",
+    "brand_logo_url": null,
+    "retailer_count": 1,
+    "direct_price_text": null
+   }
+  ]
+ }
+]

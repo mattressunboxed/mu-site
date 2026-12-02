@@ -1,0 +1,20 @@
+---
+// Panel (Figma "Panel", tones Purple and Peach): a tinted card with a title.
+interface Props { title?: string; tone?: 'purple' | 'peach' | 'green'; compact?: boolean }
+const { title, tone = 'purple', compact = false } = Astro.props;
+---
+<div class:list={['panel', `panel--${tone}`, compact && 'panel--compact']}>
+  {title && <h3 class="panel__title">{title}</h3>}
+  <div class="panel__body p-sm"><slot /></div>
+</div>
+<style>
+  .panel { display: flex; flex-direction: column; gap: 0.5rem; padding: 1.5rem; border-radius: var(--radius-card); }
+  .panel--compact { padding: 1rem; }
+  .panel--purple { background: var(--color-faded-purple); }
+  .panel--peach { background: var(--color-peach); }
+  .panel--green { background: var(--color-faded-green); }
+  .panel__title { margin: 0; font-size: var(--p-body-size); }
+  .panel__body :global(p) { margin: 0; }
+  .panel__body :global(p + p) { margin-top: 0.5rem; }
+  .panel__body :global(a) { text-decoration: underline; font-weight: var(--weight-semibold); }
+</style>

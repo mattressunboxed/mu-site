@@ -1,0 +1,77 @@
+---
+// Listing card, borderless (Figma 10:5128): the image is the card's edge. Pills for a sale,
+// brand logo, the mattress name and its specs, up to three retailer prices at this size (the
+// cheapest row tinted green), and a button to the size page.
+import type { SimilarCard } from '../../lib/data/variant';
+import { asset } from '../../lib/assets';
+import { gbp } from '../../lib/format';
+interface Props { card: SimilarCard }
+const { card } = Astro.props;
+const specs = [card.mattress_type, card.firmness, card.depth_cm ? `${card.depth_cm}cm` : null, card.trial_nights ? `${card.trial_nights}-night trial` : null].filter(Boolean).join(', ');
+const offers = card.offers.slice(0, 3);
+const more = Math.max(0, (card.retailer_count ?? card.offers.length) - offers.length);
+const direct = card.offers.find((o) => o.direct);
+const directNum = direct ? Number(direct.price_text.replace(/[£,]/g, '')) : null;
+const cheaper = direct && card.best_price != null && directNum != null && directNum - card.best_price >= 1 && !card.offers[0]?.direct
+  ? `${gbp(Math.round(directNum - card.best_price))} cheaper than ${direct.retailer} direct`
+  : null;
+const href = `/mattresses/${card.variant_slug}`;
+---
+<article class="card">
+  <a class="card__media" href={href} tabindex="-1" aria-hidden="true">
+    {card.image_url && <img src={asset(card.image_url)} alt="" width="396" height="210" loading="lazy" decoding="async" />}
+    {(card.on_sale || card.saving_text) && (
+      <span class="card__pills">
+        {card.on_sale && <span class="pill pill--red">On sale</span>}
+        {card.saving_text && <span class="pill pill--green">{card.saving_text}</span>}
+      </span>
+    )}
+    {card.brand_logo_url && <img class="card__logo" src={asset(card.brand_logo_url)} alt="" width="38" height="38" loading="lazy" />}
+  </a>
+  <div class="card__body">
+    <h3 class="card__name"><a href={href}>{card.name}</a></h3>
+    {specs && <p class="p-xs medium grey">{specs}</p>}
+  </div>
+  <div class="card__ladder">
+    <p class="p-xs grey">Size: {card.size}</p>
+    <ul class="ladder">
+      {offers.map((o, i) => (
+        <li class:list={['ladder__row', i === 0 && 'is-best']}>
+          <span class="p-sm">{o.retailer}{o.direct && ' (direct)'}</span>
+          <span class="ladder__price p-sm">
+            {o.before_sale_text && <s class="grey">{o.before_sale_text}</s>}
+            <span class:list={['semibold', o.before_sale_text && 'sale']}>{o.price_text}</span>
+          </span>
+        </li>
+      ))}
+    </ul>
+    {more > 0 && <p class="p-xs medium grey">+ {more} more retailer{more > 1 ? 's' : ''}</p>}
+    {cheaper && <p class="p-sm semibold green">{cheaper}</p>}
+  </div>
+  <div class="card__foot">
+    <a class="btn btn--primary btn--sm btn--block" href={href}>View mattress &amp; prices</a>
+  </div>
+</article>
+<style>
+  .card { display: flex; flex-direction: column; min-width: 0; }
+  .card__media { position: relative; display: block; aspect-ratio: 396 / 210; border-radius: var(--radius-card); overflow: hidden; background: var(--color-off-white); }
+  .card__media > img:first-child { width: 100%; height: 100%; object-fit: contain; }
+  .card__pills { position: absolute; top: 0.75rem; left: 0.75rem; display: flex; gap: 0.375rem; }
+  .pill { padding: 0.125rem 0.375rem; border-radius: var(--radius-button); color: var(--color-white); font-size: var(--p-xs-size); font-weight: var(--weight-medium); line-height: var(--lh-xs); }
+  .pill--red { background: var(--color-sale-red); }
+  .pill--green { background: var(--color-best-price); }
+  .card__logo { position: absolute; left: 0.75rem; bottom: 0.75rem; width: 2.375rem; height: 2.375rem; border-radius: 50%; object-fit: cover; background: var(--color-white); }
+  .card__body { display: flex; flex-direction: column; gap: 0.1875rem; padding-top: 0.75rem; }
+  .card__name { margin: 0; }
+  .card__name a { text-decoration: none; }
+  .card__body p, .card__ladder p { margin: 0; }
+  .card__ladder { display: flex; flex-direction: column; gap: 0.5rem; padding-top: 0.875rem; flex: 1; }
+  .ladder { display: flex; flex-direction: column; gap: 0.25rem; list-style: none; margin: 0; padding: 0; }
+  .ladder__row { display: flex; justify-content: space-between; gap: 0.625rem; padding: 0.5rem 0.625rem; border-radius: var(--radius-button); background: var(--color-off-white); }
+  .ladder__row.is-best { background: var(--color-faded-green); }
+  .ladder__price { display: flex; gap: 0.375rem; }
+  .card__foot { padding: 0.875rem 0 0.75rem; }
+  .grey { color: var(--color-slate-grey); }
+  .sale { color: var(--color-sale-red); }
+  .green { color: var(--color-best-price); }
+</style>

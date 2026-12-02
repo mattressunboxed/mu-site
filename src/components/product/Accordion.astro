@@ -1,0 +1,24 @@
+---
+// Accordion (Figma "Accordion", Closed and Open): a native <details>, so it works without script
+// and its content is in the HTML for search engines. `heading` makes the title a real heading.
+import Icon from '../Icon.astro';
+interface Props { title: string; open?: boolean; id?: string; heading?: 'h2' | 'h3' }
+const { title, open = false, id, heading } = Astro.props;
+const H = heading;
+---
+<details class="acc" open={open} id={id}>
+  <summary class="acc__head">
+    {H ? <H class="acc__title">{title}</H> : <span class="acc__title">{title}</span>}
+    <Icon name="chevron-down" />
+  </summary>
+  <div class="acc__body"><slot /></div>
+</details>
+<style>
+  .acc { border-bottom: 1px solid var(--color-extra-light-grey); }
+  .acc__head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.25rem; cursor: pointer; list-style: none; }
+  .acc__head::-webkit-details-marker { display: none; }
+  .acc__title { margin: 0; font-size: var(--p-lg-size); line-height: var(--lh-body); font-weight: var(--weight-regular); letter-spacing: 0; }
+  .acc__head :global(.icon) { transition: rotate 150ms ease; }
+  .acc[open] .acc__head :global(.icon) { rotate: 180deg; }
+  .acc__body { padding-bottom: 1.5rem; }
+</style>

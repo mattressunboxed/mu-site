@@ -1,0 +1,36 @@
+---
+// Hero price (Figma "Hero price", states Regular and Sale). Never "RRP" or "Was": on sale the
+// original price is struck through, the sale price is red, and "Save £X" sits beside it.
+interface Props {
+  price: string | null;
+  beforeSale?: string | null;
+  saving?: string | null;
+  onSale?: boolean | null;
+  note?: string | null;
+}
+const { price, beforeSale, saving, onSale, note } = Astro.props;
+const sale = Boolean(onSale && beforeSale);
+---
+<div class="hero-price">
+  {price && (
+    <div class="hero-price__price">
+      {sale && <s class="p-sm before">{beforeSale}</s>}
+      <p class:list={['now', sale && 'now--sale']}>
+        <span class="h1">{price}</span>
+        {sale && saving && <span class="save medium">{saving}</span>}
+      </p>
+    </div>
+  )}
+  {note && <p class="p-sm note" set:html={note} />}
+</div>
+<style>
+  .hero-price { display: flex; flex-direction: column; gap: 0.125rem; }
+  .hero-price__price { display: flex; flex-direction: column; }
+  .before { color: var(--color-slate-grey); }
+  .now { display: flex; align-items: baseline; gap: 0.5rem; margin: 0; }
+  .now .h1 { font-weight: var(--weight-bold); }
+  .now--sale .h1 { color: var(--color-sale-red); }
+  .save { color: var(--color-best-price); }
+  .note { color: var(--color-slate-grey); margin: 0; }
+  .note :global(a) { color: inherit; }
+</style>
