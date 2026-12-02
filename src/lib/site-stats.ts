@@ -1,6 +1,6 @@
 // "5,000+ live prices, updated 34 min ago" in the nav, mobile menu and footer.
-// Counted from Supabase (mu_model_prices_v, available sizes), floored to the thousand like the live
-// Site Stats item that mu-prices writes after each run. Cached at the edge for 10 minutes.
+// Read from Supabase site_stats_v (live prices floored to the thousand, as the live site shows),
+// cached at the edge for 10 minutes.
 import { env } from 'cloudflare:workers';
 
 export interface SiteStats {
@@ -17,25 +17,15 @@ async function fromSupabase(): Promise<SiteStats | null> {
   const url = env.SUPABASE_URL;
   const key = env.SUPABASE_READ_KEY;
   if (!url || !key) return null;
-  const headers = { apikey: key, Accept: 'application/json' };
-  const base = `${url}/rest/v1/mu_model_prices_v`;
-  const signal = AbortSignal.timeout(4000);
-  const [countRes, latestRes] = await Promise.all([
-    fetch(`${base}?select=price_id&variant_available=is.true&limit=1`, {
-      headers: { ...headers, Prefer: 'count=exact' },
-      signal,
-    }),
-    fetch(`${base}?select=price_updated_at&variant_available=is.true&order=price_updated_at.desc.nullslast&limit=1`, {
-      headers,
-      signal,
-    }),
-  ]);
-  if (!countRes.ok || !latestRes.ok) return null;
-  const total = Number((countRes.headers.get('content-range') || '').split('/')[1]);
-  const latest = (await latestRes.json()) as { price_updated_at: string | null }[];
-  if (!Number.isFinite(total) || total < 1000 || !latest[0]?.price_updated_at) return null;
-  const floored = Math.floor(total / 1000) * 1000;
-  return { count: `${floored.toLocaleString('en-GB')}+`, updated: new Date(latest[0].price_updated_at).toISOString() };
+  const res = await fetch(`${url}/rest/v1/site_stats_v?select=price_count_text,prices_updated_at`, {
+    headers: { apikey: key, Accept: 'application/json' },
+    signal: AbortSignal.timeout(4000),
+  });
+  if (!res.ok) return null;
+  const rows = (await res.json()) as { price_count_text: string | null; prices_updated_at: string | null }[];
+  const row = rows[0];
+  if (!row?.price_count_text || !row.prices_updated_at) return null;
+  return { count: row.price_count_text, updated: new Date(row.prices_updated_at).toISOString() };
 }
 
 export async function getSiteStats(): Promise<SiteStats | null> {
