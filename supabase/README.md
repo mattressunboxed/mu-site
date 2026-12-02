@@ -15,13 +15,14 @@ Task #131. Applied to production on 2 Dec 2026 with Steven's go-ahead. File name
 | `20261202210213_site_webflow_assets.sql` | `site_webflow_assets_v`: every Webflow-hosted file Supabase points at, for the image copy (service role only). |
 | `20261202213013_site_assets.sql` | `site_assets`: the matching table of original Webflow address to tidy R2 address. |
 | `20261202215417_site_variant_page.sql` | `site_variant_v` gains model details, size tile dimensions and last-seen prices, and up to four similar mattresses at the same size and price band for the listing cards. |
+| `20261202220436_site_view_function_grants.sql` | Lets the site's key run the two formatting functions the site views use (`mu_gbp_short`, `mu_ordinal_date`). Until this, the site's key could read `site_stats_v` but not `site_variant_v` or `site_model_v`. |
 
 Checks on 2 Dec 2026:
 - Dry run first: all applied inside one transaction on production and rolled back.
 - 1,500 models and 6,602 sizes compared with the views that feed Webflow today: 0 differences, before and after applying.
 - Field by field against Webflow, including drafts and archived items: see `docs/webflow-field-map.md`.
 - One model page read: 143 ms, 10 KB. One size page: 97 ms, 9 KB.
-- The site's key can read the three site views and nothing new besides; RLS is on for every new table.
+- The site's key can read the site views and nothing new besides; RLS is on for every new table. (The page views were only readable once the function grants below were added on 2 Dec; the first check missed that it was tested as the owner.)
 - All additive: no live view, function, table or job changed. The two later files only replace the new site's own views (`site_variant_v`, `site_model_v`).
 
 Content is filled by the export (`scripts/export-webflow`, GitHub Action "Export Webflow to Supabase"), not by these files.
