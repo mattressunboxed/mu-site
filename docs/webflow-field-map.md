@@ -43,7 +43,7 @@ All fields: Name, Slug, Author Image, Image ALT text, Bio new, Job title, Creden
 
 ## Categories (10) and Tags (26) → `categories`, `tags`
 
-Categories: Name, Slug, Intro, SEO Title, Meta Description. Tags: Name, Slug, Intro.
+Categories: Name, Slug, Intro, SEO Title, Meta Description, and the draft / archived / published state (status: 3 published, 6 drafts, 1 archived). Tags: Name, Slug, Intro, state (all 26 published).
 
 ## Glossaries (26) → `glossary_terms`, `glossary_related`
 
@@ -95,16 +95,17 @@ Already in Supabase: H1, intro, body, FAQ, meta title and description, who it su
 | Short name, Short Summary, Firmness Text, Depth, Layers Count, Layer details, scores, Trial Nights, Guarantee Years, Certifications, Assessment Basis, Hero Highlights, Best For, FAQs, Why Choose, Not Right For | Already in Supabase. The new site adds the internal links at page time from `link_map`, as planned in the autolink handoff |
 | Brand, Mattress Type, Firmness, Construction, Price Band, Related Sizes | Already in Supabase |
 | Image URL, Gallery | Already in Supabase (image_url, model_images); the 56 galleries match |
+| Drafts (35) and archived (2) | All in Supabase and inactive, with the same text. Four drafts have a firmness text in Supabase that Webflow lacks. One draft, `wentworth-mercer-mercer-3000-pocket-pro-mattress`, is an empty duplicate created five seconds before the live item; it holds nothing and is why the live slug ends `-2034a` |
 | Image (uploaded, 89 models) | Archive only: the live page uses it only as `twitter:image`; the hero and og:image are Image URL, which the new site uses for both |
 | Buy link, From Price, Best Price Retailer, Best Price Size, Price range, Sizes Available, Out of stock, Prices Checked, Schema fields, Last Price Label, Mattress Type Label, Price text, On Sale, Strikethrough and Savings text, Cheapest size, Sale sizes text, Direct Link and its price and size, Price Band Label | Worked out (`mu_model_display_v`) |
 
 ## Mattresses, size pages (6,605: 6,520 published) → `mattress_variants`
 
-Everything was already in Supabase (hero introduction, key benefits, who for, who not, FAQs, canonical URL, image) or is worked out (prices, sale text, schema fields, hero order, direct link: `mu_variant_display_v`). Comparison Article, Firmness, Sleeping Position and Buyer Persona come from the parent model or Supabase. Mattress Review is archive only (retired collection).
+Image: 1,005 live size pages have no image of their own, and Webflow shows the model's image; `site_variant_v` does the same (6,520 of 6,520 match). The 85 drafts are all in Supabase, with the same text, and their models are inactive, so they stay off the site. Everything else was already in Supabase (hero introduction, key benefits, who for, who not, FAQs, canonical URL, image) or is worked out (prices, sale text, schema fields, hero order, direct link: `mu_variant_display_v`). Comparison Article, Firmness, Sleeping Position and Buyer Persona come from the parent model or Supabase. Mattress Review is archive only (retired collection).
 
 ## Mattress Comparisons (58: 29 published) → `mattress_comparisons`
 
-Author, Edited by, Mattress 1 Score, Mattress 2 Score, Created On → author_id, editor_id, score_1, score_2, webflow_created_at (new). The prose, FAQs, winner and type were already in Supabase and match Webflow on all 29 published, except Simba vs Emma, where Supabase holds a later edit (25 Nov, 18:35) of the final verdict and firmness paragraphs than Webflow shows.
+Author, Edited by, Mattress 1 Score, Mattress 2 Score, Created On, draft / published state → author_id, editor_id, score_1, score_2, webflow_created_at, publish_status (new). The site shows a comparison when publish_status is published, which follows Webflow: Simba vs Eve is live with its legacy copy (a shell in the writing workflow), and Simba vs Hypnos is written but still a draft on Webflow, so it shows once it's published there before the final export. The 29 drafts' prose matches Webflow too. The prose, FAQs, winner and type were already in Supabase and match Webflow on all 29 published, except Simba vs Emma, where Supabase holds a later edit (25 Nov, 18:35) of the final verdict and firmness paragraphs than Webflow shows.
 
 ## Collections with nothing to map
 
@@ -117,10 +118,10 @@ Author, Edited by, Mattress 1 Score, Mattress 2 Score, Created On → author_id,
 
 ## Found by the export and the parity check (for #154)
 
-Checked field by field against Webflow on 2 Dec: models (1,500), size pages (6,520), size guides (18), taxonomies, comparisons, brands and retailers.
+Checked field by field against Webflow on 2 Dec, live, draft and archived items: models (1,537), size pages (6,605), size guides (18), taxonomies, comparisons (58), articles (55), categories, brands and retailers.
 
 - 82 size pages that are active in Supabase are drafts in Webflow, so not live. The new site leaves them out too: no difference.
 - One model page has a different address: Webflow publishes `/mattress/wentworth-mercer-mercer-3000-pocket-pro-mattress-2034a`; Supabase has the slug without `-2034a`. The new site needs a redirect from the Webflow address, or the Supabase slug changed to match.
-- Brand name: Webflow shows "The Dreams Workshop"; Supabase has "Dreams Workshop". Steven to choose.
-- Brand logos: Hypnos and Snooze have a logo in Supabase but none in Webflow, so the new site will show a logo the live brand page doesn't.
+- Brand name: Webflow shows "The Dreams Workshop"; Supabase has "Dreams Workshop", which the new site uses (Steven, 2 Dec).
+- Brand logos: Hypnos and Snooze have a logo in Supabase but none in Webflow, so the new site shows one (Steven, 2 Dec: good).
 - Brands Tweak, Casper and Leesa are in Supabase only (no Webflow page today).

@@ -8,12 +8,15 @@ Task #131. Applied to production on 2 Dec 2026 with Steven's go-ahead. File name
 | `20261202171545_site_display_views.sql` | `mu_model_display_v` and `mu_variant_display_v`: the price job's display rules (sale text, last price seen, direct link, schema fields) keyed by id instead of Webflow item. |
 | `20261202171618_site_page_views.sql` | `site_model_v`, `site_variant_v` and `site_stats_v`: what the model page, size page and header read. The site's key gets SELECT on these only. |
 | `20261202180907_site_content_dates.sql` | The Webflow dates the live templates show (Created On, Updated On) for articles, authors, categories, tags, glossary, policies, and Created On for comparisons. |
+| `20261202183819_site_variant_image_fallback.sql` | `site_variant_v` shows the model's image where a size has none, as Webflow does (1,005 pages). |
+| `20261202183939_site_publish_status.sql` | Published / draft / archived for comparisons, categories and tags, following Webflow; the model page lists only published comparisons. |
 
 Checks on 2 Dec 2026:
 - Dry run first: all applied inside one transaction on production and rolled back.
 - 1,500 models and 6,602 sizes compared with the views that feed Webflow today: 0 differences, before and after applying.
+- Field by field against Webflow, including drafts and archived items: see `docs/webflow-field-map.md`.
 - One model page read: 143 ms, 10 KB. One size page: 97 ms, 9 KB.
 - The site's key can read the three site views and nothing new besides; RLS is on for every new table.
-- All additive: no live view, function, table or job changed.
+- All additive: no live view, function, table or job changed. The two later files only replace the new site's own views (`site_variant_v`, `site_model_v`).
 
 Content is filled by the export (`scripts/export-webflow`, GitHub Action "Export Webflow to Supabase"), not by these files.

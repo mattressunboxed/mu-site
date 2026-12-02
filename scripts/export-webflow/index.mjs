@@ -268,6 +268,7 @@ async function map(wfData) {
   const resolve = (wfItem, ids, slugs) => ids.get(wfItem.id) || slugs.get(wfItem.fieldData?.slug) || null;
   const rowById = (rows) => new Map(rows.map((r) => [r.id, r]));
   // Webflow dates the templates show: Updated On drives dateModified and "Article updated on".
+  const state = (i) => (i.isArchived ? 'archived' : isLive(i) ? 'published' : 'draft');
   const dates = (i) => ({ webflow_created_at: i.createdOn || null, content_updated_at: i.lastUpdated || null });
   // Live affiliate links are go links (go.mattressunboxed.co.uk/r/<base64url of the real link>).
   const unGo = (u) => {
@@ -297,13 +298,13 @@ async function map(wfData) {
   // Categories and tags
   const categories = await upsert('categories', items('categories').map((i) => ({
     slug: i.fieldData.slug, name: i.fieldData.name, intro_html: html(i.fieldData.intro),
-    meta_title: text(i.fieldData['seo-title']), meta_description: text(i.fieldData['meta-description']), webflow_item_id: i.id, ...dates(i),
+    meta_title: text(i.fieldData['seo-title']), meta_description: text(i.fieldData['meta-description']), status: state(i), webflow_item_id: i.id, ...dates(i),
   })), 'webflow_item_id');
   const categoryIds = new Map(categories.map((c) => [c.webflow_item_id, c.id]));
   say2('Categories', categories.length);
 
   const tags = await upsert('tags', items('tags').map((i) => ({
-    slug: i.fieldData.slug, name: i.fieldData.name, intro_html: html(i.fieldData.intro), webflow_item_id: i.id, ...dates(i),
+    slug: i.fieldData.slug, name: i.fieldData.name, intro_html: html(i.fieldData.intro), status: state(i), webflow_item_id: i.id, ...dates(i),
   })), 'webflow_item_id');
   const tagIds = new Map(tags.map((t) => [t.webflow_item_id, t.id]));
   say2('Tags', tags.length);
@@ -469,6 +470,7 @@ async function map(wfData) {
     return { id, fields: {
       author_id: authorIds.get(f.author) || null, editor_id: authorIds.get(f['edited-by']) || null,
       score_1: text(f.score), score_2: text(f['mattress-2-score']), webflow_created_at: i.createdOn || null,
+      publish_status: state(i),
     } };
   }).filter(Boolean);
   await patchById('mattress_comparisons', cmpUpdates);
