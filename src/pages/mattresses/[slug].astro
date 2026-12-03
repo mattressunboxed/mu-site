@@ -67,7 +67,7 @@ const hasDims = Boolean(v.size.width_cm && v.size.length_cm);
 ---
 <Base title={title} description={description} image={image} noindex={tierB} schema={variantSchema(v)}>
   <div class="container product">
-    <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Mattresses', href: '/mattresses' }, { name: modelName, href: `/mattress/${v.model.slug}` }, { name: sizeShort }]} />
+    <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Mattresses', href: '/mattresses' }, { name: modelName, href: `/mattress/${v.model.slug}` }, { name: v.size.name }]} />
 
     <section class="hero">
       <div class="hero__media"><Gallery images={gallery} /></div>

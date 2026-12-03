@@ -118,6 +118,25 @@ for (const [path, h1, link] of hubs) {
   check(res.status === 200 && body.includes(`>${h1}</h1>`) && body.includes(`href="${link}"`) && /"@type":"ItemList"/.test(body), `${path} hub returns 200 with its H1, links and ItemList`);
 }
 
+// The visible breadcrumb matches the BreadcrumbList schema on every template
+const crumbPages = ['/mattress/simba-hybrid-mattress', '/mattresses/simba-hybrid-mattress-uk-king', '/mattresses', '/brands', '/brands/simba', '/retailers', '/retailers/dreams', '/firmness', '/firmness/medium-firm', '/mattress-type', '/mattress-type/hybrid', '/sleeping-positions', '/sleeping-positions/side-sleeping', '/mattress-sizes', '/mattress-sizes/uk-king'];
+const unescape = (t) => t.replace(/&amp;/g, '&').replace(/&#39;|&#x27;/g, "'").replace(/&quot;/g, '"').replace(/<[^>]+>/g, '').trim();
+for (const path of crumbPages) {
+  const body = await (await get(path)).text();
+  const nav = (body.match(/<nav class="crumbs[^"]*"[^>]*>([\s\S]*?)<\/nav>/) || [])[1] || '';
+  const visible = [...nav.matchAll(/<(?:a|span)[^>]*(?:href="[^"]*"|aria-current="page")[^>]*>([\s\S]*?)<\/(?:a|span)>/g)].map((m) => unescape(m[1]));
+  let schemaNames = [];
+  for (const m of body.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+    try {
+      const j = JSON.parse(m[1]);
+      const nodes = j['@graph'] || [j];
+      const bc = nodes.find((n) => n['@type'] === 'BreadcrumbList');
+      if (bc) schemaNames = bc.itemListElement.map((i) => i.name);
+    } catch {}
+  }
+  check(visible.length > 0 && visible.join(' > ') === schemaNames.join(' > '), `${path} breadcrumb matches its schema (${visible.join(' > ')} | ${schemaNames.join(' > ')})`);
+}
+
 // Redirects (rules from Supabase; fire only where the page doesn't exist)
 const r1 = await get('/glossary/firm?utm_source=test');
 check(r1.status === 301 && r1.headers.get('location') === '/firmness/firm?utm_source=test', 'redirect rule fires, keeping the query');
