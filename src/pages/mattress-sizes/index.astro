@@ -21,6 +21,6 @@ const line = (z: (typeof items)[number]) => [z.width_cm && z.length_cm ? `${z.wi
   intro={['UK and European sizes differ, even when the names match. A UK double is 135 x 190cm and an EU double is 140 x 200cm, so check your bed frame before you buy.']}
 >
   <ul class="hub">
-    {items.map((z) => <li><NameCard href={`/mattress-sizes/${z.slug}`} name={z.name} line={line(z)} /></li>)}
+    {items.map((z) => <li><NameCard href={`/mattress-sizes/${z.slug}`} name={z.name} line={line(z)} heading="h2" /></li>)}
   </ul>
 </HubLayout>

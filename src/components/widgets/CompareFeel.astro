@@ -46,13 +46,12 @@ if (ok) {
 {ok && (
   <WidgetCard eyebrow="Feel profile" title="How they typically feel" intro={summary} note="Based on how each mattress type typically performs, not first-hand test results. Which end suits you depends on how you sleep.">
     <div class="key p-sm" aria-hidden="true">{m.map((x, k) => <span><span class:list={['dot', `is-m${k + 1}`]} />{x.name}</span>)}</div>
-    <dl class="fp">
+    <div class="fp">
       {T.map((t, i) => {
         const v1 = m[0].P![i], v2 = m[1].P![i], off = v1 === v2 ? 7 : 0;
         return (
           <div class="fp__row">
-            <dt class="p-sm semibold">{t[0]}</dt>
-            <dd class="visually-hidden">{m[0].name}: {t[4][band(v1)]}. {m[1].name}: {t[4][band(v2)]}.</dd>
+            <p class="p-sm semibold fp__label">{t[0]}<span class="visually-hidden">: {m[0].name}, {t[4][band(v1)]}. {m[1].name}, {t[4][band(v2)]}.</span></p>
             <div class="fp__track" aria-hidden="true">
               <span class="fp__mark is-m1" style={`left:calc(${pos(v1)}% - ${off}px)`} />
               <span class="fp__mark is-m2" style={`left:calc(${pos(v2)}% + ${off}px)`} />
@@ -61,7 +60,7 @@ if (ok) {
           </div>
         );
       })}
-    </dl>
+    </div>
   </WidgetCard>
 )}
 <style>
@@ -70,7 +69,7 @@ if (ok) {
   .dot { width: 0.75rem; height: 0.75rem; border-radius: 50%; flex: none; }
   .fp { display: flex; flex-direction: column; gap: 1.5rem; margin: 0; }
   .fp__row { display: flex; flex-direction: column; gap: 0.375rem; }
-  .fp__row dt { margin: 0; }
+  .fp__label { margin: 0; }
   .fp__ends { display: flex; justify-content: space-between; gap: 1rem; color: var(--color-slate-grey); }
   .fp__track { position: relative; height: 14px; }
   .fp__track::before { content: ''; position: absolute; left: 0; right: 0; top: 4px; height: 6px; border-radius: var(--radius-pill); background: var(--color-extra-light-grey); }

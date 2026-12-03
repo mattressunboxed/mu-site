@@ -14,7 +14,8 @@ export function plainText(html: string | null | undefined): string {
 
 /** Rich text from the CMS: Webflow's zero-width joiners and empty paragraphs removed. */
 export function cleanHtml(html: string | null | undefined): string {
-  return (html ?? '').replace(/‍/g, '').replace(/<p>\s*<\/p>/g, '').trim();
+  // Empty id="" attributes (left by Webflow's editor) are invalid and read as duplicate IDs.
+  return (html ?? '').replace(/‍/g, '').replace(/<p>\s*<\/p>/g, '').replace(/\s+id=""/g, '').trim();
 }
 
 /** "£1,299" from a number of pounds (pence kept when there are any). */
@@ -47,7 +48,8 @@ export function richOrText(value: string | null | undefined): string {
 export function articleHtml(html: string | null | undefined): string {
   const used = new Set<string>();
   return cleanHtml(html)
-    .replace(/\s+id=""/g, '')
+    // Callouts in the copy (research findings) are notes, not page landmarks.
+    .replace(/<aside(?![^>]*\brole=)/g, '<aside role="note"')
     .replace(/<h2(\s[^>]*)?>([\s\S]*?)<\/h2>/g, (m, attrs = '', inner: string) => {
       if (/\sid="/.test(attrs)) return m;
       let id = plainText(inner).toLowerCase().replace(/&[a-z]+;/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'section';

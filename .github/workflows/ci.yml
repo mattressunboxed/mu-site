@@ -8,7 +8,7 @@ on:
 jobs:
   build-and-smoke:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -23,6 +23,11 @@ jobs:
           for i in $(seq 1 60); do curl -sf -o /dev/null http://localhost:4329/robots.txt && exit 0; sleep 1; done
           cat preview.log; exit 1
       - run: node tests/smoke.mjs http://localhost:4329
+      - name: Accessibility check (axe-core, headings, IDs, alt text on every template)
+        run: |
+          npm install --no-save playwright@1.49.1 axe-core@4.10.2
+          npx playwright install --with-deps chromium
+          node tests/a11y.mjs http://localhost:4329
       - name: Preview log
         if: failure()
         run: cat preview.log | tail -60
