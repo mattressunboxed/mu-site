@@ -72,6 +72,20 @@ check(Boolean(mpUpdated) && mpHtml.includes(`"dateModified":"${mpUpdated[1]}"`),
 const mnope = await get('/mattress/this-mattress-does-not-exist');
 check(mnope.status === 404, 'unknown model page returns 404');
 
+// Automatic internal links (link_map), as the nightly mu-autolink job adds them to the live pages:
+// at most 5 on a mattress page and 3 in a size page's own copy, one per target, never on Tier B size pages.
+const MAP_LINK = /<a href="(\/(?:mattress-type|firmness|sleeping-positions|mattress-sizes|glossary|how-we-test)[^"]*)">/g;
+const blocks = (h, re) => [...h.matchAll(re)].map((m) => m[1]).join(' ');
+const mapLinks = (h) => [...h.matchAll(MAP_LINK)].map((m) => m[1]);
+const alModel = blocks(await (await get('/mattress/rem-fit-natural-lux-hybrid-mattress')).text(), /<div class="rich p-sm"[^>]*>([\s\S]*?)<\/div>/g);
+const alM = mapLinks(alModel);
+check(alM.length >= 1 && alM.length <= 5 && new Set(alM).size === alM.length, `mattress page copy has 1 to 5 automatic links, one per target (${alM.join(', ')})`);
+const ownCopy = (h) => blocks(h, /<div class="(?:rich p-sm|panel__body p-sm)"[^>]*>([\s\S]*?)<\/div>/g);
+const alS = mapLinks(ownCopy(await (await get('/mattresses/silentnight-ultragel-cooltouch-3000-soft-mattress-uk-single')).text()));
+check(alS.length >= 1 && alS.length <= 3 && new Set(alS).size === alS.length, `size page copy has 1 to 3 automatic links, one per target (${alS.join(', ')})`);
+const alB = mapLinks(ownCopy(await (await get('/mattresses/hypnos-denhome-luxury-comfort-mattress-uk-emperor')).text()));
+check(alB.length === 0, `Tier B size page copy gets no automatic links (${alB.join(', ')})`);
+
 // Listings (real Supabase data)
 const ls = await get('/mattresses');
 const lsHtml = await ls.text();

@@ -1,0 +1,636 @@
+[
+ {
+  "target_path": "/mattress-type/gel-memory-foam",
+  "target_kind": "type",
+  "phrases": [
+   "gel memory foam",
+   "gel-infused memory foam",
+   "gel foam"
+  ],
+  "case_sensitive": false,
+  "skip_before_capital": false,
+  "page_types": [
+   "model",
+   "variant"
+  ],
+  "priority": 55,
+  "updated_at": "2026-11-03T11:44:03.855428+00:00"
+ },
+ {
+  "target_path": "/mattress-type/memory-foam",
+  "target_kind": "type",
+  "phrases": [
+   "memory foam"
+  ],
+  "case_sensitive": false,
+  "skip_before_capital": false,
+  "page_types": [
+   "model",
+   "variant"
+  ],
+  "priority": 50,
+  "updated_at": "2026-11-03T11:44:03.855428+00:00"
+ },
+ {
+  "target_path": "/mattress-type/hybrid",
+  "target_kind": "type",
+  "phrases": [
+   "hybrid mattresses",
+   "hybrid mattress",
+   "hybrids",
+   "hybrid"
+  ],
+  "case_sensitive": true,
+  "skip_before_capital": false,
+  "page_types": [
+   "model",
+   "variant"
+  ],
+  "priority": 50,
+  "updated_at": "2026-11-03T11:44:03.855428+00:00"
+ },
+ {
+  "target_path": "/mattress-type/latex",
+  "target_kind": "type",
+  "phrases": [
+   "latex mattresses",
+   "latex mattress",
+   "natural latex",
+   "latex"
+  ],
+  "case_sensitive": true,
+  "skip_before_capital": false,
+  "page_types": [
+   "model",
+   "variant"
+  ],
+  "priority": 50,
+  "updated_at": "2026-11-03T11:44:03.855428+00:00"
+ },
+ {
+  "target_path": "/mattress-type/foam",
+  "target_kind": "type",
+  "phrases": [
+   "reflex foam",
+   "foam mattresses",
+   "foam mattress",
+   "all-foam mattress"
+  ],
+  "case_sensitive": false,
+  "skip_before_capital": false,
+  "page_types": [
+   "model",
+   "variant"
+  ],
+  "priority": 45,
+  "updated_at": "2026-11-03T11:44:03.855428+00:00"
+ },
+ {
+  "target_path": "/mattress-type/open-coil-spring",
+  "target_kind": "type",
+  "phrases": [
+   "open coil",
+   "open-coil",
+   "continuous coil"
+  ],
+  "case_sensitive": false,
+  "skip_before_capital": false,
+  "page_types": [
+   "model",
+   "variant"
+  ],
+  "priority": 50,
+  "updated_at": "2026-11-03T11:44:03.855428+00:00"
+ },
+ {
+  "target_path": "/mattress-type/orthopaedic",
+  "target_kind": "type",
+  "phrases": [
+   "orthopaedic mattresses",
+   "orthopaedic mattress"
+  ],
+  "case_sensitive": false,
+  "skip_before_capital": false,
+  "page_types": [
+   "model",
+   "variant"
+  ],
+  "priority": 50,
+  "updated_at": "2026-11-03T11:44:03.855428+00:00"
+ },
+ {
+  "target_path": "/mattress-type/pillow-top",
+  "target_kind": "type",
+  "phrases": [
+   "pillow top",
+   "pillow-top"
+  ],
+  "case_sensitive": false,
+  "skip_before_capital": false,
+  "page_types": [
+   "model",
+   "variant"
+  ],
+  "priority": 50,
+  "updated_at": "2026-11-03T11:44:03.855428+00:00"
+ },
+ {
+  "target_path": "/mattress-type/natural-mattress",
+  "target_kind": "type",
+  "phrases": [
+   "natural mattresses",
+   "natural mattress",
+   "organic mattress",
+   "natural fillings"
+  ],
+  "case_sensitive": false,
+  "skip_before_capital": false,
+  "page_types": [
+   "model",
+   "variant"
+  ],
+  "priority": 60,
+  "updated_at": "2026-11-03T11:44:03.855428+00:00"
+ },
+ {
+  "target_path": "/mattress-type/eco-friendly-mattress",
+  "target_kind": "type",
+  "phrases": [
+   "eco-friendly mattresses",
+   "eco-friendly mattress",
+   "eco-friendly"
+  ],
+  "case_sensitive": false,
+  "skip_before_capital": false,
+  "page_types": [
+   "model",
+   "variant"
+  ],
+  "priority": 60,
+  "updated_at": "2026-11-03T11:44:03.855428+00:00"
+ },
+ {
+  "target_path": "/mattress-type/cooling-mattress",
+  "target_kind": "type",
+  "phrases": [
+   "cooling mattresses",
+   "cooling mattress",
+   "hot sleepers",
+   "hot sleeper"
+  ],
+  "case_sensitive": false,
+  "skip_before_capital": false,
+  "page_types": [
+   "model",
+   "variant"
+  ],
+  "priority": 60,
+  "updated_at": "2026-11-03T11:44:03.855428+00:00"
+ },
+ {
+  "target_path": "/firmness/medium-soft",
+  "target_kind": "firmness",
+  "phrases": [
+   "medium-soft",
+   "medium soft"
+  ],
+  "case_sensitive": false,
+  "skip_before_capital": true,
+  "page_types": [
+   "model",
+   "variant"
+  ],
+  "priority": 50,
+  "updated_at": "2026-11-03T11:44:03.855428+00:00"
+ },
+ {
+  "target_path": "/firmness/medium-firm",
+  "target_kind": "firmness",
+  "phrases": [
+   "medium-firm",
+   "medium firm"
+  ],
+  "case_sensitive": false,
+  "skip_before_capital": true,
+  "page_types": [
+   "model",
+   "variant"
+  ],
+  "priority": 50,
+  "updated_at": "2026-11-03T11:44:03.855428+00:00"
+ },
+ {
+  "target_path": "/firmness/extra-firm",
+  "target_kind": "firmness",
+  "phrases": [
+   "extra-firm",
+   "extra firm"
+  ],
+  "case_sensitive": false,
+  "skip_before_capital": true,
+  "page_types": [
+   "model",
+   "variant"
+  ],
+  "priority": 50,
+  "updated_at": "2026-11-03T11:44:03.855428+00:00"
+ },
+ {
+  "target_path": "/firmness/soft",
+  "target_kind": "firmness",
+  "phrases": [
+   "soft mattresses",
+   "soft mattress"
+  ],
+  "case_sensitive": false,
+  "skip_before_capital": false,
+  "page_types": [
+   "model",
+   "variant"
+  ],
+  "priority": 45,
+  "updated_at": "2026-11-03T11:44:03.855428+00:00"
+ },
+ {
+  "target_path": "/firmness/firm",
+  "target_kind": "firmness",
+  "phrases": [
+   "firm mattresses",
+   "firm mattress"
+  ],
+  "case_sensitive": false,
+  "skip_before_capital": false,
+  "page_types": [
+   "model",
+   "variant"
+  ],
+  "priority": 45,
+  "updated_at": "2026-11-03T11:44:03.855428+00:00"
+ },
+ {
+  "target_path": "/sleeping-positions/side-sleeping",
+  "target_kind": "position",
+  "phrases": [
+   "side sleepers",
+   "side sleeper",
+   "side sleeping"
+  ],
+  "case_sensitive": false,
+  "skip_before_capital": false,
+  "page_types": [
+   "model",
+   "variant"
+  ],
+  "priority": 55,
+  "updated_at": "2026-11-03T11:44:03.855428+00:00"
+ },
+ {
+  "target_path": "/sleeping-positions/back-sleeping",
+  "target_kind": "position",
+  "phrases": [
+   "back sleepers",
+   "back sleeper",
+   "back sleeping"
+  ],
+  "case_sensitive": false,
+  "skip_before_capital": false,
+  "page_types": [
+   "model",
+   "variant"
+  ],
+  "priority": 55,
+  "updated_at": "2026-11-03T11:44:03.855428+00:00"
+ },
+ {
+  "target_path": "/sleeping-positions/stomach-sleeping",
+  "target_kind": "position",
+  "phrases": [
+   "stomach sleepers",
+   "stomach sleeper",
+   "stomach sleeping",
+   "front sleepers",
+   "front sleeper"
+  ],
+  "case_sensitive": false,
+  "skip_before_capital": false,
+  "page_types": [
+   "model",
+   "variant"
+  ],
+  "priority": 55,
+  "updated_at": "2026-11-03T11:44:03.855428+00:00"
+ },
+ {
+  "target_path": "/sleeping-positions/combination-sleeping",
+  "target_kind": "position",
+  "phrases": [
+   "combination sleepers",
+   "combination sleeper",
+   "combination sleeping"
+  ],
+  "case_sensitive": false,
+  "skip_before_capital": false,
+  "page_types": [
+   "model",
+   "variant"
+  ],
+  "priority": 55,
+  "updated_at": "2026-11-03T11:44:03.855428+00:00"
+ },
+ {
+  "target_path": "/glossary/motion-isolation",
+  "target_kind": "glossary",
+  "phrases": [
+   "motion isolation",
+   "motion transfer"
+  ],
+  "case_sensitive": false,
+  "skip_before_capital": false,
+  "page_types": [
+   "model",
+   "variant"
+  ],
+  "priority": 50,
+  "updated_at": "2026-11-03T11:44:03.855428+00:00"
+ },
+ {
+  "target_path": "/glossary/pressure-relief",
+  "target_kind": "glossary",
+  "phrases": [
+   "pressure relief"
+  ],
+  "case_sensitive": false,
+  "skip_before_capital": false,
+  "page_types": [
+   "model",
+   "variant"
+  ],
+  "priority": 50,
+  "updated_at": "2026-11-03T11:44:03.855428+00:00"
+ },
+ {
+  "target_path": "/glossary/edge-support",
+  "target_kind": "glossary",
+  "phrases": [
+   "edge support"
+  ],
+  "case_sensitive": false,
+  "skip_before_capital": false,
+  "page_types": [
+   "model",
+   "variant"
+  ],
+  "priority": 50,
+  "updated_at": "2026-11-03T11:44:03.855428+00:00"
+ },
+ {
+  "target_path": "/glossary/zoned-support",
+  "target_kind": "glossary",
+  "phrases": [
+   "zoned support"
+  ],
+  "case_sensitive": false,
+  "skip_before_capital": false,
+  "page_types": [
+   "model",
+   "variant"
+  ],
+  "priority": 50,
+  "updated_at": "2026-11-03T11:44:03.855428+00:00"
+ },
+ {
+  "target_path": "/glossary/spinal-alignment",
+  "target_kind": "glossary",
+  "phrases": [
+   "spinal alignment"
+  ],
+  "case_sensitive": false,
+  "skip_before_capital": false,
+  "page_types": [
+   "model",
+   "variant"
+  ],
+  "priority": 50,
+  "updated_at": "2026-11-03T11:44:03.855428+00:00"
+ },
+ {
+  "target_path": "/glossary/foam-density",
+  "target_kind": "glossary",
+  "phrases": [
+   "foam density"
+  ],
+  "case_sensitive": false,
+  "skip_before_capital": false,
+  "page_types": [
+   "model",
+   "variant"
+  ],
+  "priority": 50,
+  "updated_at": "2026-11-03T11:44:03.855428+00:00"
+ },
+ {
+  "target_path": "/glossary/coil-count",
+  "target_kind": "glossary",
+  "phrases": [
+   "spring count",
+   "coil count"
+  ],
+  "case_sensitive": false,
+  "skip_before_capital": false,
+  "page_types": [
+   "model",
+   "variant"
+  ],
+  "priority": 45,
+  "updated_at": "2026-11-03T11:44:03.855428+00:00"
+ },
+ {
+  "target_path": "/glossary/euro-top",
+  "target_kind": "glossary",
+  "phrases": [
+   "euro top",
+   "euro-top",
+   "box top"
+  ],
+  "case_sensitive": false,
+  "skip_before_capital": false,
+  "page_types": [
+   "model",
+   "variant"
+  ],
+  "priority": 45,
+  "updated_at": "2026-11-03T11:44:03.855428+00:00"
+ },
+ {
+  "target_path": "/articles/best-mattress-for-heavy-people-uk",
+  "target_kind": "article",
+  "phrases": [
+   "heavier sleepers",
+   "heavy sleepers"
+  ],
+  "case_sensitive": false,
+  "skip_before_capital": false,
+  "page_types": [
+   "model",
+   "variant"
+  ],
+  "priority": 55,
+  "updated_at": "2026-11-03T11:44:03.855428+00:00"
+ },
+ {
+  "target_path": "/mattress-sizes/70x140cm",
+  "target_kind": "size",
+  "phrases": [
+   "cot bed mattresses",
+   "cot bed mattress",
+   "cot bed",
+   "cotbed"
+  ],
+  "case_sensitive": false,
+  "skip_before_capital": false,
+  "page_types": [
+   "model"
+  ],
+  "priority": 60,
+  "updated_at": "2026-11-03T12:03:57.520692+00:00"
+ },
+ {
+  "target_path": "/mattress-sizes/60x120cm",
+  "target_kind": "size",
+  "phrases": [
+   "cot mattresses",
+   "cot mattress"
+  ],
+  "case_sensitive": false,
+  "skip_before_capital": false,
+  "page_types": [
+   "model"
+  ],
+  "priority": 60,
+  "updated_at": "2026-11-03T12:03:57.520692+00:00"
+ },
+ {
+  "target_path": "/articles/best-mattress-for-back-pain-uk",
+  "target_kind": "article",
+  "phrases": [
+   "back pain"
+  ],
+  "case_sensitive": false,
+  "skip_before_capital": false,
+  "page_types": [
+   "model",
+   "variant"
+  ],
+  "priority": 55,
+  "updated_at": "2026-11-03T11:44:03.855428+00:00"
+ },
+ {
+  "target_path": "/mattress-type/pocket-spring",
+  "target_kind": "type",
+  "phrases": [
+   "pocket sprung",
+   "pocket springs",
+   "pocket spring",
+   "pocket-sprung"
+  ],
+  "case_sensitive": false,
+  "skip_before_capital": false,
+  "page_types": [
+   "model",
+   "variant"
+  ],
+  "priority": 50,
+  "updated_at": "2026-11-03T11:44:03.855428+00:00"
+ },
+ {
+  "target_path": "/mattress-sizes/uk-super-king",
+  "target_kind": "size",
+  "phrases": [
+   "UK super king",
+   "super king size",
+   "super king",
+   "super-king"
+  ],
+  "case_sensitive": false,
+  "skip_before_capital": false,
+  "page_types": [
+   "variant"
+  ],
+  "priority": 40,
+  "updated_at": "2026-11-03T11:47:51.323333+00:00"
+ },
+ {
+  "target_path": "/mattress-sizes/uk-king",
+  "target_kind": "size",
+  "phrases": [
+   "UK king",
+   "king size",
+   "king-size"
+  ],
+  "case_sensitive": false,
+  "skip_before_capital": false,
+  "page_types": [
+   "variant"
+  ],
+  "priority": 40,
+  "updated_at": "2026-11-03T11:47:51.323333+00:00"
+ },
+ {
+  "target_path": "/mattress-sizes/uk-small-double",
+  "target_kind": "size",
+  "phrases": [
+   "UK small double",
+   "small double"
+  ],
+  "case_sensitive": false,
+  "skip_before_capital": false,
+  "page_types": [
+   "variant"
+  ],
+  "priority": 40,
+  "updated_at": "2026-11-03T11:47:51.323333+00:00"
+ },
+ {
+  "target_path": "/mattress-sizes/uk-small-single",
+  "target_kind": "size",
+  "phrases": [
+   "UK small single",
+   "small single"
+  ],
+  "case_sensitive": false,
+  "skip_before_capital": false,
+  "page_types": [
+   "variant"
+  ],
+  "priority": 40,
+  "updated_at": "2026-11-03T11:47:51.323333+00:00"
+ },
+ {
+  "target_path": "/mattress-sizes/uk-double",
+  "target_kind": "size",
+  "phrases": [
+   "UK double"
+  ],
+  "case_sensitive": false,
+  "skip_before_capital": false,
+  "page_types": [
+   "variant"
+  ],
+  "priority": 40,
+  "updated_at": "2026-11-03T11:47:51.323333+00:00"
+ },
+ {
+  "target_path": "/mattress-sizes/uk-single",
+  "target_kind": "size",
+  "phrases": [
+   "UK single"
+  ],
+  "case_sensitive": false,
+  "skip_before_capital": false,
+  "page_types": [
+   "variant"
+  ],
+  "priority": 40,
+  "updated_at": "2026-11-03T11:47:51.323333+00:00"
+ }
+]

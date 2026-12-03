@@ -120,6 +120,9 @@ export interface Variant {
   model_details: {
     short_summary: string | null; firmness_text: string | null; depth_cm: number | null; layers_count: number | null;
     layer_details: string | null; constructions: string[];
+    /** The parent's other copy, so the size page can pick the same automatic links as the parent page. */
+    why_choose_summary?: string | null; best_for?: string | null; not_right_for?: string | null;
+    faq_answers?: string[]; names?: string[];
     gallery: { url: string; url_small: string | null; width: number | null; height: number | null }[];
   };
   similar: SimilarCard[];

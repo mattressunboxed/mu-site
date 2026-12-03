@@ -24,6 +24,7 @@ import { SupabaseError } from '../../lib/supabase';
 import { modelSchema } from '../../lib/seo/model-schema';
 import { asset, assetsInHtml } from '../../lib/assets';
 import { cleanHtml, richOrText, ukDate } from '../../lib/format';
+import { getLinkMatcher, linkFields } from '../../lib/autolink';
 
 const slug = Astro.params.slug ?? '';
 let m;
@@ -70,10 +71,22 @@ const specs: [string, string][] = [
 ];
 const highlights = cleanHtml(m.hero_highlights);
 const assessment = richOrText(m.assessment_basis);
-const why = assetsInHtml(richOrText(m.why_choose_summary));
-const layers = assetsInHtml(richOrText(m.layer_details));
-const bestFor = assetsInHtml(richOrText(m.best_for));
-const notFor = assetsInHtml(richOrText(m.not_right_for));
+// The live page's automatic internal links (link_map), chosen across its copy in Webflow field order.
+const linked = linkFields(
+  [
+    { key: 'why', html: richOrText(m.why_choose_summary) },
+    { key: 'best', html: richOrText(m.best_for) },
+    { key: 'not', html: richOrText(m.not_right_for) },
+    { key: 'layers', html: richOrText(m.layer_details) },
+    ...m.faqs.map((f, i) => ({ key: `faq${i}`, html: richOrText(f.a) })),
+  ],
+  { pageType: 'model', selfPath: `/mattress/${m.slug}`, names: [m.name, m.short_name] },
+  await getLinkMatcher(),
+);
+const why = assetsInHtml(linked.why);
+const layers = assetsInHtml(linked.layers);
+const bestFor = assetsInHtml(linked.best);
+const notFor = assetsInHtml(linked.not);
 ---
 <Base title={title} description={description} image={image} schema={modelSchema(m)}>
   <div class="container product">
@@ -243,10 +256,10 @@ const notFor = assetsInHtml(richOrText(m.not_right_for));
           <Accordion title="FAQs" id="faqs">
             <h2 class="sub">Frequently asked questions from customers about the {short}</h2>
             <div class="faqs">
-              {m.faqs.map((f) => (
+              {m.faqs.map((f, i) => (
                 <div class="faq">
                   <h3 class="faq__q">{f.q}</h3>
-                  <div class="rich p-sm" set:html={assetsInHtml(richOrText(f.a))} />
+                  <div class="rich p-sm" set:html={assetsInHtml(linked[`faq${i}`])} />
                 </div>
               ))}
             </div>

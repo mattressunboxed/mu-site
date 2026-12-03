@@ -17,7 +17,8 @@ import { getVariant } from '../../lib/data/variant';
 import { SupabaseError } from '../../lib/supabase';
 import { variantSchema } from '../../lib/seo/variant-schema';
 import { asset, assetsInHtml } from '../../lib/assets';
-import { cleanHtml, ukDate } from '../../lib/format';
+import { cleanHtml, richOrText, ukDate } from '../../lib/format';
+import { getLinkMatcher, linkFields } from '../../lib/autolink';
 
 const slug = Astro.params.slug ?? '';
 let v;
@@ -58,11 +59,36 @@ const details: [string, string][] = [
   ['Depth (cm)', v.model_details.depth_cm ? String(v.model_details.depth_cm) : ''],
   ['Layers', v.model_details.layers_count ? String(v.model_details.layers_count) : ''],
 ];
-const layerDetails = assetsInHtml(cleanHtml(v.model_details.layer_details));
 const highlights = cleanHtml(v.model.hero_highlights);
-const keyBenefits = assetsInHtml(cleanHtml(v.key_benefits));
-const whoFor = cleanHtml(v.who_for);
-const whoNot = cleanHtml(v.who_not);
+// The live page's automatic internal links (link_map). The size page's own copy gets up to 3, chosen as the
+// nightly job does (not on Tier B pages, which point their canonical elsewhere). The parent's layer details carry
+// the links chosen for the parent's whole page, as they do on the live size page.
+const matcher = await getLinkMatcher();
+const md = v.model_details;
+const parent = linkFields(
+  [
+    { key: 'why', html: richOrText(md.why_choose_summary) },
+    { key: 'best', html: richOrText(md.best_for) },
+    { key: 'not', html: richOrText(md.not_right_for) },
+    { key: 'layers', html: richOrText(md.layer_details) },
+    ...(md.faq_answers ?? []).map((a, i) => ({ key: `faq${i}`, html: richOrText(a) })),
+  ],
+  { pageType: 'model', selfPath: `/mattress/${v.model.slug}`, names: md.names ?? [v.model.name, v.model.short_name] },
+  matcher,
+);
+const own = linkFields(
+  [
+    { key: 'kb', html: cleanHtml(v.key_benefits) },
+    { key: 'for', html: cleanHtml(v.who_for) },
+    { key: 'not', html: cleanHtml(v.who_not) },
+  ],
+  { pageType: 'variant', selfPath: `/mattresses/${v.slug}`, names: [v.name, v.model.name, v.model.short_name] },
+  tierB ? null : matcher,
+);
+const layerDetails = assetsInHtml(parent.layers);
+const keyBenefits = assetsInHtml(own.kb);
+const whoFor = own.for;
+const whoNot = own.not;
 const hasDims = Boolean(v.size.width_cm && v.size.length_cm);
 ---
 <Base title={title} description={description} image={image} noindex={tierB} schema={variantSchema(v)}>

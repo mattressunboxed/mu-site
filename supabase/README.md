@@ -19,6 +19,8 @@ Task #131. Applied to production on 2 Dec 2026 with Steven's go-ahead. File name
 | `20261202224807_site_model_page.sql` | `site_model_v` gains what the model page shows below the fold: every size's retailer prices for the "Prices and sizes" switcher, up to four other mattresses from the brand, up to four similar mattresses (same price range, other brands, same type first, then closest price), and images for the comparison cards. |
 | `20261202225022_site_model_page_speed.sql` | The same view, read faster: about 400 ms down to about 130 ms per model page, with identical output (checked on 40 models). |
 | `20261203085722_site_taxonomy_pages.sql` | `site_brand_v`, `site_retailer_v`, `site_taxonomy_v` (firmness, type, sleeping position) and `site_size_page_v`: what the brand, retailer, firmness, type, position and size pages and their hubs show around the listing (content, FAQs, similar brands, comparisons, articles, counts). Only items with a page on live are listed. The listings themselves read rpc `mu_scope_grid`, as live. |
+| `20261203141950_site_link_map.sql` | `site_link_map_v`: the active link_map rows, so the new site adds the same automatic internal links to mattress and size pages as the nightly mu-autolink job adds in Webflow. |
+| `20261203142348_site_variant_model_copy.sql` | Adds the parent's why choose, best for, not right for, FAQ answers and names inside `site_variant_v.model_details`, so a size page's layer details carry the same links as the parent page. |
 
 Checks on 2 Dec 2026:
 - Dry run first: all applied inside one transaction on production and rolled back.
