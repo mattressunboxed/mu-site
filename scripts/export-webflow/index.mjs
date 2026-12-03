@@ -561,16 +561,29 @@ async function map(wfData) {
   await patchById('mattress_models', modelUpdates);
   say2('Mattress models mapped', `${modelUpdates.length} (${modelUpdates.filter((u) => u.fields.hero_intro).length} with a hero intro)`);
 
-  // Comparisons: author, editor and scores (new columns only)
+  // Comparisons: author, editor, scores and dates, plus the page copy as Webflow shows it (edits made in Webflow,
+  // such as retitles and links added with the Console's Add link, live only there). Copy is taken only where
+  // Webflow has it, so copy written in Supabase for pages not yet in Webflow is never cleared.
+  const CMP_COPY = [
+    ['name', 'title', text], ['subheading-paragraph', 'subheading', text], ['low-down', 'intro', html],
+    ['which-brand-1', 'choose_1', html], ['which-brand-2', 'choose_2', html], ['layers-2', 'construction_verdict', text],
+    ['firmness-comfort-support-2', 'firmness_comparison', text], ['other-factors-to-consider', 'factors_intro', html],
+    ['prices-sizes-2', 'prices_intro', text], ['final-verdict', 'final_verdict', html], ['decision-helper', 'decision_helper', text],
+    ['faq-subtitle', 'faq_subtitle', text], ['winner-rationale', 'winner_rationale', text],
+    ...[1, 2, 3, 4, 5].flatMap((n) => [[`q${n}`, `faq_question_${n}`, text], [`a${n}`, `faq_answer_${n}`, text]]),
+  ];
   const cmpIds = idMap(comparisons), cmpSlugs = bySlug(comparisons);
   const cmpUpdates = items('mattress-comparisons').map((i) => {
     const id = resolve(i, cmpIds, cmpSlugs);
     if (!id) return null;
     const f = i.fieldData;
+    const copy = Object.fromEntries(CMP_COPY.map(([wfKey, col, fn]) => [col, fn(f[wfKey])]).filter(([, v]) => v != null));
     return { id, fields: {
       author_id: authorIds.get(f.author) || null, editor_id: authorIds.get(f['edited-by']) || null,
       score_1: text(f.score), score_2: text(f['mattress-2-score']), webflow_created_at: i.createdOn || null,
+      content_updated_at: i.lastUpdated || null,
       publish_status: state(i),
+      ...copy,
     } };
   }).filter(Boolean);
   await patchById('mattress_comparisons', cmpUpdates);

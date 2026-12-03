@@ -25,6 +25,7 @@ Task #131. Applied to production on 2 Dec 2026 with Steven's go-ahead. File name
 | `20261203143900_site_article_pages.sql` | `articles.faqs_html` (the FAQ rich text with its links, mapped by the export), `mu_author_card()`, and the views for the article lists, authors, categories, tags and glossary (`site_article_list_v`, `site_author_v`, `site_category_v`, `site_tag_v`, `site_glossary_v`). Published items only. |
 | `20261203143946_site_article_related_by_category.sql` | `site_article_v`: a published article with its category, tags, author, editor and related articles (same category, newest first, up to 5). |
 | `20261203145113_site_article_author_inline.sql` | `site_article_v` builds the author, editor and reviewer cards itself; drops `mu_author_card()`, which the read-only role couldn't use. |
+| `20261203150649_site_comparison_pages.sql` | `mattress_comparisons.content_updated_at` (Webflow's copy date, kept by the nightly refresh), `site_comparison_v` (one comparison article) and `site_comparison_list_v` (the list). |
 
 Checks on 2 Dec 2026:
 - Dry run first: all applied inside one transaction on production and rolled back.
