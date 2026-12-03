@@ -1,5 +1,7 @@
 ---
 // Breadcrumb (Figma 29:8218): Paragraph SM, "/" separators in slate grey; the last item is the page.
+// Always one line: when it doesn't fit, the page name is cut short with "…" first (CSS only, so the
+// full name stays in the HTML for screen readers and matches the breadcrumb schema).
 interface Props { items: { name: string; href?: string }[] }
 const { items } = Astro.props;
 ---
@@ -14,8 +16,10 @@ const { items } = Astro.props;
   </ol>
 </nav>
 <style>
-  .crumbs ol { display: flex; flex-wrap: wrap; gap: 0.25rem; list-style: none; margin: 0; padding: 0; }
-  .crumbs li { display: inline-flex; gap: 0.25rem; }
+  .crumbs ol { display: flex; gap: 0.25rem; min-width: 0; list-style: none; margin: 0; padding: 0; }
+  .crumbs li { display: flex; gap: 0.25rem; min-width: 0; flex: 0 1 auto; white-space: nowrap; }
+  .crumbs li:last-child { flex-shrink: 1000; min-width: 4em; }
+  .crumbs li > :last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; padding-bottom: 0.125rem; }
   .crumbs a { text-decoration: underline; }
   .sep { color: var(--color-slate-grey); }
 </style>

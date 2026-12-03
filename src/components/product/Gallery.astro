@@ -1,54 +1,56 @@
 ---
-// Gallery (Figma 91:3451): one image at a time, square, white ground; arrows on desktop, swipe on
-// mobile (scroll snap), dots when there's more than one image.
+// Gallery (Figma 91:3451): square, white ground, light border. Desktop: one image at a time with
+// arrows. Phones: swipe (scroll snap); with more than one image the next one peeks in from the
+// screen edge instead of arrows or dots. The box is the same height either way, so pages with one
+// image and pages with several line up the same.
 import Icon from '../Icon.astro';
 import { asset } from '../../lib/assets';
 interface Props { images: { url: string; alt: string }[] }
 const images = Astro.props.images.filter((i) => i.url);
+const many = images.length > 1;
 ---
-<div class="gallery" data-gallery>
+<div class:list={['gallery', many && 'gallery--many']} data-gallery>
   <div class="gallery__track" data-gallery-track tabindex="0" aria-label="Mattress images">
     {images.map((img, i) => (
-      <figure class="gallery__slide">
+      <figure class="gallery__slide" aria-label={many ? `Image ${i + 1} of ${images.length}` : undefined}>
         <img src={asset(img.url)} alt={img.alt} width="800" height="800" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} decoding="async" />
       </figure>
     ))}
   </div>
-  {images.length > 1 && (
+  {many && (
     <>
       <button type="button" class="gallery__nav gallery__nav--prev" data-gallery-prev aria-label="Previous image"><Icon name="chevron-left" /></button>
       <button type="button" class="gallery__nav gallery__nav--next" data-gallery-next aria-label="Next image"><Icon name="chevron-right" /></button>
-      <div class="gallery__dots" aria-hidden="true">
-        {images.map((_, i) => <span class:list={['dot', i === 0 && 'is-active']} />)}
-      </div>
     </>
   )}
 </div>
 <style>
-  .gallery { position: relative; aspect-ratio: 1; border-radius: var(--radius-card); overflow: hidden; background: var(--color-white); }
-  .gallery__track { display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .gallery { position: relative; aspect-ratio: 1; }
+  .gallery__track { position: relative; display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: var(--radius-card); }
   .gallery__track::-webkit-scrollbar { display: none; }
-  .gallery__slide { flex: 0 0 100%; margin: 0; scroll-snap-align: center; display: grid; place-items: center; }
+  .gallery__slide { flex: 0 0 100%; margin: 0; scroll-snap-align: start; display: grid; place-items: center; overflow: hidden; border: 1px solid var(--color-extra-light-grey); border-radius: var(--radius-card); background: var(--color-white); }
   .gallery__slide img { width: 100%; height: 100%; object-fit: contain; }
   .gallery__nav { position: absolute; top: 50%; translate: 0 -50%; display: grid; place-items: center; width: 2rem; height: 2rem; border: 0; border-radius: 50%; background: var(--color-white); box-shadow: 0 1px 4px rgb(8 8 9 / 0.12); cursor: pointer; }
   .gallery__nav--prev { left: 0.75rem; }
   .gallery__nav--next { right: 0.75rem; }
-  .gallery__dots { position: absolute; bottom: 0.75rem; left: 50%; translate: -50% 0; display: flex; gap: 0.25rem; padding: 0.3125rem 0.375rem; border-radius: var(--radius-pill); background: rgb(128 128 128 / 0.6); }
-  .dot { width: 0.375rem; height: 0.375rem; border-radius: 3px; background: var(--color-white); transition: width 150ms ease; }
-  .dot.is-active { width: 0.875rem; }
-  @media (max-width: 767px) { .gallery__nav { display: none; } }
+  @media (max-width: 767px) {
+    .gallery__nav { display: none; }
+    /* Several images: the track runs to both screen edges so the next (and previous) image peeks in. */
+    .gallery--many .gallery__track { gap: 0.75rem; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); border-radius: 0; }
+    .gallery--many .gallery__slide { flex-basis: 85%; }
+  }
 </style>
 <script>
   document.querySelectorAll<HTMLElement>('[data-gallery]').forEach((root) => {
     const track = root.querySelector<HTMLElement>('[data-gallery-track]');
     if (!track) return;
-    const dots = [...root.querySelectorAll<HTMLElement>('.dot')];
-    const count = track.children.length;
-    const index = () => Math.round(track.scrollLeft / track.clientWidth);
-    const go = (i: number) => track.scrollTo({ left: ((i + count) % count) * track.clientWidth, behavior: 'smooth' });
+    const slides = [...track.children] as HTMLElement[];
+    const count = slides.length;
+    const left = (i: number) => slides[i].offsetLeft - slides[0].offsetLeft;
+    const index = () => slides.reduce((best, _, i) => (Math.abs(left(i) - track.scrollLeft) < Math.abs(left(best) - track.scrollLeft) ? i : best), 0);
+    const go = (i: number) => track.scrollTo({ left: left((i + count) % count), behavior: 'smooth' });
     root.querySelector('[data-gallery-prev]')?.addEventListener('click', () => go(index() - 1));
     root.querySelector('[data-gallery-next]')?.addEventListener('click', () => go(index() + 1));
-    track.addEventListener('scroll', () => { const i = index(); dots.forEach((d, n) => d.classList.toggle('is-active', n === i)); }, { passive: true });
     track.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') go(index() + 1); if (e.key === 'ArrowLeft') go(index() - 1); });
   });
 </script>
