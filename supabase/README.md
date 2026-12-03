@@ -18,6 +18,7 @@ Task #131. Applied to production on 2 Dec 2026 with Steven's go-ahead. File name
 | `20261202220436_site_view_function_grants.sql` | Lets the site's key run the two formatting functions the site views use (`mu_gbp_short`, `mu_ordinal_date`). Until this, the site's key could read `site_stats_v` but not `site_variant_v` or `site_model_v`. |
 | `20261202224807_site_model_page.sql` | `site_model_v` gains what the model page shows below the fold: every size's retailer prices for the "Prices and sizes" switcher, up to four other mattresses from the brand, up to four similar mattresses (same price range, other brands, same type first, then closest price), and images for the comparison cards. |
 | `20261202225022_site_model_page_speed.sql` | The same view, read faster: about 400 ms down to about 130 ms per model page, with identical output (checked on 40 models). |
+| `20261203085722_site_taxonomy_pages.sql` | `site_brand_v`, `site_retailer_v`, `site_taxonomy_v` (firmness, type, sleeping position) and `site_size_page_v`: what the brand, retailer, firmness, type, position and size pages and their hubs show around the listing (content, FAQs, similar brands, comparisons, articles, counts). Only items with a page on live are listed. The listings themselves read rpc `mu_scope_grid`, as live. |
 
 Checks on 2 Dec 2026:
 - Dry run first: all applied inside one transaction on production and rolled back.

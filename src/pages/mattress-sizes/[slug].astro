@@ -1,0 +1,64 @@
+---
+// Size page: /mattress-sizes/[slug]. H1, intro, every mattress made in this size with its price in
+// this size (rpc mu_scope_grid, scope size), then the body and FAQs, as the live template. Live shows
+// the body twice (above and below the list); it shows once here, below the list.
+import ScopedLayout from '../../components/listings/ScopedLayout.astro';
+import Prose from '../../components/content/Prose.astro';
+import { getSizePage } from '../../lib/data/taxonomy';
+import { scopedListing, unavailable, notFound, collectionSchema, SupabaseError } from '../../lib/listing-page';
+import { cleanHtml } from '../../lib/format';
+import { assetsInHtml } from '../../lib/assets';
+import { SITE } from '../../config/site';
+
+const slug = Astro.params.slug ?? '';
+const base = `/mattress-sizes/${slug}`;
+let z, L;
+try {
+  z = await getSizePage(slug);
+  if (!z) return notFound();
+  L = await scopedListing(Astro, 'size', slug, base);
+} catch (e) {
+  if (e instanceof SupabaseError) return unavailable();
+  throw e;
+}
+const h1 = z.h1 || `${z.name} Mattresses`;
+const body = assetsInHtml(cleanHtml(z.body_html));
+const faq = assetsInHtml(cleanHtml(z.faq_html));
+const schema = collectionSchema({
+  origin: SITE.origin,
+  path: base,
+  name: h1,
+  description: z.meta_description,
+  crumbs: [{ name: 'Home', path: '/' }, { name: 'Mattress Sizes', path: '/mattress-sizes' }, { name: z.name }],
+});
+---
+<ScopedLayout
+  title={z.meta_title || h1}
+  description={z.meta_description || ''}
+  canonical={L.canonical}
+  noindex={L.noindex}
+  schema={schema}
+  crumbs={[{ name: 'Home', href: '/' }, { name: 'Mattress Sizes', href: '/mattress-sizes' }, { name: z.name }]}
+  h1={h1}
+  introHtml={assetsInHtml(cleanHtml(z.intro_html))}
+  list={{ heading: `All ${z.name} mattresses`, checked: L.grid.checked }}
+  result={L.result}
+  state={L.state}
+  basePath={base}
+>
+  {(body || faq) && (
+    <section class="long">
+      <Prose html={body} />
+      {faq && (
+        <div class="faq">
+          <h2>Frequently asked questions</h2>
+          <Prose html={faq} />
+        </div>
+      )}
+    </section>
+  )}
+</ScopedLayout>
+<style>
+  .long { display: flex; flex-direction: column; gap: 2.5rem; }
+  .faq h2 { margin: 0 0 0.5rem; }
+</style>

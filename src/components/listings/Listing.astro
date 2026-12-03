@@ -15,13 +15,13 @@ interface Props { result: ListingResult; state: ListingState; basePath: string; 
 const { result: r, state: st, basePath, noun = 'mattresses' } = Astro.props;
 const n = (x: number) => x.toLocaleString('en-GB');
 const filtered = isFiltered(st);
-const activeCount = FACETS.reduce((a, f) => a + st.sel[f].size, 0) + (st.min !== null || st.max !== null ? 1 : 0) + (st.sale ? 1 : 0) + (st.direct ? 1 : 0);
+const activeCount = FACETS.reduce((a, f) => a + st.sel[f].size, 0) + (st.min !== null || st.max !== null ? 1 : 0) + (st.sale ? 1 : 0) + (st.direct ? 1 : 0) + (st.cheapest ? 1 : 0);
 const first = (r.page - 1) * PAGE_SIZE + 1;
 const last = Math.min(r.total, r.page * PAGE_SIZE);
 const nextHref = r.page < r.pages ? basePath + stateQuery(st, { page: r.page + 1 }) : null;
 const restLeft = Math.min(PAGE_SIZE, r.total - last);
 const sortHref = (k: string) => basePath + stateQuery(st, { sort: (st.sort === k ? 'featured' : k) as ListingState['sort'], page: 1 });
-const clearHref = basePath + stateQuery({ ...st, sel: { size: new Set(), brand: new Set(), firmness: new Set(), construction: new Set() }, min: null, max: null, sale: false, direct: false, q: '' }, { page: 1 });
+const clearHref = basePath + stateQuery({ ...st, sel: { size: new Set(), brand: new Set(), firmness: new Set(), construction: new Set() }, min: null, max: null, sale: false, direct: false, cheapest: false, q: '' }, { page: 1 });
 const summary = (f: (typeof FACETS)[number]) => r.facets[f].filter((o) => o.selected).map((o) => o.name).join(', ');
 const priceSummary = st.min !== null || st.max !== null
   ? st.min !== null && st.max !== null ? `${money(st.min)} to ${money(st.max)}` : st.max !== null ? `Under ${money(st.max)}` : `From ${money(st.min!)}`
@@ -40,7 +40,7 @@ const groups: { key: string; title: string; summary: string }[] = [
   { key: 'brand', title: FACET_LABELS.brand, summary: summary('brand') },
   { key: 'firmness', title: FACET_LABELS.firmness, summary: summary('firmness') },
   { key: 'construction', title: FACET_LABELS.construction, summary: summary('construction') },
-];
+].filter((g) => !(g.key in r.facets) || r.facets[g.key as (typeof FACETS)[number]].length > 0);
 ---
 <section class="listing" data-listing data-base={basePath} aria-label="Mattresses">
   <div class="toolbar" data-toolbar>
@@ -298,7 +298,7 @@ const groups: { key: string; title: string; summary: string }[] = [
         else sp.set(k, val);
       }
       for (const k of ['size', 'brand', 'firmness', 'construction']) if (lists[k]) sp.set(k, lists[k].sort().join(','));
-      const order = ['size', 'brand', 'firmness', 'construction', 'min', 'max', 'sale', 'direct', 'q', 'sort'];
+      const order = ['size', 'brand', 'firmness', 'construction', 'min', 'max', 'sale', 'direct', 'cheapest', 'q', 'sort'];
       const out = new URLSearchParams();
       for (const k of order) if (sp.has(k)) out.set(k, sp.get(k)!);
       const s = out.toString().replace(/%2C/g, ',');

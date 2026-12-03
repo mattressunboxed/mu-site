@@ -1,0 +1,44 @@
+---
+// /brands: every brand with a page, grouped A to D, E to L, M to R and S to Z, as the live hub.
+import HubLayout from '../../components/content/HubLayout.astro';
+import NameCard from '../../components/content/NameCard.astro';
+import { getBrands } from '../../lib/data/taxonomy';
+import { hubSchema, unavailable, SupabaseError } from '../../lib/listing-page';
+import { SITE } from '../../config/site';
+
+let brands;
+try { brands = await getBrands(); } catch (e) { if (e instanceof SupabaseError) return unavailable(); throw e; }
+const GROUPS = [['a-d', 'A - D', /^[a-d0-9]/i], ['e-l', 'E - L', /^[e-l]/i], ['m-r', 'M - R', /^[m-r]/i], ['s-z', 'S - Z', /^[s-z]/i]] as const;
+const groups = GROUPS.map(([id, label, re]) => ({ id, label, items: brands.filter((b) => re.test(b.name.trim())) })).filter((g) => g.items.length);
+const description = 'Discover top mattress brands and their offerings at Mattress Unboxed. Read in-depth stats, compare prices, and find the perfect mattress for your needs!';
+const schema = hubSchema({ origin: SITE.origin, path: '/brands', name: 'Mattress Brands', description, listId: 'brandlist', listName: 'Mattress brands tracked by Mattress Unboxed', ordered: true, items: brands.map((b) => ({ name: b.name, path: `/brands/${b.slug}` })), crumb: 'Brands' });
+---
+<HubLayout
+  title="Top Mattress Brands | Buy Online & Compare Prices"
+  description={description}
+  schema={schema}
+  crumb="Brands"
+  h1="Top UK mattress brands."
+  intro={[
+    "Hundreds of brands, from the bed-in-a-box names you'll have seen advertised to British manufacturers going back to the 1800s.",
+    'Some mattress brands are household names, like Simba or Emma. Others are own-label ranges built for and sold exclusively by a single retailer, like Therapur at Dreams or Horizon at Mattress Online. Prices are checked & updated daily across our retail partners.',
+  ]}
+>
+  <nav class="jump p-sm" aria-label="Brands by letter">View brands: {groups.map((g) => <a href={`#${g.id}`}>{g.label}</a>)}</nav>
+  {groups.map((g) => (
+    <section id={g.id} class="group">
+      <h2>{g.label}</h2>
+      <ul class="hub">
+        {g.items.map((b) => <li><NameCard href={`/brands/${b.slug}`} name={b.name} line={b.model_count ? `${b.model_count} mattress${b.model_count === 1 ? '' : 'es'}` : null} /></li>)}
+      </ul>
+    </section>
+  ))}
+  <p class="p-sm">Currently viewing: Mattress brands. <a href="/retailers">View mattress retailers</a></p>
+</HubLayout>
+<style>
+  .jump { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: -1rem; }
+  .jump a { text-decoration: underline; }
+  .group { scroll-margin-top: 1rem; }
+  .group h2 { margin: 0 0 1rem; }
+  p a { text-decoration: underline; }
+</style>

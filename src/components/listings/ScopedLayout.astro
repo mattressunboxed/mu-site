@@ -1,0 +1,95 @@
+---
+// Shared layout for the brand, retailer, firmness, type, sleeping position and size pages:
+// breadcrumb, hero (optional logo, H1, stats, intro), editorial picks (shown from three picks, as
+// live), the listing with its heading, then whatever the page adds in the default slot.
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../product/Breadcrumbs.astro';
+import Listing from './Listing.astro';
+import PickCard from './PickCard.astro';
+import Prose from '../content/Prose.astro';
+import { asset } from '../../lib/assets';
+import type { ListingModel, ListingResult, ListingState } from '../../lib/data/listings';
+
+interface Props {
+  title: string;
+  description: string;
+  canonical: string;
+  noindex: boolean;
+  schema: Record<string, unknown>[];
+  image?: string;
+  crumbs: { name: string; href?: string }[];
+  h1: string;
+  introHtml?: string;
+  logo?: { url: string | null; alt?: string | null } | null;
+  stats?: { label: string; value: number }[];
+  picks?: { heading: string; intro?: string; items: ListingModel[] };
+  list: { heading: string; intro?: string; checked?: string | null; emptyText?: string };
+  result: ListingResult;
+  state: ListingState;
+  basePath: string;
+}
+const p = Astro.props;
+const picks = p.picks && p.picks.items.length >= 3 ? p.picks.items.slice(0, 8) : [];
+const checked = p.list.checked ? new Date(p.list.checked) : null;
+const checkedText = checked && !isNaN(checked.getTime()) ? checked.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/London' }) : null;
+---
+<Base title={p.title} description={p.description} canonical={p.canonical} noindex={p.noindex} schema={p.schema} image={p.image}>
+  <div class="container page">
+    <Breadcrumbs items={p.crumbs} />
+    <header class="hero">
+      {p.logo?.url && <img class="hero__logo" src={asset(p.logo.url)} alt={p.logo.alt || ''} width="72" height="72" />}
+      <h1>{p.h1}</h1>
+      {p.stats && p.stats.length > 0 && (
+        <ul class="hero__stats">
+          {p.stats.map((s) => <li><span class="semibold">({s.value.toLocaleString('en-GB')})</span> {s.label}</li>)}
+        </ul>
+      )}
+      {p.introHtml && <Prose html={p.introHtml} />}
+      <slot name="hero" />
+    </header>
+
+    {picks.length > 0 && p.picks && (
+      <section class="picks" id="best-picks">
+        <div class="head">
+          <h2>{p.picks.heading}</h2>
+          {p.picks.intro && <p>{p.picks.intro}</p>}
+        </div>
+        <ul class="picks__grid">
+          {picks.map((m) => <li><PickCard pick={m} /></li>)}
+        </ul>
+      </section>
+    )}
+
+    {p.result.all > 0 ? (
+      <section class="all" id="all">
+        <div class="head">
+          <h2>{p.list.heading}</h2>
+          {p.list.intro && <p>{p.list.intro}</p>}
+          {checkedText && <p class="p-sm grey">Prices last checked {checkedText}</p>}
+        </div>
+        <Listing result={p.result} state={p.state} basePath={p.basePath} />
+      </section>
+    ) : p.list.emptyText ? (
+      <p class="grey">{p.list.emptyText}</p>
+    ) : null}
+
+    <slot />
+  </div>
+</Base>
+<style>
+  .page { display: flex; flex-direction: column; gap: 3.5rem; padding-top: 1rem; padding-bottom: 6rem; }
+  .page > :global(.crumbs) { margin-bottom: -2.5rem; }
+  .hero { display: flex; flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+  .hero h1 { margin: 0; }
+  .hero__logo { width: 4.5rem; height: 4.5rem; border: 1px solid var(--color-extra-light-grey); border-radius: 50%; object-fit: cover; }
+  .hero__stats { display: flex; gap: 1.25rem; list-style: none; margin: 0; padding: 0; }
+  .head { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1.5rem; max-width: 46rem; }
+  .head h2, .head p { margin: 0; }
+  .grey { color: var(--color-slate-grey); }
+  .picks { margin-inline: calc(-1 * var(--gutter)); padding: 2.5rem var(--gutter); border-radius: var(--radius-card); background: var(--color-peach); }
+  .picks__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem 1.5rem; list-style: none; margin: 0; padding: 0; }
+  .all > .head { margin-bottom: 0.5rem; }
+  @media (max-width: 1199px) { .picks__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 991px) { .picks__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 599px) { .picks__grid { grid-template-columns: minmax(0, 1fr); } .page { gap: 2.5rem; } .page > :global(.crumbs) { margin-bottom: -1.5rem; } }
+</style>

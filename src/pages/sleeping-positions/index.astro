@@ -1,0 +1,24 @@
+---
+// /sleeping-positions: the four sleeping positions, as the live hub.
+import HubLayout from '../../components/content/HubLayout.astro';
+import NameCard from '../../components/content/NameCard.astro';
+import { getTaxonomies } from '../../lib/data/taxonomy';
+import { hubSchema, unavailable, SupabaseError } from '../../lib/listing-page';
+import { SITE } from '../../config/site';
+
+let items;
+try { items = await getTaxonomies('position'); } catch (e) { if (e instanceof SupabaseError) return unavailable(); throw e; }
+const schema = hubSchema({ origin: SITE.origin, path: '/sleeping-positions', name: 'Sleeping Positions', description: 'Sleeping positions and their impact on comfort, pain and sleep quality.', listId: 'positionlist', listName: 'Sleeping positions', items: items.map((t) => ({ name: t.name, path: `/sleeping-positions/${t.slug}` })), crumb: 'Sleeping Positions' });
+---
+<HubLayout
+  title="Sleeping Positions - a helpful guide | Improve your sleep quality"
+  description="Learn about sleeping positions and their impact on your health. How to choose the best sleeping position for comfort, pain relief, and overall sleep quality."
+  schema={schema}
+  crumb="Sleeping Positions"
+  h1="Sleeping Positions"
+  intro={['The way you sleep changes what a mattress needs to do. Side sleepers need a surface that lets the shoulders and hips sink in, while back and stomach sleepers usually need firmer support.']}
+>
+  <ul class="hub">
+    {items.map((t) => <li><NameCard href={`/sleeping-positions/${t.slug}`} name={t.name} line={t.h1} heading="h2" /></li>)}
+  </ul>
+</HubLayout>

@@ -1,0 +1,23 @@
+---
+// Small linked card used on the hubs and "Similar brands": optional logo, a name and a short line.
+import { asset } from '../../lib/assets';
+interface Props { href: string; name: string; line?: string | null; logo?: string | null; heading?: 'h2' | 'h3' }
+const { href, name, line, logo, heading = 'h3' } = Astro.props;
+const H = heading;
+---
+<a class="nc" href={href}>
+  {logo && <img class="nc__logo" src={asset(logo)} alt="" width="40" height="40" loading="lazy" />}
+  <span class="nc__text">
+    <H class="nc__name">{name}</H>
+    {line && <span class="p-xs grey">{line}</span>}
+  </span>
+</a>
+<style>
+  .nc { display: flex; align-items: center; gap: 0.75rem; height: 100%; padding: 1rem; border: 1px solid var(--color-extra-light-grey); border-radius: var(--radius-card); text-decoration: none; color: var(--color-black); }
+  .nc:hover { border-color: var(--color-light-grey); }
+  .nc:hover .nc__name { text-decoration: underline; }
+  .nc__logo { flex: none; width: 2.5rem; height: 2.5rem; border-radius: 50%; object-fit: cover; border: 1px solid var(--color-extra-light-grey); }
+  .nc__text { display: flex; flex-direction: column; gap: 0.125rem; min-width: 0; }
+  .nc__name { margin: 0; font-size: var(--p-body-size); font-weight: var(--weight-semibold); letter-spacing: 0; line-height: var(--lh-body); }
+  .grey { color: var(--color-slate-grey); }
+</style>

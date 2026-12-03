@@ -1,0 +1,61 @@
+---
+// Firmness, mattress type and sleeping position pages share one template, as on live: H1, intro,
+// editorial picks, every matching mattress, then the long-form body and FAQs.
+import ScopedLayout from './ScopedLayout.astro';
+import Prose from '../content/Prose.astro';
+import type { TaxonomyKind, TaxonomyPage } from '../../lib/data/taxonomy';
+import { collectionSchema, type ScopedListing } from '../../lib/listing-page';
+import { cleanHtml } from '../../lib/format';
+import { assetsInHtml } from '../../lib/assets';
+import { SITE } from '../../config/site';
+
+interface Props { kind: TaxonomyKind; t: TaxonomyPage; L: ScopedListing }
+const { kind, t, L } = Astro.props;
+const K = {
+  firmness: { scope: 'firmness', path: '/firmness', crumb: 'Firmness', picks: 'Our picks at this firmness', list: () => 'Every mattress at this firmness' },
+  type: { scope: 'type', path: '/mattress-type', crumb: 'Mattress Type', picks: 'Our picks of this type', list: (n: string) => `All ${n} Mattresses` },
+  position: { scope: 'position', path: '/sleeping-positions', crumb: 'Sleeping Positions', picks: 'Our picks for this sleeping position', list: () => 'Every mattress that suits this position' },
+}[kind];
+const base = `${K.path}/${t.slug}`;
+const h1 = t.h1 || `${t.name} Mattresses`;
+const schema = collectionSchema({
+  origin: SITE.origin,
+  path: base,
+  name: h1,
+  description: t.meta_description,
+  crumbs: [{ name: 'Home', path: '/' }, { name: K.crumb, path: K.path }, { name: t.name }],
+});
+const body = assetsInHtml(cleanHtml(t.body_html));
+const faq = assetsInHtml(cleanHtml(t.faq_html));
+---
+<ScopedLayout
+  title={t.meta_title || h1}
+  description={t.meta_description || ''}
+  canonical={L.canonical}
+  noindex={L.noindex}
+  schema={schema}
+  crumbs={[{ name: 'Home', href: '/' }, { name: K.crumb, href: K.path }, { name: t.name }]}
+  h1={h1}
+  introHtml={assetsInHtml(cleanHtml(t.intro_html))}
+  picks={{ heading: K.picks, items: L.grid.picks }}
+  list={{ heading: K.list(t.name), checked: L.grid.checked }}
+  result={L.result}
+  state={L.state}
+  basePath={base}
+>
+  {(body || faq) && (
+    <section class="long">
+      <Prose html={body} />
+      {faq && (
+        <div class="faq">
+          <h2>Frequently asked questions</h2>
+          <Prose html={faq} />
+        </div>
+      )}
+    </section>
+  )}
+</ScopedLayout>
+<style>
+  .long { display: flex; flex-direction: column; gap: 2.5rem; }
+  .faq h2 { margin: 0 0 0.5rem; }
+</style>

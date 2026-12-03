@@ -1,0 +1,38 @@
+---
+// Editorial pick (live "Our picks" grids, rpc mu_scope_grid picks): photo, the pick's role, brand,
+// name, why it made the list, firmness and depth, and the from price. Links to the mattress page.
+import { asset } from '../../lib/assets';
+import { money, type ListingModel } from '../../lib/data/listings';
+interface Props { pick: ListingModel }
+const { pick: p } = Astro.props;
+const href = typeof p.link === 'string' && p.link.startsWith('/') && !p.link.startsWith('//') ? p.link : `/mattress/${p.slug}`;
+const price = p.price ?? p.from_price;
+const specs = [p.firmness || p.firmness_text, p.depth_cm ? `${p.depth_cm}cm` : null].filter(Boolean).join(', ');
+---
+<article class="pick">
+  <a class="pick__img" href={href} tabindex="-1" aria-hidden="true">
+    {p.image_url && <img src={asset(p.image_url)} alt="" width="320" height="200" loading="lazy" decoding="async" />}
+    {p.role_label && <span class="pick__role p-xs semibold">{p.role_label}</span>}
+  </a>
+  <div class="pick__body">
+    {p.brand && <p class="eyebrow grey">{p.brand}</p>}
+    <h3 class="pick__name"><a href={href}>{p.short_name || p.name}</a></h3>
+    {p.justification && <p class="p-sm">{p.justification}</p>}
+    {specs && <p class="p-xs grey">{specs}</p>}
+  </div>
+  {price != null && <p class="pick__price p-sm">From <span class="semibold">{money(Number(price))}</span></p>}
+</article>
+<style>
+  .pick { position: relative; display: flex; flex-direction: column; gap: 0.75rem; height: 100%; }
+  .pick__img { position: relative; display: block; aspect-ratio: 16 / 10; border-radius: var(--radius-card); overflow: hidden; background: var(--color-off-white); }
+  .pick__img img { width: 100%; height: 100%; object-fit: contain; }
+  .pick__role { position: absolute; left: 0.75rem; top: 0.75rem; padding: 0.125rem 0.5rem; border-radius: var(--radius-pill); background: var(--color-black); color: var(--color-white); }
+  .pick__body { display: flex; flex-direction: column; gap: 0.375rem; flex: 1; }
+  .pick__body p { margin: 0; }
+  .pick__name { margin: 0; font-size: var(--p-body-size); font-weight: var(--weight-semibold); letter-spacing: 0; }
+  .pick__name a { text-decoration: none; }
+  .pick__name a::after { content: ''; position: absolute; inset: 0; }
+  .pick__name a:hover { text-decoration: underline; }
+  .pick__price { margin: 0; }
+  .grey { color: var(--color-slate-grey); }
+</style>

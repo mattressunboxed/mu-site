@@ -1,0 +1,24 @@
+---
+// /firmness: the seven firmness levels, softest first, as the live hub.
+import HubLayout from '../../components/content/HubLayout.astro';
+import NameCard from '../../components/content/NameCard.astro';
+import { getTaxonomies } from '../../lib/data/taxonomy';
+import { hubSchema, unavailable, SupabaseError } from '../../lib/listing-page';
+import { SITE } from '../../config/site';
+
+let items;
+try { items = await getTaxonomies('firmness'); } catch (e) { if (e instanceof SupabaseError) return unavailable(); throw e; }
+const schema = hubSchema({ origin: SITE.origin, path: '/firmness', name: 'Mattress Firmness', description: 'How to choose the right mattress firmness for your sleep style, body type and comfort preferences.', listId: 'firmnesslist', listName: 'Mattress firmness levels', items: items.map((t) => ({ name: t.name, path: `/firmness/${t.slug}` })), crumb: 'Firmness' });
+---
+<HubLayout
+  title="Understanding Mattress Firmness | Find Your Perfect Sleep Fit"
+  description="Explore our helpful guide on mattress firmness. Learn how to choose the right firmness for your sleep style, body type, and comfort preferences."
+  schema={schema}
+  crumb="Firmness"
+  h1="Mattress firmness"
+  intro={['Find your perfect comfort level']}
+>
+  <ul class="hub">
+    {items.map((t, i) => <li><NameCard href={`/firmness/${t.slug}`} name={t.name} line={`${i + 1} on our 7-point scale`} /></li>)}
+  </ul>
+</HubLayout>

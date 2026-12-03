@@ -1,0 +1,18 @@
+---
+// Related article card: image and title, linking to the article.
+import { asset } from '../../lib/assets';
+interface Props { slug: string; title: string; image?: string | null; heading?: 'h2' | 'h3' }
+const { slug, title, image, heading = 'h3' } = Astro.props;
+const H = heading;
+---
+<a class="ac" href={`/articles/${slug}`}>
+  <span class="ac__img">{image && <img src={asset(image)} alt="" width="320" height="180" loading="lazy" decoding="async" />}</span>
+  <H class="ac__title">{title}</H>
+</a>
+<style>
+  .ac { display: flex; flex-direction: column; gap: 0.75rem; text-decoration: none; color: var(--color-black); }
+  .ac__img { display: block; aspect-ratio: 16 / 9; border-radius: var(--radius-card); overflow: hidden; background: var(--color-off-white); }
+  .ac__img img { width: 100%; height: 100%; object-fit: cover; }
+  .ac__title { margin: 0; font-size: var(--p-body-size); font-weight: var(--weight-semibold); letter-spacing: 0; line-height: var(--lh-body); }
+  .ac:hover .ac__title { text-decoration: underline; }
+</style>

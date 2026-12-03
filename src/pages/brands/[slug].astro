@@ -1,0 +1,143 @@
+---
+// Brand page: /brands/[slug]. Content, headings and SEO tags as the live Webflow template; the
+// listing is every mattress from the brand (rpc mu_scope_grid, scope brand).
+import ScopedLayout from '../../components/listings/ScopedLayout.astro';
+import Accordion from '../../components/product/Accordion.astro';
+import ComparisonCard from '../../components/product/ComparisonCard.astro';
+import NameCard from '../../components/content/NameCard.astro';
+import ArticleCard from '../../components/content/ArticleCard.astro';
+import Prose from '../../components/content/Prose.astro';
+import { getBrand } from '../../lib/data/taxonomy';
+import { scopedListing, unavailable, notFound, collectionSchema, SupabaseError } from '../../lib/listing-page';
+import { cleanHtml, richOrText } from '../../lib/format';
+import { SITE } from '../../config/site';
+
+const slug = Astro.params.slug ?? '';
+const base = `/brands/${slug}`;
+let b, L;
+try {
+  b = await getBrand(slug);
+  if (!b) return notFound();
+  L = await scopedListing(Astro, 'brand', slug, base);
+} catch (e) {
+  if (e instanceof SupabaseError) return unavailable();
+  throw e;
+}
+const name = b.name;
+const intro = cleanHtml(b.company_info_html);
+const details: [string, string][] = [
+  ['History', intro],
+  ['Warranty / Terms', b.guarantee_text ?? ''],
+  ['Trial period', b.trial_text ?? ''],
+  ['Delivery', b.delivery_text ?? ''],
+].filter(([, v]) => v) as [string, string][];
+const O = SITE.origin;
+const schema = collectionSchema({
+  origin: O,
+  path: base,
+  name: `${name} mattresses`,
+  description: b.meta_description,
+  dateModified: b.updated_at,
+  crumbs: [{ name: 'Home', path: '/' }, { name: 'Brands', path: '/brands' }, { name }],
+  about: { '@type': 'Brand', '@id': `${O}${base}#brand`, name },
+});
+---
+<ScopedLayout
+  title={b.meta_title || `${name} Mattresses: Prices & Deals`}
+  description={b.meta_description || `Compare ${name} mattress prices across UK retailers, with every model and the latest deals.`}
+  canonical={L.canonical}
+  noindex={L.noindex}
+  schema={schema}
+  crumbs={[{ name: 'Home', href: '/' }, { name: 'Brands', href: '/brands' }, { name }]}
+  h1={`${name} mattresses & latest prices`}
+  logo={{ url: b.logo_url, alt: b.logo_alt }}
+  stats={[{ value: L.grid.models.length, label: 'Mattresses' }, ...(L.grid.retailer_total != null ? [{ value: L.grid.retailer_total, label: 'Retailers' }] : [])]}
+  introHtml={intro}
+  picks={{ heading: `Best ${name} mattresses right now`, intro: `These are our top ${name} picks. The best options for different sleepers and budgets.`, items: L.grid.picks }}
+  list={{ heading: `All ${name} mattresses`, intro: `Every ${name} mattress, with up-to-date prices. Choose a mattress to see full specs, sizes and the cheapest place to buy.`, emptyText: `We aren't tracking any ${name} mattresses for sale right now.` }}
+  result={L.result}
+  state={L.state}
+  basePath={base}
+>
+  {b.similar_brands.length > 0 && (
+    <section>
+      <h2 class="sh">Similar brands to {name}</h2>
+      <ul class="grid4">
+        {b.similar_brands.map((s) => <li><NameCard href={`/brands/${s.slug}`} name={s.name} logo={s.logo_url} /></li>)}
+      </ul>
+    </section>
+  )}
+
+  {b.comparisons.length > 0 && (
+    <section>
+      <h2 class="sh">{name} mattress comparisons</h2>
+      <ul class="grid3">
+        {b.comparisons.map((c) => <li><ComparisonCard item={c} /></li>)}
+      </ul>
+    </section>
+  )}
+
+  {b.articles.length > 0 && (
+    <section>
+      <h2 class="sh">Related articles &amp; guides</h2>
+      <ul class="grid4">
+        {b.articles.map((a) => <li><ArticleCard slug={a.slug} title={a.title} image={a.image_url} /></li>)}
+      </ul>
+    </section>
+  )}
+
+  <div class="accs">
+    {b.models.length > 0 && (
+      <Accordion title={`All ${name} mattresses`}>
+        <ul class="links p-sm">
+          {b.models.map((m) => <li><a href={`/mattress/${m.slug}`}>{m.name}</a></li>)}
+        </ul>
+      </Accordion>
+    )}
+    {details.length > 0 && (
+      <Accordion title="Brand details">
+        <h2 class="sub">About {name}</h2>
+        <p class="p-sm">The facts behind the brand. Who are {name}, where the mattresses are made, and what the guarantee actually covers.</p>
+        <dl class="facts p-sm">
+          {details.map(([k, v]) => (
+            <div><dt class="semibold">{k}</dt><dd>{k === 'History' ? <Prose html={v} /> : v}</dd></div>
+          ))}
+        </dl>
+      </Accordion>
+    )}
+    {b.faqs.length > 0 && (
+      <Accordion title="FAQs">
+        <h2 class="sub">{name} mattresses: frequently asked questions</h2>
+        <p class="p-sm">Quick answers to the most common {name} questions, from quality and firmness to warranties and where they're made.</p>
+        {b.faqs.map((f) => (
+          <div class="faq">
+            <h3>{f.q}</h3>
+            <div class="p-sm" set:html={richOrText(f.a)} />
+          </div>
+        ))}
+      </Accordion>
+    )}
+  </div>
+</ScopedLayout>
+<style>
+  .sh { margin: 0 0 1.5rem; }
+  .grid4, .grid3 { display: grid; gap: 1.5rem; list-style: none; margin: 0; padding: 0; }
+  .grid4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .grid3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .accs { display: flex; flex-direction: column; }
+  .links { columns: 2; column-gap: 2rem; list-style: none; margin: 0; padding: 0; }
+  .links li { padding: 0.25rem 0; break-inside: avoid; }
+  .links a { text-decoration: underline; }
+  .sub { margin: 0 0 0.5rem; font-size: var(--p-body-size); font-weight: var(--weight-semibold); letter-spacing: 0; }
+  .facts { display: flex; flex-direction: column; margin: 1rem 0 0; }
+  .facts > div { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 1rem; padding: 0.75rem 0; border-bottom: 1px solid var(--color-extra-light-grey); }
+  .facts dd { margin: 0; }
+  .faq h3 { margin: 1.25rem 0 0.25rem; font-size: var(--p-body-size); }
+  .faq :global(p) { margin: 0; }
+  @media (max-width: 991px) { .grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .grid3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 599px) {
+    .grid4, .grid3 { grid-template-columns: minmax(0, 1fr); }
+    .links { columns: 1; }
+    .facts > div { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
+  }
+</style>

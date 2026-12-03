@@ -88,6 +88,36 @@ check(/href="\/mattresses\/[a-z0-9-]+-uk-king"/.test(lfHtml), 'with one size cho
 const lp = await get('/mattresses?page=2');
 check(lp.status === 200 && /<link rel="canonical" href="https:\/\/www\.mattressunboxed\.co\.uk\/mattresses\?page=2"/.test(await lp.text()), '/mattresses?page=2 keeps its own canonical');
 
+// Brand, retailer, firmness, type, position and size pages and hubs (real Supabase data)
+const scoped = [
+  ['/brands/simba', /<title>Are Simba Mattresses Any Good\? Prices &amp; Deals<\/title>/, /<h1[^>]*>Simba mattresses &amp; latest prices<\/h1>/],
+  ['/retailers/dreams', /<title>Dreams Mattresses[^<]*<\/title>/, /<h1[^>]*>Dreams<\/h1>/],
+  ['/firmness/medium-firm', /<title>Medium Firm Mattresses UK[^<]*<\/title>/, /<h1[^>]*>Medium Firm Mattresses<\/h1>/],
+  ['/mattress-type/hybrid', /<title>Hybrid Mattresses UK[^<]*<\/title>/, /<h1[^>]*>Hybrid Mattresses<\/h1>/],
+  ['/sleeping-positions/side-sleeping', /<title>Best Mattress for Side Sleepers UK[^<]*<\/title>/, /<h1[^>]*>Best Mattresses for Side Sleepers<\/h1>/],
+  ['/mattress-sizes/uk-king', /<title>King Size Mattresses 150 x 200cm[^<]*<\/title>/, /<h1[^>]*>UK King Size Mattresses<\/h1>/],
+];
+for (const [path, title, h1] of scoped) {
+  const res = await get(path);
+  const body = await res.text();
+  const count = Number(((body.match(/data-count[^>]*>([\d,]+) mattresses/) || [])[1] || '0').replace(/,/g, ''));
+  check(res.status === 200 && title.test(body) && h1.test(body), `${path} returns 200 with the live title and H1 (${res.status})`);
+  check(count > 0 && /class="card"/.test(body), `${path} lists its mattresses (${count})`);
+  check(/"@type":"CollectionPage"/.test(body) && /"@type":"BreadcrumbList"/.test(body), `${path} has CollectionPage and BreadcrumbList schema`);
+  check(!/(cdn\.prod\.website-files\.com|uploads-ssl\.webflow\.com)\//.test(body), `${path} loads nothing from Webflow`);
+}
+check((await get('/brands/this-brand-does-not-exist')).status === 404, 'unknown brand returns 404');
+const sz = await (await get('/mattress-sizes/uk-king')).text();
+check(!/data-opts="size"/.test(sz), 'size page has no size filter (its own facet)');
+const rc = await get('/retailers/dreams?cheapest=1');
+check(rc.status === 200 && /Cheapest at Dreams/.test(await rc.text()), 'retailer page has the "Cheapest at" filter');
+const hubs = [['/brands', 'Top UK mattress brands.', '/brands/simba'], ['/retailers', 'Top UK mattress retailers', '/retailers/dreams'], ['/firmness', 'Mattress firmness', '/firmness/medium-firm'], ['/mattress-type', 'Mattress types', '/mattress-type/hybrid'], ['/sleeping-positions', 'Sleeping Positions', '/sleeping-positions/side-sleeping'], ['/mattress-sizes', 'Mattress sizes', '/mattress-sizes/uk-king']];
+for (const [path, h1, link] of hubs) {
+  const res = await get(path);
+  const body = await res.text();
+  check(res.status === 200 && body.includes(`>${h1}</h1>`) && body.includes(`href="${link}"`) && /"@type":"ItemList"/.test(body), `${path} hub returns 200 with its H1, links and ItemList`);
+}
+
 // Redirects (rules from Supabase; fire only where the page doesn't exist)
 const r1 = await get('/glossary/firm?utm_source=test');
 check(r1.status === 301 && r1.headers.get('location') === '/firmness/firm?utm_source=test', 'redirect rule fires, keeping the query');

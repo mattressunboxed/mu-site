@@ -1,0 +1,18 @@
+---
+// Long-form CMS text (intro, body and FAQ fields): headings, paragraphs, lists and links at a
+// readable measure. Pass cleaned HTML.
+interface Props { html: string; class?: string }
+const { html, class: cls } = Astro.props;
+---
+{html && <div class:list={['prose', cls]} set:html={html} />}
+<style>
+  .prose { max-width: 46rem; }
+  .prose :global(> :first-child) { margin-top: 0; }
+  .prose :global(> :last-child) { margin-bottom: 0; }
+  .prose :global(h2) { margin: 2.5rem 0 0.75rem; }
+  .prose :global(h3) { margin: 1.75rem 0 0.375rem; }
+  .prose :global(h2 + h3) { margin-top: 1rem; }
+  .prose :global(p) { margin: 0 0 1rem; }
+  .prose :global(ul), .prose :global(ol) { margin: 0 0 1rem; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; }
+  .prose :global(a) { text-decoration: underline; }
+</style>

@@ -1,0 +1,30 @@
+---
+// /retailers: every retailer with a page, as the live hub.
+import HubLayout from '../../components/content/HubLayout.astro';
+import NameCard from '../../components/content/NameCard.astro';
+import { getRetailers } from '../../lib/data/taxonomy';
+import { hubSchema, unavailable, SupabaseError } from '../../lib/listing-page';
+import { SITE } from '../../config/site';
+
+let rs;
+try { rs = await getRetailers(); } catch (e) { if (e instanceof SupabaseError) return unavailable(); throw e; }
+const description = 'Explore the best mattress retailers and their offerings at Mattress Unboxed. Compare top brands and find the perfect mattress for your needs!';
+const schema = hubSchema({ origin: SITE.origin, path: '/retailers', name: 'Mattress Retailers', description: 'The UK mattress retailers Mattress Unboxed tracks prices at, from high street names to brands selling direct.', listId: 'retailerlist', listName: 'Mattress retailers tracked by Mattress Unboxed', ordered: true, items: rs.map((r) => ({ name: r.name, path: `/retailers/${r.slug}` })), crumb: 'Retailers' });
+---
+<HubLayout
+  title="Best Mattress Retailers | Compare Top Brands & Buy Online"
+  description={description}
+  schema={schema}
+  crumb="Retailers"
+  h1="Top UK mattress retailers"
+  intro={[
+    'From high street mattress retailer names you already know to brands selling directly.',
+    'Where you buy can change the price as much as which mattress you choose. The same model is often sold by several retailers, sometimes under a slightly different name, so it pays to compare. Trial and returns terms differ between them too. We compare prices daily across our UK retail partners.',
+  ]}
+>
+  <ul class="hub">
+    {rs.map((r) => <li><NameCard href={`/retailers/${r.slug}`} name={r.name} line={r.model_count ? `${r.model_count} mattress${r.model_count === 1 ? '' : 'es'}` : null} /></li>)}
+  </ul>
+  <p class="p-sm">Currently viewing: Mattress retailers. <a href="/brands">View mattress brands</a></p>
+</HubLayout>
+<style>p a { text-decoration: underline; }</style>

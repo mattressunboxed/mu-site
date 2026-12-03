@@ -1,0 +1,18 @@
+---
+// /mattress-type/[slug]: see src/components/listings/TaxonomyTemplate.astro.
+import TaxonomyTemplate from '../../components/listings/TaxonomyTemplate.astro';
+import { getTaxonomy } from '../../lib/data/taxonomy';
+import { scopedListing, unavailable, notFound, SupabaseError } from '../../lib/listing-page';
+
+const slug = Astro.params.slug ?? '';
+let t, L;
+try {
+  t = await getTaxonomy('type', slug);
+  if (!t) return notFound();
+  L = await scopedListing(Astro, 'type', slug, '/mattress-type/' + slug);
+} catch (e) {
+  if (e instanceof SupabaseError) return unavailable();
+  throw e;
+}
+---
+<TaxonomyTemplate kind="type" t={t} L={L} />

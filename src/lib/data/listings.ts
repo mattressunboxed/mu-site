@@ -47,9 +47,26 @@ export interface ListingModel {
   depth_cm: number | null;
   trial_nights: number | null;
   retailer_count: number | null;
-  editorial_priority: number | null;
-  is_available: boolean | null;
+  editorial_priority?: number | null;
+  is_available?: boolean | null;
+  /** Scoped lists only (rpc mu_scope_grid) */
+  link?: string | null;
+  cheapest?: boolean | null;
+  price?: number | null;
+  role_label?: string | null;
+  justification?: string | null;
 }
+
+export type Scope = 'brand' | 'retailer' | 'firmness' | 'type' | 'position' | 'size';
+export interface ScopeGrid {
+  models: ListingModel[];
+  picks: ListingModel[];
+  scope_name: string | null;
+  retailer_total: number | null;
+  checked: string | null;
+  hide_construction: string[];
+}
+export interface ListingContext { scope: Scope; value: string; scopeName?: string | null; hideConstruction?: string[] }
 
 // ---------------------------------------------------------------------------------------------
 // Data
@@ -109,6 +126,62 @@ export async function getListingModels(waitUntil: (p: Promise<unknown>) => void)
   throw new SupabaseError('Listings unavailable');
 }
 
+const gridMemo = new Map<string, { at: number; grid: ScopeGrid }>();
+
+/** One page's list (rpc mu_scope_grid): its models, editorial picks and counts, cached like the full list. */
+export async function getScopeGrid(scope: Scope, value: string, waitUntil: (p: Promise<unknown>) => void): Promise<ScopeGrid> {
+  const key = `${scope}/${value}`;
+  const now = Date.now();
+  const mem = gridMemo.get(key);
+  if (mem && now - mem.at < MEMORY_MS) return mem.grid;
+  const fresh = `https://mu-site.internal/supabase/rpc/mu_scope_grid/${key}`;
+  const backup = `${fresh}/backup`;
+  const cache = typeof caches !== 'undefined' ? (caches as unknown as { default: Cache }).default : null;
+  const keep = (grid: ScopeGrid) => {
+    if (gridMemo.size > 60) gridMemo.delete(gridMemo.keys().next().value!);
+    gridMemo.set(key, { at: now, grid });
+    return grid;
+  };
+  const shape = (raw: Partial<ScopeGrid> | null): ScopeGrid => ({
+    models: raw?.models ?? [],
+    picks: raw?.picks ?? [],
+    scope_name: raw?.scope_name ?? null,
+    retailer_total: raw?.retailer_total ?? null,
+    checked: raw?.checked ?? null,
+    hide_construction: raw?.hide_construction ?? [],
+  });
+  if (cache) {
+    const hit = await cache.match(fresh).catch(() => undefined);
+    if (hit) return keep(shape(await hit.json()));
+  }
+  let body: string | null = null;
+  if (cfg.SUPABASE_URL && cfg.SUPABASE_READ_KEY) {
+    try {
+      const res = await fetch(`${cfg.SUPABASE_URL}/rest/v1/rpc/mu_scope_grid`, {
+        method: 'POST',
+        headers: { apikey: cfg.SUPABASE_READ_KEY, 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ p_scope: scope, p_value: value }),
+        signal: AbortSignal.timeout(8000),
+      });
+      if (res.ok) body = await res.text();
+    } catch {}
+  }
+  if (body && body.startsWith('{')) {
+    if (cache) {
+      const put = (k: string, ttl: number) =>
+        cache.put(k, new Response(body, { headers: { 'Content-Type': 'application/json', 'Cache-Control': `public, max-age=${ttl}` } })).catch(() => {});
+      waitUntil(Promise.all([put(fresh, FRESH_S), put(backup, BACKUP_S)]));
+    }
+    return keep(shape(JSON.parse(body)));
+  }
+  if (mem) return mem.grid;
+  if (cache) {
+    const old = await cache.match(backup).catch(() => undefined);
+    if (old) return keep(shape(await old.json()));
+  }
+  throw new SupabaseError('Listings unavailable');
+}
+
 // ---------------------------------------------------------------------------------------------
 // Filters in the address: ?brand=a,b&size=uk-king&firmness=…&construction=…&min=&max=&sale=1&direct=1&q=&sort=&page=
 // ---------------------------------------------------------------------------------------------
@@ -119,6 +192,7 @@ export const FACET_LABELS: Record<Facet, string> = { size: 'Size', brand: 'Brand
 export const COMPARE = [
   ['sale', 'On sale now'],
   ['direct', 'Cheaper than buying direct'],
+  ['cheapest', 'Cheapest here'],
 ] as const;
 export type CompareKey = (typeof COMPARE)[number][0];
 export const SORTS = [
@@ -138,6 +212,7 @@ export interface ListingState {
   max: number | null;
   sale: boolean;
   direct: boolean;
+  cheapest: boolean;
   q: string;
   sort: SortKey;
   page: number;
@@ -159,6 +234,7 @@ export function readState(url: URL): ListingState {
     max: num('max'),
     sale: sp.get('sale') === '1',
     direct: sp.get('direct') === '1',
+    cheapest: sp.get('cheapest') === '1',
     q: (sp.get('q') ?? '').slice(0, 80).trim(),
     sort,
     page,
@@ -174,6 +250,7 @@ export function stateQuery(st: ListingState, change: Partial<Omit<ListingState, 
   if (s.max !== null) sp.set('max', String(s.max));
   if (s.sale) sp.set('sale', '1');
   if (s.direct) sp.set('direct', '1');
+  if (s.cheapest) sp.set('cheapest', '1');
   if (s.q) sp.set('q', s.q);
   if (s.sort !== 'featured') sp.set('sort', s.sort);
   if (s.page > 1) sp.set('page', String(s.page));
@@ -182,7 +259,7 @@ export function stateQuery(st: ListingState, change: Partial<Omit<ListingState, 
 }
 
 export function isFiltered(st: ListingState): boolean {
-  return FACETS.some((f) => st.sel[f].size > 0) || st.min !== null || st.max !== null || st.sale || st.direct || Boolean(st.q);
+  return FACETS.some((f) => st.sel[f].size > 0) || st.min !== null || st.max !== null || st.sale || st.direct || st.cheapest || Boolean(st.q);
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -209,11 +286,22 @@ export interface ListingResult {
   cards: ListingCardData[];
   facets: Record<Facet, FacetOption[]>;
   compare: { key: CompareKey; label: string; count: number; selected: boolean }[];
+  forcedSize: string | null;
   price: { lo: number; hi: number; title: string } | null;
   chips: { label: string; href: string }[];
 }
 
-export function runListing(models: ListingModel[], st: ListingState, basePath: string): ListingResult {
+const OWN_FACET: Partial<Record<Scope, Facet>> = { brand: 'brand', firmness: 'firmness', size: 'size' };
+
+export function runListing(models: ListingModel[], st: ListingState, basePath: string, ctx?: ListingContext): ListingResult {
+  const own = ctx ? OWN_FACET[ctx.scope] : undefined;
+  if (own) st.sel[own] = new Set();
+  const forced = ctx?.scope === 'size' ? ctx.value : null;
+  const retailerPage = ctx?.scope === 'retailer';
+  if (!retailerPage) st.cheapest = false;
+  const hiddenConstruction = new Set(ctx?.hideConstruction ?? []);
+  const compareKeys = COMPARE.filter(([k]) => k !== 'cheapest' || retailerPage);
+  const compareOn = (k: CompareKey) => (k === 'sale' ? st.sale : k === 'direct' ? st.direct : st.cheapest);
   const sizeSel = st.sel.size;
   const sizeNames = new Map<string, { name: string; order: number }>();
   for (const m of models) (m.sizes ?? []).forEach((s, i) => { if (!sizeNames.has(s)) sizeNames.set(s, { name: m.size_names?.[i] || s, order: m.size_sort_orders?.[i] ?? 999 }); });
@@ -221,6 +309,7 @@ export function runListing(models: ListingModel[], st: ListingState, basePath: s
   const sizeName = (s: string) => (s === 'uk-king' ? 'King Size' : String(sizeNames.get(s)?.name ?? s).replace(/^UK /, ''));
   const hasOffer = (m: ListingModel, s: string) => Boolean(m.offers?.[s]?.[2]?.length);
   const shownSize = (m: ListingModel): string | null => {
+    if (forced) return forced;
     if (sizeSel.size) {
       let best: { s: string; p: number } | null = null;
       let first: string | null = null;
@@ -244,10 +333,10 @@ export function runListing(models: ListingModel[], st: ListingState, basePath: s
     }
     return { p: null as number | null, size: s, offer: null as SizeOffer | null };
   };
-  const priceSize = () => (sizeSel.size === 1 ? [...sizeSel][0] : sizeSel.size ? null : 'uk-king');
+  const priceSize = () => (forced ? forced : sizeSel.size === 1 ? [...sizeSel][0] : sizeSel.size ? null : 'uk-king');
   const filterPrice = (m: ListingModel) => {
     const s = priceSize();
-    if (s && !sizeSel.size) return hasOffer(m, s) ? Number(m.offers![s][2][0][1]) : null;
+    if (s && !sizeSel.size && !forced) return hasOffer(m, s) ? Number(m.offers![s][2][0][1]) : null;
     return priceFor(m).p;
   };
   const ladder = (m: ListingModel) => {
@@ -268,7 +357,7 @@ export function runListing(models: ListingModel[], st: ListingState, basePath: s
     out.sale = rows.some((r) => r[2] != null && Math.round(Number(r[2])) > Math.round(Number(r[1])));
     return out;
   };
-  const meets = (k: CompareKey, info: ReturnType<typeof ladder>) => (k === 'direct' ? info.gap >= 5 : info.sale);
+  const meets = (k: CompareKey, info: ReturnType<typeof ladder>, m: ListingModel) => (k === 'direct' ? info.gap >= 5 : k === 'cheapest' ? Boolean(m.cheapest) : info.sale);
 
   const tokens = norm(st.q).split(' ').filter((t) => t && !STOP.has(t));
   const hay = new Map<ListingModel, string>();
@@ -285,7 +374,7 @@ export function runListing(models: ListingModel[], st: ListingState, basePath: s
       case 'brand': return m.brand_slug ? [{ slug: m.brand_slug, name: m.brand ?? m.brand_slug, order: 0 }] : [];
       case 'size': return (m.sizes ?? []).map((s, i) => ({ slug: s, name: m.size_names?.[i] || s, order: m.size_sort_orders?.[i] ?? 999 }));
       case 'firmness': return m.firmness_slug ? [{ slug: m.firmness_slug, name: m.firmness || m.firmness_text || m.firmness_slug, order: m.firmness_sort_order ?? 999 }] : [];
-      case 'construction': return (m.construction_slugs ?? []).map((s, i) => ({ slug: s, name: m.construction?.[i] || s, order: 0 }));
+      case 'construction': return (m.construction_slugs ?? []).map((s, i) => ({ slug: s, name: m.construction?.[i] || s, order: 0 })).filter((v) => !hiddenConstruction.has(v.slug));
     }
   };
   const passFacet = (m: ListingModel, f: Facet) => !st.sel[f].size || values(m, f).some((v) => st.sel[f].has(v.slug));
@@ -295,10 +384,10 @@ export function runListing(models: ListingModel[], st: ListingState, basePath: s
       const p = filterPrice(m);
       if (p === null || (st.min !== null && p < st.min) || (st.max !== null && p > st.max)) return false;
     }
-    const need = COMPARE.filter(([k]) => (k === 'sale' ? st.sale : st.direct) && k !== skip);
+    const need = compareKeys.filter(([k]) => compareOn(k) && k !== skip);
     if (need.length) {
       const info = ladder(m);
-      if (!need.every(([k]) => meets(k, info))) return false;
+      if (!need.every(([k]) => meets(k, info, m))) return false;
     }
     return true;
   };
@@ -333,12 +422,15 @@ export function runListing(models: ListingModel[], st: ListingState, basePath: s
       for (const v of values(m, f)) all.get(v.slug)!.count++;
     }
     facets[f] = [...all.values()].sort((a, b) => (f === 'size' || f === 'firmness' ? a.order - b.order : a.name.localeCompare(b.name)));
+    // A page's own facet goes; on scoped pages a facet with one option says nothing, so it goes too.
+    if (f === own || (ctx && facets[f].length < 2)) facets[f] = [];
   }
-  const compare = COMPARE.map(([key, label]) => {
+  const compare = compareKeys.map(([key, label]) => {
     let count = 0;
-    for (const m of models) if (FACETS.every((g) => passFacet(m, g)) && passExtras(m, key) && meets(key, ladder(m))) count++;
-    return { key, label, count, selected: key === 'sale' ? st.sale : st.direct };
-  });
+    for (const m of models) if (FACETS.every((g) => passFacet(m, g)) && passExtras(m, key) && meets(key, ladder(m), m)) count++;
+    const name = key === 'cheapest' ? `Cheapest at ${ctx?.scopeName ?? 'this retailer'}` : label;
+    return { key, label: name, count, selected: compareOn(key) };
+  }).filter((c) => c.key !== 'cheapest' || c.count > 0 || c.selected);
 
   // Filter and sort.
   const matched = models.filter((m) => FACETS.every((f) => passFacet(m, f)) && passExtras(m));
@@ -384,7 +476,8 @@ export function runListing(models: ListingModel[], st: ListingState, basePath: s
     });
     const gap = direct && low !== null ? Math.round((pence(direct) - low) / 100) : 0;
     const showSave = gap >= 5 && Boolean(m.brand);
-    const href = pr.size && sizeSel.size === 1 ? `/mattresses/${(o && o[3]) || `${m.slug}-${pr.size}`}` : `/mattress/${m.slug}`;
+    const internal = typeof m.link === 'string' && m.link.startsWith('/') && !m.link.startsWith('//');
+    const href = pr.size && sizeSel.size === 1 ? `/mattresses/${(o && o[3]) || `${m.slug}-${pr.size}`}` : internal ? m.link! : `/mattress/${m.slug}`;
     return {
       slug: m.slug,
       variant_slug: '',
@@ -407,7 +500,7 @@ export function runListing(models: ListingModel[], st: ListingState, basePath: s
       offers,
       href,
       cheaper_text: showSave ? `${money(gap)} cheaper than ${m.brand} direct` : null,
-      stock_note: rows.length ? null : pr.size && sizeSel.size ? `Out of stock in ${sizeName(pr.size)} right now` : 'Currently out of stock at all retailers',
+      stock_note: rows.length ? null : pr.size && (sizeSel.size || forced) ? `Out of stock in ${sizeName(pr.size)} right now` : 'Currently out of stock at all retailers',
     };
   }
 
@@ -428,7 +521,8 @@ export function runListing(models: ListingModel[], st: ListingState, basePath: s
   }
   if (st.sale) chips.push({ label: 'On sale now', href: basePath + stateQuery(st, { ...base, sale: false }) });
   if (st.direct) chips.push({ label: 'Cheaper than buying direct', href: basePath + stateQuery(st, { ...base, direct: false }) });
+  if (st.cheapest) chips.push({ label: `Cheapest at ${ctx?.scopeName ?? 'this retailer'}`, href: basePath + stateQuery(st, { ...base, cheapest: false }) });
   if (st.q) chips.push({ label: `“${st.q}”`, href: basePath + stateQuery(st, { ...base, q: '' }) });
 
-  return { total: sorted.length, all: models.length, page, pages, cards, facets, compare, price, chips };
+  return { total: sorted.length, all: models.length, page, pages, cards, facets, compare, price, chips, forcedSize: forced };
 }

@@ -1,0 +1,25 @@
+---
+// /mattress-type: every mattress type, as the live hub.
+import HubLayout from '../../components/content/HubLayout.astro';
+import NameCard from '../../components/content/NameCard.astro';
+import { getTaxonomies } from '../../lib/data/taxonomy';
+import { hubSchema, unavailable, SupabaseError } from '../../lib/listing-page';
+import { SITE } from '../../config/site';
+
+let items;
+try { items = await getTaxonomies('type'); } catch (e) { if (e instanceof SupabaseError) return unavailable(); throw e; }
+const description = 'Mattress types explained, from memory foam, pocket sprung and hybrid to latex, orthopaedic and pillow top, with who each suits and current UK prices.';
+const schema = hubSchema({ origin: SITE.origin, path: '/mattress-type', name: 'Mattress Types', description, listId: 'typelist', listName: 'Mattress types', items: items.map((t) => ({ name: t.name, path: `/mattress-type/${t.slug}` })), crumb: 'Mattress Type' });
+---
+<HubLayout
+  title="Mattress Type"
+  description={description}
+  schema={schema}
+  crumb="Mattress Type"
+  h1="Mattress types"
+  intro={["What's inside a mattress decides how it feels. Memory foam moulds closely to your body, while pocket springs feel bouncier and let more air move through."]}
+>
+  <ul class="hub">
+    {items.map((t) => <li><NameCard href={`/mattress-type/${t.slug}`} name={t.name} heading="h2" /></li>)}
+  </ul>
+</HubLayout>

@@ -1,0 +1,26 @@
+---
+// /mattress-sizes: every UK, EU and cot size with its dimensions, as the live hub.
+import HubLayout from '../../components/content/HubLayout.astro';
+import NameCard from '../../components/content/NameCard.astro';
+import { getSizePages } from '../../lib/data/taxonomy';
+import { hubSchema, unavailable, SupabaseError } from '../../lib/listing-page';
+import { SITE } from '../../config/site';
+
+let items;
+try { items = await getSizePages(); } catch (e) { if (e instanceof SupabaseError) return unavailable(); throw e; }
+const description = 'Every UK and EU mattress size in one place, from small single to emperor plus cot sizes, with dimensions, who each size suits and current prices.';
+const schema = hubSchema({ origin: SITE.origin, path: '/mattress-sizes', name: 'Mattress Sizes', description, listId: 'sizelist', listName: 'UK and EU mattress sizes', items: items.map((z) => ({ name: z.name, path: `/mattress-sizes/${z.slug}` })), crumb: 'Mattress Sizes' });
+const line = (z: (typeof items)[number]) => [z.width_cm && z.length_cm ? `${z.width_cm} x ${z.length_cm}cm` : null, z.dimensions_inches].filter(Boolean).join(' · ');
+---
+<HubLayout
+  title="Mattress Sizes"
+  description={description}
+  schema={schema}
+  crumb="Mattress Sizes"
+  h1="Mattress sizes"
+  intro={['UK and European sizes differ, even when the names match. A UK double is 135 x 190cm and an EU double is 140 x 200cm, so check your bed frame before you buy.']}
+>
+  <ul class="hub">
+    {items.map((z) => <li><NameCard href={`/mattress-sizes/${z.slug}`} name={z.name} line={line(z)} /></li>)}
+  </ul>
+</HubLayout>
