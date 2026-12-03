@@ -281,7 +281,7 @@ const notFor = assetsInHtml(linked.not);
       )}
     </div>
   </div>
-  {available && m.buy_url && <MobilePriceBar price={m.from_price_text!} retailer={m.best_retailer_name} logo={m.best_retailer_logo_url} url={m.buy_url} mattress={name} />}
+  {available && m.buy_url && <MobilePriceBar price={m.from_price_text!} retailer={m.best_retailer_name} logo={m.best_retailer_logo_url} url={m.buy_url} mattress={name} after="prices-sizes" />}
 </Base>
 
 <style>
@@ -337,6 +337,7 @@ const notFor = assetsInHtml(linked.not);
   .ask { margin: 1.5rem 0 0; }
   .ask a { text-decoration: underline; }
 
+  .sidebar { align-self: stretch; }
   .sidebar__inner { position: sticky; top: 6rem; display: flex; flex-direction: column; gap: 1rem; }
   .sidebar__inner > .eyebrow { margin: 0 0 -0.75rem; }
 

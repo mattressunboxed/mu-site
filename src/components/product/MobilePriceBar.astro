@@ -1,11 +1,13 @@
 ---
 // Mobile price bar (Figma "Mobile price bar", model page / Mobile): fixed to the bottom of the
-// screen on phones, with the best price, where it is and a "Get deal" button.
+// screen on phones, with the best price, where it is and a "Get deal" button. It appears only once
+// the page's price list (the element with id `after`) has scrolled up out of view, and hides again
+// when you scroll back to it.
 import { asset } from '../../lib/assets';
-interface Props { price: string; retailer: string | null; logo: string | null; url: string; mattress: string }
-const { price, retailer, logo, url, mattress } = Astro.props;
+interface Props { price: string; retailer: string | null; logo: string | null; url: string; mattress: string; after: string }
+const { price, retailer, logo, url, mattress, after } = Astro.props;
 ---
-<div class="bar" aria-label="Best price">
+<div class="bar" role="region" aria-label="Best price" data-after={after} hidden>
   {logo ? <img class="bar__logo" src={asset(logo)} alt="" width="36" height="36" loading="lazy" /> : <span class="bar__logo" />}
   <span class="bar__price">
     <span class="p-lg semibold">{price}</span>
@@ -13,8 +15,22 @@ const { price, retailer, logo, url, mattress } = Astro.props;
   </span>
   <a class="btn btn--primary btn--sm" href={url} target="_blank" rel="sponsored noopener" data-retailer={retailer} data-mattress={mattress}>Get deal</a>
 </div>
+<script>
+  for (const bar of document.querySelectorAll<HTMLElement>('.bar[data-after]')) {
+    const list = document.getElementById(bar.dataset.after!);
+    if (!list) { bar.hidden = false; continue; }
+    // Shown only when the bottom of the price list is above the top of the screen.
+    let queued = false;
+    const update = () => { queued = false; bar.hidden = list.getBoundingClientRect().bottom > 0; };
+    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+    addEventListener('scroll', queue, { passive: true });
+    addEventListener('resize', queue, { passive: true });
+    update();
+  }
+</script>
 <style>
   .bar { display: none; }
+  .bar[hidden] { display: none !important; }
   @media (max-width: 767px) {
     .bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem max(1rem, env(safe-area-inset-right, 0px)) calc(0.75rem + env(safe-area-inset-bottom, 0px)) max(1rem, env(safe-area-inset-left, 0px)); border-top: 1px solid var(--color-extra-light-grey); background: var(--color-white); }
     :global(body) { padding-bottom: 4rem; }
