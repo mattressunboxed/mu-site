@@ -76,6 +76,7 @@ const schema = [
 ];
 const colClass = (i: number) => ['col', i === 2 && 'col--3'];
 const slugs = cols.map((m) => m?.slug ?? '');
+const WAS = 'Was ';
 ---
 <ContentLayout
   title="Mattress Comparison Site UK | Buy Online | Mattress Unboxed"
@@ -103,9 +104,9 @@ const slugs = cols.map((m) => m?.slug ?? '');
               <a class="name" href={`/mattress/${h.m.slug}`}>{h.m.name}</a>
               {h.price != null ? (
                 <div class="price">
-                  {anyWas && <span class:list={['was', h.was == null && 'hold']}>{h.was != null ? money(h.was) : ' '}</span>}
-                  <span class:list={['now', h.was != null && 'sale']}>{money(h.price)}</span>
-                  {h.was != null && <span class="save p-sm semibold">Save {money(h.was - h.price)}</span>}
+                  {anyWas && <p class:list={['was', h.was == null && 'hold']}>{h.was != null ? <><span class="visually-hidden">{WAS}</span>{money(h.was)}</> : ' '}</p>}
+                  <p class:list={['now', h.was != null && 'sale']}>{money(h.price)}</p>
+                  {h.was != null && <p class="save p-sm semibold">Save {money(h.was - h.price)}</p>}
                   <p class="p-sm"><span class="semibold">Size:</span> {h.size}{h.m.from_retailer && <>. Available at {h.url ? <a href={h.url} target="_blank" rel="sponsored noopener">{h.m.from_retailer}</a> : h.m.from_retailer}</>}</p>
                 </div>
               ) : <p class="p-sm">Check prices</p>}
@@ -140,12 +141,12 @@ const slugs = cols.map((m) => m?.slug ?? '');
                   <div class:list={colClass(i)}>
                     {c ? (
                       <a class="offer" href={c.o.url} target="_blank" rel="sponsored noopener">
-                        {r.sale && <span class:list={['was', 'p-sm', c.was == null && 'hold']}>{c.was != null ? money(c.was) : ' '}</span>}
+                        {r.sale && <span class:list={['was', 'p-sm', c.was == null && 'hold']}>{c.was != null ? <><span class="visually-hidden">{WAS}</span>{money(c.was)}</> : ' '}</span>}
                         <span class:list={['semibold', c.was != null && 'sale']}>{money(c.o.price)}</span>
                         {r.sale && <span class:list={['save', 'p-xs', 'semibold', c.was == null && 'hold']}>{c.was != null ? `Save ${money(c.was - c.o.price)}` : ' '}</span>}
                         <span class="p-sm grey">{c.o.retailer}</span>
                       </a>
-                    ) : cols[i] ? <span class="p-sm grey">Not available</span> : null}
+                    ) : cols[i] ? <p class="p-sm grey">Not available</p> : null}
                   </div>
                 ))}
               </div>
@@ -177,14 +178,14 @@ const slugs = cols.map((m) => m?.slug ?? '');
               <div class="grid">
                 {r.values.map((val, i) => (
                   <div class:list={colClass(i)}>
-                    {!cols[i] ? null : val == null ? <span class="grey">Not listed</span>
+                    {!cols[i] ? null : val == null ? <p class="grey">Not listed</p>
                       : r.key === 'layers' && Array.isArray(val) ? (
                         <div class="layers">
-                          <span>{val.length} {val.length === 1 ? 'layer' : 'layers'}</span>
+                          <p>{val.length} {val.length === 1 ? 'layer' : 'layers'}</p>
                           <ul class="layers__list p-sm">{val.map((l) => <li>{l}</li>)}</ul>
                         </div>
                       )
-                      : Array.isArray(val) ? val.map((x, k) => <>{k > 0 && <br />}{x}</>) : val}
+                      : Array.isArray(val) ? <p>{val.map((x, k) => <>{k > 0 && <br />}{x}</>)}</p> : <p>{val}</p>}
                   </div>
                 ))}
               </div>
@@ -206,8 +207,8 @@ const slugs = cols.map((m) => m?.slug ?? '');
                 <p class="semibold">{h.m.name}</p>
                 {h.price != null && (
                   <>
-                    <span class:list={['now', h.was != null && 'sale']}>{money(h.price)}</span>
-                    {h.was != null && <span class="p-sm"><s class="grey">{money(h.was)}</s> <span class="save semibold">Save {money(h.was - h.price)}</span></span>}
+                    <p class:list={['now', h.was != null && 'sale']}>{money(h.price)}</p>
+                    {h.was != null && <p class="p-sm"><s class="grey"><span class="visually-hidden">{WAS}</span>{money(h.was)}</s> <span class="save semibold">Save {money(h.was - h.price)}</span></p>}
                     <p class="p-sm"><span class="semibold">Size:</span> {h.size}{h.m.from_retailer && `. Available at ${h.m.from_retailer}`}</p>
                   </>
                 )}
@@ -302,6 +303,7 @@ const slugs = cols.map((m) => m?.slug ?? '');
   .cmp { display: flex; flex-direction: column; gap: 2.5rem; }
   .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
   .col { min-width: 0; overflow-wrap: anywhere; }
+  .col p, .price p { margin: 0; }
   .grey { color: var(--color-slate-grey); }
   .sale { color: var(--color-sale-red); }
   .hold { visibility: hidden; }

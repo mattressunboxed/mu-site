@@ -24,7 +24,7 @@ const schema = hubSchema({ origin: SITE.origin, path: '/brands', name: 'Mattress
     'Some mattress brands are household names, like Simba or Emma. Others are own-label ranges built for and sold exclusively by a single retailer, like Therapur at Dreams or Horizon at Mattress Online. Prices are checked & updated daily across our retail partners.',
   ]}
 >
-  <nav class="jump p-sm" aria-label="Brands by letter">View brands: {groups.map((g) => <a href={`#${g.id}`}>{g.label}</a>)}</nav>
+  <nav class="jump p-sm" aria-label="Brands by letter"><p>View brands: {groups.map((g) => <a href={`#${g.id}`}>{g.label}</a>)}</p></nav>
   {groups.map((g) => (
     <section id={g.id} class="group">
       <h2>{g.label}</h2>

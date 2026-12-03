@@ -43,12 +43,12 @@ const image = asset(a.main_image_url) ?? undefined;
     <h1>{a.title}</h1>
     <div class="byline p-sm">
       {a.author && (
-        <span class="byline__who">
+        <p class="byline__who">
           {a.author.image_url && <img src={asset(a.author.image_url)} alt="" width="32" height="32" />}
           <span>By <a href="#author">{a.author.name}</a></span>
-        </span>
+        </p>
       )}
-      {a.content_updated_at && <span>Article updated on <time datetime={a.content_updated_at}>{ukDate(a.content_updated_at)}</time></span>}
+      {a.content_updated_at && <p>Article updated on <time datetime={a.content_updated_at}>{ukDate(a.content_updated_at)}</time></p>}
     </div>
   </header>
 
@@ -111,6 +111,7 @@ const image = asset(a.main_image_url) ?? undefined;
   .ahead { display: flex; flex-direction: column; align-items: center; gap: 1rem; text-align: center; }
   .ahead h1 { margin: 0; text-wrap: balance; }
   .byline { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.5rem 1.5rem; color: var(--color-slate-grey); }
+  .byline p { margin: 0; }
   .byline__who { display: inline-flex; align-items: center; gap: 0.5rem; }
   .byline__who img { width: 2rem; height: 2rem; border-radius: 50%; object-fit: cover; }
   .byline a { color: var(--color-black); text-decoration: underline; }

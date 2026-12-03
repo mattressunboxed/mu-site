@@ -18,7 +18,7 @@ const shown = sizes.filter((s) => !s.current).slice(0, limit);
           </span>
           {s.price_text ? (
             <span class="tile__price">
-              {s.on_sale && s.before_sale_text && <s class="p-xs grey">{s.before_sale_text}</s>}
+              {s.on_sale && s.before_sale_text && <s class="p-xs grey"><span class="visually-hidden">Was </span>{s.before_sale_text}</s>}
               <span class:list={['p-sm semibold', s.on_sale && 'sale']}>{s.price_text}</span>
             </span>
           ) : s.last_price_label ? (

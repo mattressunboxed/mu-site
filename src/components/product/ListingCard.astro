@@ -45,7 +45,7 @@ const href = listing ? listing.href : link === 'model' ? `/mattress/${card.slug}
         <li class:list={['ladder__row', (listing ? o.best : i === 0) && 'is-best']}>
           <span class="p-sm">{o.retailer}{o.direct && ' (direct)'}</span>
           <span class="ladder__price p-sm">
-            {o.before_sale_text && <s class="grey">{o.before_sale_text}</s>}
+            {o.before_sale_text && <s class="grey"><span class="visually-hidden">Was </span>{o.before_sale_text}</s>}
             <span class:list={['semibold', o.before_sale_text && 'sale']}>{o.price_text}</span>
           </span>
         </li>

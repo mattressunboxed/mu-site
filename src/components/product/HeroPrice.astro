@@ -14,7 +14,7 @@ const sale = Boolean(onSale && beforeSale);
 <div class="hero-price">
   {price && (
     <div class="hero-price__price">
-      {sale && <s class="p-sm before">{beforeSale}</s>}
+      {sale && <s class="p-sm before"><span class="visually-hidden">Was </span>{beforeSale}</s>}
       <p class:list={['now', sale && 'now--sale']}>
         <span class="h1">{price}</span>
         {sale && saving && <span class="save medium">{saving}</span>}

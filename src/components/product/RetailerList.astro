@@ -21,7 +21,7 @@ const rows = [...new Map([...prices].sort((a, b) => a.price - b.price).map((p) =
       </span>
       <span class="row__buy">
         <span class="row__price">
-          {p.before_sale_text && <s class="p-sm grey">{p.before_sale_text}</s>}
+          {p.before_sale_text && <s class="p-sm grey"><span class="visually-hidden">Was </span>{p.before_sale_text}</s>}
           <span class:list={['p-lg-regular', p.before_sale_text && 'sale']}>{p.price_text}</span>
           {p.saving_text && <span class="pill p-xs medium">{p.saving_text}</span>}
         </span>

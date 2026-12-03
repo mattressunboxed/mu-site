@@ -22,10 +22,10 @@ const { retailer, logo, buyUrl, brand, directUrl, mattress, bestIsDirect } = Ast
         {logo ? <img src={asset(logo)} alt="" width="41" height="41" loading="lazy" /> : <span class="callout__blank" />}
         <svg class="callout__tick" viewBox="0 0 17 17" aria-hidden="true"><circle cx="8.5" cy="8.5" r="7.5" fill="var(--color-best-price)" stroke="var(--color-white)" /><path d="M5.5 8.6l2 2 4-4.2" fill="none" stroke="var(--color-white)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
       </span>
-      <span class="callout__text p-sm">
-        <strong>Best priced retailer</strong>
-        <span>Get the lowest price we've found</span>
-      </span>
+      <div class="callout__text p-sm">
+        <p class="semibold">Best priced retailer</p>
+        <p>Get the lowest price we've found</p>
+      </div>
     </div>
     <div class="buttons">
       <a class="btn btn--primary btn--block" href={buyUrl} target="_blank" rel="sponsored noopener" data-retailer={retailer} data-mattress={mattress}>Buy at {retailer}</a>
@@ -33,7 +33,7 @@ const { retailer, logo, buyUrl, brand, directUrl, mattress, bestIsDirect } = Ast
         <a class="btn btn--direct btn--block" href={directUrl} target="_blank" rel="sponsored noopener" data-retailer={brand} data-mattress={mattress}>Buy direct from {brand}</a>
       )}
       <div class="mu-disc commission p-xs">
-        <span>We may earn a commission.</span>
+        <p>We may earn a commission.</p>
         <button type="button" class="mu-disc_btn" aria-expanded="false" aria-label="How we earn commission"><Icon name="info" /></button>
         <div class="mu-disc_panel p-sm" hidden>
           <p>When you buy from one of our brand partners, we may earn a small commission. It costs you nothing extra and never affects our scores, rankings, or prices.</p>
