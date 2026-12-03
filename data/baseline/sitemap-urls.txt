@@ -3621,11 +3621,13 @@
 /mattresses/hypnos-wool-origins-6-firm-mattress-uk-double
 /mattresses/hypnos-wool-origins-6-firm-mattress-uk-king
 /mattresses/hypnos-wool-origins-6-firm-mattress-uk-single
+/mattresses/hypnos-wool-origins-6-firm-mattress-uk-small-double
 /mattresses/hypnos-wool-origins-6-firm-mattress-uk-super-king
 /mattresses/hypnos-wool-origins-6-mattress-uk-king
 /mattresses/hypnos-wool-origins-6-medium-mattress-uk-double
 /mattresses/hypnos-wool-origins-6-medium-mattress-uk-king
 /mattresses/hypnos-wool-origins-6-medium-mattress-uk-single
+/mattresses/hypnos-wool-origins-6-medium-mattress-uk-small-double
 /mattresses/hypnos-wool-origins-6-medium-mattress-uk-super-king
 /mattresses/hypnos-wool-origins-8-firm-mattress-uk-double
 /mattresses/hypnos-wool-origins-8-firm-mattress-uk-king
