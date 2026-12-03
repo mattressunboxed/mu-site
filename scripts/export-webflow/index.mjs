@@ -105,7 +105,12 @@ async function sbAll(path) {
 // ------------------------------------------------------------------------------------------------
 
 const changes = {}; // table -> rows written (or that would be, in a dry run)
+const changedCols = {}; // table -> column -> rows
 const note = (table, n) => { changes[table] = (changes[table] || 0) + n; return n; };
+const noteCols = (table, keys) => { const t = (changedCols[table] ||= {}); for (const k of keys) t[k] = (t[k] || 0) + 1; };
+// Dates that follow the content: never a reason on their own to rewrite a row (an unpublished edit in Webflow
+// moves Webflow's Updated On while the live content, which is what's mapped, stays the same).
+const DATE_ONLY = new Set(['content_updated_at', 'webflow_created_at']);
 
 const isDateish = (v) => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}([T ]\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}(:?\d{2})?)?)?$/.test(v);
 const stable = (v) => (Array.isArray(v) ? `[${v.map(stable).join(',')}]`
@@ -132,7 +137,10 @@ async function upsert(table, rows, onConflict) {
   const byKey = new Map(current.map((r) => [r[onConflict], r]));
   const changed = rows.filter((r) => {
     const c = byKey.get(r[onConflict]);
-    return !c || cols.some((k) => k in r && !same(r[k], c[k]));
+    if (!c) { noteCols(table, ['(new row)']); return true; }
+    const diff = cols.filter((k) => k in r && !DATE_ONLY.has(k) && !same(r[k], c[k]));
+    noteCols(table, diff);
+    return diff.length > 0;
   });
   note(table, changed.length);
   const out = new Map(current.map((r) => [r[onConflict], r]));
@@ -178,7 +186,9 @@ async function patchById(table, all) {
   const updates = all.map((u) => {
     const c = current.get(u.id);
     const fields = Object.fromEntries(Object.entries(u.fields).filter(([k, v]) => !c || !same(v, c[k])));
-    return Object.keys(fields).length ? { id: u.id, fields } : null;
+    if (Object.keys(fields).every((k) => DATE_ONLY.has(k))) return null;
+    noteCols(table, Object.keys(fields));
+    return { id: u.id, fields };
   }).filter(Boolean);
   note(table, updates.length);
   if (DRY) return updates.length;
@@ -579,7 +589,8 @@ async function map(wfData) {
   say('');
   say(`### Rows written${DRY ? ' (dry run: would be)' : ''}`);
   const written = Object.entries(changes).filter(([, n]) => n > 0);
-  say(written.length ? written.map(([t, n]) => `- ${t}: ${n}`).join('\n') : '- none: Supabase already matched Webflow');
+  const cols = (t) => (changedCols[t] ? ` (${Object.entries(changedCols[t]).map(([k, n]) => `${k} ${n}`).join(', ')})` : '');
+  say(written.length ? written.map(([t, n]) => `- ${t}: ${n}${cols(t)}`).join('\n') : '- none: Supabase already matched Webflow');
 
   // Pages that differ between Webflow and Supabase (for #154)
   say('');
