@@ -1,6 +1,12 @@
 name: Export Webflow to Supabase
 
+# Every night until the switch (Console task "Refresh Webflow content into Supabase every night until the
+# switch"), so the new site is never more than a day behind Webflow edits. Reads everything, writes only what
+# changed. 07:23 UTC: after the overnight new-mattress content runs and the 06:07 autolink job, and clear of the
+# price job's Webflow syncs (11:30 and 21:30 UK). Remove the schedule after the switch, once Webflow is retired.
 on:
+  schedule:
+    - cron: '23 7 * * *'
   workflow_dispatch:
     inputs:
       dry_run:
@@ -34,6 +40,7 @@ jobs:
           WEBFLOW_TOKEN: ${{ secrets.WEBFLOW_TOKEN }}
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
           SUPABASE_URL: https://ivfxgyjntkqenwowrvds.supabase.co
-          DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
-          STEP: ${{ inputs.step }}
+          # A scheduled run writes; a manual run follows its inputs (dry run by default).
+          DRY_RUN: ${{ github.event_name != 'schedule' && inputs.dry_run && '1' || '0' }}
+          STEP: ${{ inputs.step || 'all' }}
         run: node scripts/export-webflow/index.mjs

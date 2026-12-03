@@ -1,12 +1,20 @@
-// Webflow export (task #132). Re-runnable: run it during the build and once more after the content freeze.
+// Webflow export (task #132). Runs every night until the switch (task "Refresh Webflow content into Supabase
+// every night until the switch"), so the new site is never more than a day behind Webflow edits, and once more
+// at the content freeze.
+//
+// It reads everything but writes only what changed: each row is compared with what Supabase already holds and
+// only differing rows (and only their differing columns) are written, so content dates and triggers move only
+// when the content really changed.
 //
 // 1. Archive: every item of every collection, raw, into webflow_archive. The published version where
-//    one exists (what the live site shows), otherwise the draft.
+//    one exists (what the live site shows), otherwise the draft. Rewritten only when Webflow's own dates or
+//    draft/archived flags changed. Items deleted in Webflow get removed_at.
 // 2. Map: the Webflow-only fields into the tables and columns added in #131. It only ever writes those:
 //    new tables, and the new columns on brands, retailers, taxonomies, size_content, mattress_models and
-//    mattress_comparisons. Nothing the live site, price job or Workers read is touched.
-// 3. Report: counts, items with unpublished edits, and model/size pages that differ between Webflow and
-//    Supabase, written to the job summary.
+//    mattress_comparisons. Nothing the live site, price job or Workers read is touched. Articles, categories,
+//    tags, glossary terms and comparisons deleted in Webflow are set to archived.
+// 3. Report: counts, what changed, items with unpublished edits, and model/size pages that differ between
+//    Webflow and Supabase, written to the job summary.
 //
 // Env: WEBFLOW_TOKEN (CMS read), SUPABASE_URL, SUPABASE_SECRET_KEY. DRY_RUN=1 reads and reports only.
 
@@ -92,26 +100,88 @@ async function sbAll(path) {
   return out;
 }
 
+// ------------------------------------------------------------------------------------------------
+// Write only what changed
+// ------------------------------------------------------------------------------------------------
+
+const changes = {}; // table -> rows written (or that would be, in a dry run)
+const note = (table, n) => { changes[table] = (changes[table] || 0) + n; return n; };
+
+const isDateish = (v) => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}([T ]\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}(:?\d{2})?)?)?$/.test(v);
+const stable = (v) => (Array.isArray(v) ? `[${v.map(stable).join(',')}]`
+  : v && typeof v === 'object' ? `{${Object.keys(v).sort().map((k) => `${JSON.stringify(k)}:${stable(v[k])}`).join(',')}}`
+  : JSON.stringify(v));
+
+// Same value as Supabase holds it? Dates compare as instants, numbers as numbers, JSON by content.
+function same(a, b) {
+  a = a === undefined ? null : a;
+  b = b === undefined ? null : b;
+  if (a === null || b === null) return a === b;
+  if (isDateish(a) && isDateish(b)) return Date.parse(a.length === 10 ? `${a}T00:00:00Z` : a) === Date.parse(b.length === 10 ? `${b}T00:00:00Z` : b);
+  if (typeof a === 'number' || typeof b === 'number') return Number(a) === Number(b);
+  if (typeof a === 'object' || typeof b === 'object') return stable(a) === stable(b);
+  return String(a) === String(b);
+}
+
+const columnsOf = (rows) => [...new Set(rows.flatMap((r) => Object.keys(r)))];
+
+// Upsert by onConflict, writing only new rows and rows with a changed column. Returns every row (with ids).
 async function upsert(table, rows, onConflict) {
-  if (DRY || !rows.length) return rows.map((r) => ({ ...r, id: r.id || null }));
-  const out = [];
-  for (let i = 0; i < rows.length; i += 500) {
-    const chunk = rows.slice(i, i + 500);
-    const res = await sb('POST', `${table}?on_conflict=${onConflict}`, chunk, 'resolution=merge-duplicates,return=representation');
-    out.push(...res);
+  const cols = columnsOf(rows);
+  const current = cols.length ? await sbAll(`${table}?select=${[...new Set(['id', onConflict, ...cols])].join(',')}`) : [];
+  const byKey = new Map(current.map((r) => [r[onConflict], r]));
+  const changed = rows.filter((r) => {
+    const c = byKey.get(r[onConflict]);
+    return !c || cols.some((k) => k in r && !same(r[k], c[k]));
+  });
+  note(table, changed.length);
+  const out = new Map(current.map((r) => [r[onConflict], r]));
+  if (DRY) {
+    for (const r of changed) out.set(r[onConflict], { ...r, id: byKey.get(r[onConflict])?.id ?? null });
+  } else {
+    for (let i = 0; i < changed.length; i += 500) {
+      const res = await sb('POST', `${table}?on_conflict=${onConflict}`, changed.slice(i, i + 500), 'resolution=merge-duplicates,return=representation');
+      for (const r of res) out.set(r[onConflict], r);
+    }
   }
-  return out;
+  return [...out.values()];
 }
 
+// Make a join table hold exactly these rows: delete the pairs that went, insert the new ones.
 async function replaceJoin(table, keyColumn, rows) {
+  const cols = columnsOf(rows).length ? columnsOf(rows) : [keyColumn];
+  const current = await sbAll(`${table}?select=${cols.join(',')}`);
+  const sig = (r) => cols.map((c) => String(r[c] ?? '')).join('|');
+  const want = new Map(rows.map((r) => [sig(r), r]));
+  const have = new Map(current.map((r) => [sig(r), r]));
+  const gone = [...have].filter(([k]) => !want.has(k)).map(([, r]) => r);
+  const added = [...want].filter(([k]) => !have.has(k)).map(([, r]) => r);
+  note(table, gone.length + added.length);
   if (DRY) return;
-  await sb('DELETE', `${table}?${keyColumn}=not.is.null`);
-  for (let i = 0; i < rows.length; i += 500) await sb('POST', table, rows.slice(i, i + 500), 'return=minimal');
+  for (const r of gone) await sb('DELETE', `${table}?${cols.map((c) => (r[c] == null ? `${c}=is.null` : `${c}=eq.${encodeURIComponent(r[c])}`)).join('&')}`);
+  for (let i = 0; i < added.length; i += 500) await sb('POST', table, added.slice(i, i + 500), 'return=minimal');
 }
 
-async function patchById(table, updates) {
-  // updates: [{ id, fields }]. Only ever new #131 columns.
-  if (DRY) return;
+// Rows whose Webflow item was deleted: set the status column to archived (once).
+async function archiveRemoved(table, column, webflowIds) {
+  const current = await sbAll(`${table}?select=id,webflow_item_id,${column}&webflow_item_id=not.is.null`);
+  const gone = current.filter((r) => !webflowIds.has(r.webflow_item_id) && r[column] !== 'archived');
+  note(table, gone.length);
+  if (!DRY) for (const r of gone) await sb('PATCH', `${table}?id=eq.${r.id}`, { [column]: 'archived' }, 'return=minimal');
+  return gone.length;
+}
+
+// updates: [{ id, fields }]. Writes only the fields that differ from Supabase. Only ever new #131 columns.
+async function patchById(table, all) {
+  const cols = columnsOf(all.map((u) => u.fields));
+  const current = new Map(cols.length ? (await sbAll(`${table}?select=id,${cols.join(',')}`)).map((r) => [r.id, r]) : []);
+  const updates = all.map((u) => {
+    const c = current.get(u.id);
+    const fields = Object.fromEntries(Object.entries(u.fields).filter(([k, v]) => !c || !same(v, c[k])));
+    return Object.keys(fields).length ? { id: u.id, fields } : null;
+  }).filter(Boolean);
+  note(table, updates.length);
+  if (DRY) return updates.length;
   const queue = [...updates];
   const worker = async () => {
     while (queue.length) {
@@ -190,6 +260,10 @@ const isLive = (item) => !item.isDraft && !item.isArchived && !!item.lastPublish
 
 async function archive() {
   const { collections } = await wf(`/sites/${SITE_ID}/collections`);
+  const stored = new Map((await sbAll('webflow_archive?select=collection_id,item_id,last_updated,last_published,is_draft,is_archived,removed_at'))
+    .map((r) => [`${r.collection_id}|${r.item_id}`, r]));
+  const seen = new Set();
+  let written = 0;
   say(`## Webflow export ${new Date().toISOString()}${DRY ? ' (dry run, nothing written)' : ''}`);
   say('');
   say(`Collections: ${collections.length}`);
@@ -213,7 +287,13 @@ async function archive() {
     const pending = merged.filter((i) => i.pendingEdits).length;
     say(`| ${c.displayName} | ${merged.length} | ${merged.filter(isLive).length} | ${merged.filter((i) => i.isDraft).length} | ${pending} |`);
 
-    const rows = merged.map((i) => ({
+    const rows = merged.filter((i) => {
+      const key = `${c.id}|${i.id}`;
+      seen.add(key);
+      const r = stored.get(key);
+      return !r || r.removed_at || !same(i.lastUpdated || null, r.last_updated) || !same(i.lastPublished || null, r.last_published)
+        || !!i.isDraft !== !!r.is_draft || !!i.isArchived !== !!r.is_archived;
+    }).map((i) => ({
       collection_slug: c.slug,
       collection_id: c.id,
       item_id: i.id,
@@ -226,15 +306,24 @@ async function archive() {
       last_updated: i.lastUpdated || null,
       last_published: i.lastPublished || null,
       exported_at: new Date().toISOString(),
+      removed_at: null,
     }));
+    written += rows.length;
     if (!DRY) {
       for (let k = 0; k < rows.length; k += 500) {
         await sb('POST', 'webflow_archive?on_conflict=collection_id,item_id', rows.slice(k, k + 500), 'resolution=merge-duplicates,return=minimal');
       }
     }
   }
+  // Items no longer in Webflow (deleted): kept, marked removed.
+  const removed = [...stored].filter(([k, r]) => !seen.has(k) && !r.removed_at).map(([, r]) => r);
+  if (!DRY) {
+    for (const r of removed) {
+      await sb('PATCH', `webflow_archive?collection_id=eq.${r.collection_id}&item_id=eq.${r.item_id}`, { removed_at: new Date().toISOString() }, 'return=minimal');
+    }
+  }
   say('');
-  say(`Archived: ${total} items${DRY ? ' (not written: dry run)' : ''}`);
+  say(`Read: ${total} items. Changed since the last run: ${written}. Deleted in Webflow: ${removed.length}${DRY ? ' (dry run: nothing written)' : ''}`);
   return byCollection;
 }
 
@@ -301,13 +390,13 @@ async function map(wfData) {
     meta_title: text(i.fieldData['seo-title']), meta_description: text(i.fieldData['meta-description']), status: state(i), webflow_item_id: i.id, ...dates(i),
   })), 'webflow_item_id');
   const categoryIds = new Map(categories.map((c) => [c.webflow_item_id, c.id]));
-  say2('Categories', categories.length);
+  say2('Categories', items('categories').length);
 
   const tags = await upsert('tags', items('tags').map((i) => ({
     slug: i.fieldData.slug, name: i.fieldData.name, intro_html: html(i.fieldData.intro), status: state(i), webflow_item_id: i.id, ...dates(i),
   })), 'webflow_item_id');
   const tagIds = new Map(tags.map((t) => [t.webflow_item_id, t.id]));
-  say2('Tags', tags.length);
+  say2('Tags', items('tags').length);
 
   // Articles. Note Webflow's slugs are crossed: "seo-description" holds the SEO title, "seo-title" the description.
   const articleItems = items('articles');
@@ -334,16 +423,14 @@ async function map(wfData) {
     };
   }), 'webflow_item_id');
   const articleIds = new Map(articles.map((a) => [a.webflow_item_id, a.id]));
-  say2('Articles', `${articles.length} (${articleItems.filter(isLive).length} published)`);
+  say2('Articles', `${articleItems.length} (${articleItems.filter(isLive).length} published)`);
 
   const joinRows = (key, refKey, ids, col) => articleItems.flatMap((i) =>
     (i.fieldData[refKey] || []).map((ref, n) => ids.get(ref) ? { article_id: articleIds.get(i.id), [col]: ids.get(ref), ...(key === 'related' ? { position: n } : {}) } : null).filter(Boolean));
-  if (!DRY) {
-    await replaceJoin('article_tags', 'article_id', joinRows('tags', 'article-tags', tagIds, 'tag_id'));
-    await replaceJoin('article_related', 'article_id', joinRows('related', 'related-articles-2', articleIds, 'related_id').filter((r) => r.article_id !== r.related_id));
-    await replaceJoin('article_models', 'article_id', joinRows('models', 'related-mattresses', modelIds, 'model_id'));
-    await replaceJoin('article_brands', 'article_id', joinRows('brands', 'related-brands', brandIds, 'brand_id'));
-  }
+  await replaceJoin('article_tags', 'article_id', joinRows('tags', 'article-tags', tagIds, 'tag_id'));
+  await replaceJoin('article_related', 'article_id', joinRows('related', 'related-articles-2', articleIds, 'related_id').filter((r) => r.article_id !== r.related_id));
+  await replaceJoin('article_models', 'article_id', joinRows('models', 'related-mattresses', modelIds, 'model_id'));
+  await replaceJoin('article_brands', 'article_id', joinRows('brands', 'related-brands', brandIds, 'brand_id'));
   say2('Article links (tags, related, mattresses, brands)', ['article-tags', 'related-articles-2', 'related-mattresses', 'related-brands'].map((k) => articleItems.reduce((n, i) => n + (i.fieldData[k]?.length || 0), 0)).join(' / '));
 
   // Glossary
@@ -353,17 +440,15 @@ async function map(wfData) {
     status: i.isArchived ? 'archived' : isLive(i) ? 'published' : 'draft', webflow_item_id: i.id, ...dates(i),
   })), 'webflow_item_id');
   const termIds = new Map(glossary.map((g) => [g.webflow_item_id, g.id]));
-  if (!DRY) {
-    await replaceJoin('glossary_related', 'term_id', glossaryItems.flatMap((i) => (i.fieldData['related-terms'] || [])
-      .map((ref, n) => termIds.get(ref) && ref !== i.id ? { term_id: termIds.get(i.id), related_id: termIds.get(ref), position: n } : null).filter(Boolean)));
-  }
-  say2('Glossary terms', `${glossary.length} (${glossaryItems.filter(isLive).length} published)`);
+  await replaceJoin('glossary_related', 'term_id', glossaryItems.flatMap((i) => (i.fieldData['related-terms'] || [])
+    .map((ref, n) => termIds.get(ref) && ref !== i.id ? { term_id: termIds.get(i.id), related_id: termIds.get(ref), position: n } : null).filter(Boolean)));
+  say2('Glossary terms', `${glossaryItems.length} (${glossaryItems.filter(isLive).length} published)`);
 
   // Policies
   const policies = await upsert('policies', items('policies').map((i) => ({
     slug: i.fieldData.slug, name: i.fieldData.name, content_html: html(i.fieldData.content), content_2_html: html(i.fieldData['content-2']), webflow_item_id: i.id, ...dates(i),
   })), 'webflow_item_id');
-  say2('Policies', policies.length);
+  say2('Policies', items('policies').length);
 
   // Mattress of the Week
   const motwRows = items('mattress-of-the-week').filter((i) => modelIds.get(i.fieldData.mattress) && i.fieldData['start-date']).map((i) => ({
@@ -399,7 +484,7 @@ async function map(wfData) {
     } };
   }).filter(Boolean);
   await patchById('brands', brandUpdates);
-  say2('Brands updated', `${brandUpdates.length} of ${items('brands').length} (rest have no Supabase brand)`);
+  say2('Brands mapped', `${brandUpdates.length} of ${items('brands').length} (rest have no Supabase brand)`);
 
   // Retailers (new columns only)
   const retailerUpdates = items('retailers').map((i) => {
@@ -414,7 +499,7 @@ async function map(wfData) {
     } };
   }).filter(Boolean);
   await patchById('retailers', retailerUpdates);
-  say2('Retailers updated', `${retailerUpdates.length} of ${items('retailers').length}`);
+  say2('Retailers mapped', `${retailerUpdates.length} of ${items('retailers').length}`);
 
   // Taxonomy pages (new columns only)
   const taxonomy = async (collection, table, rows, extra) => {
@@ -430,7 +515,7 @@ async function map(wfData) {
       } };
     }).filter(Boolean);
     await patchById(table, ups);
-    say2(`${table} updated`, `${ups.length} of ${items(collection).length}`);
+    say2(`${table} mapped`, `${ups.length} of ${items(collection).length}`);
   };
   await taxonomy('firmness', 'firmnesses', firmnesses);
   await taxonomy('mattress-type', 'mattress_types', types, (f) => ({ display_order: f['display-order'] ?? null }));
@@ -438,14 +523,18 @@ async function map(wfData) {
 
   // Size pages: only the hero image is Webflow-only (the rest is already in size_content)
   const sizeIds = idMap(sizes), sizeSlugs = bySlug(sizes);
-  let sizeHeroes = 0;
+  const heroNow = new Map((await sbAll('size_content?select=size_id,hero_image_url')).map((r) => [r.size_id, r.hero_image_url]));
+  let sizeHeroes = 0, heroChanged = 0;
   for (const i of items('mattress-sizes')) {
     const sizeId = resolve(i, sizeIds, sizeSlugs);
     const hero = img(i.fieldData['hero-image']);
     if (!sizeId || !hero) continue;
     sizeHeroes++;
+    if (same(hero, heroNow.get(sizeId) ?? null)) continue;
+    heroChanged++;
     if (!DRY) await sb('PATCH', `size_content?size_id=eq.${sizeId}`, { hero_image_url: hero }, 'return=minimal');
   }
+  note('size_content', heroChanged);
   say2('Size page hero images', sizeHeroes);
 
   // Models: hero intro and sleeping positions (new columns only)
@@ -459,7 +548,7 @@ async function map(wfData) {
     } };
   }).filter(Boolean);
   await patchById('mattress_models', modelUpdates);
-  say2('Mattress models updated', `${modelUpdates.length} (${modelUpdates.filter((u) => u.fields.hero_intro).length} with a hero intro)`);
+  say2('Mattress models mapped', `${modelUpdates.length} (${modelUpdates.filter((u) => u.fields.hero_intro).length} with a hero intro)`);
 
   // Comparisons: author, editor and scores (new columns only)
   const cmpIds = idMap(comparisons), cmpSlugs = bySlug(comparisons);
@@ -474,7 +563,23 @@ async function map(wfData) {
     } };
   }).filter(Boolean);
   await patchById('mattress_comparisons', cmpUpdates);
-  say2('Comparisons updated', `${cmpUpdates.length} of ${items('mattress-comparisons').length}`);
+  say2('Comparisons mapped', `${cmpUpdates.length} of ${items('mattress-comparisons').length}`);
+
+  // Deleted in Webflow: no longer shown on the new site
+  const ids = (slug) => new Set(items(slug).map((i) => i.id));
+  const removedCounts = [
+    await archiveRemoved('articles', 'status', ids('articles')),
+    await archiveRemoved('categories', 'status', ids('categories')),
+    await archiveRemoved('tags', 'status', ids('tags')),
+    await archiveRemoved('glossary_terms', 'status', ids('glossary')),
+    await archiveRemoved('mattress_comparisons', 'publish_status', ids('mattress-comparisons')),
+  ];
+  say2('Deleted in Webflow, set to archived (articles / categories / tags / glossary / comparisons)', removedCounts.join(' / '));
+
+  say('');
+  say(`### Rows written${DRY ? ' (dry run: would be)' : ''}`);
+  const written = Object.entries(changes).filter(([, n]) => n > 0);
+  say(written.length ? written.map(([t, n]) => `- ${t}: ${n}`).join('\n') : '- none: Supabase already matched Webflow');
 
   // Pages that differ between Webflow and Supabase (for #154)
   say('');
