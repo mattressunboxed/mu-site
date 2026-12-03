@@ -420,6 +420,7 @@ async function map(wfData) {
       intro_html: html(f['opening-sentence-intro']), key_takeaways_html: html(f['key-takeaways']),
       body_html: html(f['article-content']), verdict_html: html(f.verdict), faq_heading_html: html(f['faq-heading-subtitle']),
       faqs: faqs.length ? faqs : faqsFromPairs(f, (n) => `q${n}`, (n) => `answer-${n}`),
+      faqs_html: html(f.faqs),
       category_id: categoryIds.get(f.category) || null,
       author_id: authorIds.get(f.author) || null,
       editor_id: authorIds.get(f['edited-by']) || null,

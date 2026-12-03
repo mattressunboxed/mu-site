@@ -22,6 +22,8 @@ Task #131. Applied to production on 2 Dec 2026 with Steven's go-ahead. File name
 | `20261203141950_site_link_map.sql` | `site_link_map_v`: the active link_map rows, so the new site adds the same automatic internal links to mattress and size pages as the nightly mu-autolink job adds in Webflow. |
 | `20261203142348_site_variant_model_copy.sql` | Adds the parent's why choose, best for, not right for, FAQ answers and names inside `site_variant_v.model_details`, so a size page's layer details carry the same links as the parent page. |
 | `20261203142757_webflow_archive_removed_at.sql` | `webflow_archive.removed_at`: set by the nightly Webflow export when an item is deleted in Webflow, cleared if it comes back. |
+| `20261203143900_site_article_pages.sql` | `articles.faqs_html` (the FAQ rich text with its links, mapped by the export), `mu_author_card()`, and the views for the article lists, authors, categories, tags and glossary (`site_article_list_v`, `site_author_v`, `site_category_v`, `site_tag_v`, `site_glossary_v`). Published items only. |
+| `20261203143946_site_article_related_by_category.sql` | `site_article_v`: a published article with its category, tags, author, editor and related articles (same category, newest first, up to 5). |
 
 Checks on 2 Dec 2026:
 - Dry run first: all applied inside one transaction on production and rolled back.
