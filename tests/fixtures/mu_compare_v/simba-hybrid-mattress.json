@@ -1,0 +1,112 @@
+[
+ {
+  "slug": "simba-hybrid-mattress",
+  "name": "Simba Hybrid Mattress",
+  "brand": "Simba",
+  "brand_slug": "simba",
+  "brand_logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff4a3fca5f09f8591115ea4_simba-400x400.jpg",
+  "image_url": "https://images.mattressunboxed.co.uk/mattresses/simba/c6a7beeb017d09b9c783.webp",
+  "image_alt": "Image of Simba Hybrid Mattress",
+  "from_price": 699,
+  "from_size": "UK Single",
+  "from_retailer": "Simba",
+  "from_url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL2NyZWFkLnBocD9hd2lubWlkPTY4NzgmYXdpbmFmZmlkPTgwNzgzOSZ1ZWQ9aHR0cHMlM0ElMkYlMkZzaW1iYXNsZWVwLmNvbSUyRnByb2R1Y3RzJTJGbWF0dHJlc3MlM0Z2YXJpYW50JTNEMzAzNjA4MTUxNDA5NTA",
+  "type": "Hybrid",
+  "firmness": "Medium Firm",
+  "depth_cm": 25,
+  "construction": [
+   "Foam",
+   "Pocket Spring"
+  ],
+  "layers": [
+   "Soft, breathable cover",
+   "Simbatex® foam layer",
+   "Supportive Aerocoil® springs",
+   "Stabilising core foam layer",
+   "Zoned CertiPUR® foam base"
+  ],
+  "springs": 1900,
+  "zoned": true,
+  "cooling": true,
+  "certifications": [
+   "CertiPUR®"
+  ],
+  "trial": "200 nights",
+  "guarantee": "10 years",
+  "sizes": [
+   {
+    "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL2NyZWFkLnBocD9hd2lubWlkPTY4NzgmYXdpbmFmZmlkPTgwNzgzOSZ1ZWQ9aHR0cHMlM0ElMkYlMkZzaW1iYXNsZWVwLmNvbSUyRnByb2R1Y3RzJTJGbWF0dHJlc3MlM0Z2YXJpYW50JTNEMzAzNjA4MTUxNDA5NTA",
+    "was": null,
+    "size": "UK Single",
+    "sort": 3,
+    "price": 699,
+    "retailer": "Simba",
+    "size_slug": "uk-single"
+   },
+   {
+    "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL2NyZWFkLnBocD9hd2lubWlkPTY4NzgmYXdpbmFmZmlkPTgwNzgzOSZ1ZWQ9aHR0cHMlM0ElMkYlMkZzaW1iYXNsZWVwLmNvbSUyRnByb2R1Y3RzJTJGbWF0dHJlc3MlM0Z2YXJpYW50JTNEMzAzNjA4MTUzMzc1NTg",
+    "was": null,
+    "size": "UK Small Double",
+    "sort": 5,
+    "price": 899,
+    "retailer": "Simba",
+    "size_slug": "uk-small-double"
+   },
+   {
+    "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL3BjbGljay5waHA_cD0zMTM1Mjc5ODI2NyZhPTgwNzgzOSZtPTE4Njc",
+    "was": null,
+    "size": "UK Double",
+    "sort": 7,
+    "price": 899,
+    "retailer": "Mattress Online",
+    "size_slug": "uk-double"
+   },
+   {
+    "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL3BjbGljay5waHA_cD0zMTM1Mjc5ODI3MSZhPTgwNzgzOSZtPTE4Njc",
+    "was": null,
+    "size": "UK King",
+    "sort": 9,
+    "price": 999,
+    "retailer": "Mattress Online",
+    "size_slug": "uk-king"
+   },
+   {
+    "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL2NyZWFkLnBocD9hd2lubWlkPTY4NzgmYXdpbmFmZmlkPTgwNzgzOSZ1ZWQ9aHR0cHMlM0ElMkYlMkZzaW1iYXNsZWVwLmNvbSUyRnByb2R1Y3RzJTJGbWF0dHJlc3MlM0Z2YXJpYW50JTNEMzAzNjA4MTUzMDQ3OTA",
+    "was": null,
+    "size": "UK Super King",
+    "sort": 11,
+    "price": 1099,
+    "retailer": "Simba",
+    "size_slug": "uk-super-king"
+   },
+   {
+    "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL2NyZWFkLnBocD9hd2lubWlkPTY4NzgmYXdpbmFmZmlkPTgwNzgzOSZ1ZWQ9aHR0cHMlM0ElMkYlMkZzaW1iYXNsZWVwLmNvbSUyRnByb2R1Y3RzJTJGbWF0dHJlc3MlM0Z2YXJpYW50JTNEMzAzNjA4MTU0MDMwOTQ",
+    "was": null,
+    "size": "EU Single",
+    "sort": 16,
+    "price": 699,
+    "retailer": "Simba",
+    "size_slug": "eu-single"
+   },
+   {
+    "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL2NyZWFkLnBocD9hd2lubWlkPTY4NzgmYXdpbmFmZmlkPTgwNzgzOSZ1ZWQ9aHR0cHMlM0ElMkYlMkZzaW1iYXNsZWVwLmNvbSUyRnByb2R1Y3RzJTJGbWF0dHJlc3MlM0Z2YXJpYW50JTNEMzAzNjA4MTU0Njg2MzA",
+    "was": null,
+    "size": "EU Double",
+    "sort": 19,
+    "price": 999,
+    "retailer": "Simba",
+    "size_slug": "eu-double"
+   },
+   {
+    "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL2NyZWFkLnBocD9hd2lubWlkPTY4NzgmYXdpbmFmZmlkPTgwNzgzOSZ1ZWQ9aHR0cHMlM0ElMkYlMkZzaW1iYXNsZWVwLmNvbSUyRnByb2R1Y3RzJTJGbWF0dHJlc3MlM0Z2YXJpYW50JTNEMzAzNjA4MTU1MDEzOTg",
+    "was": null,
+    "size": "EU King",
+    "sort": 21,
+    "price": 1099,
+    "retailer": "Simba",
+    "size_slug": "eu-king"
+   }
+  ],
+  "from_was": null
+ }
+]

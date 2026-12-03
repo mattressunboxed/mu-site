@@ -1,5 +1,5 @@
 // Stand-in for Supabase's REST API in local previews (this workspace can't reach Supabase):
-// serves tests/fixtures/<view>/<slug>.json for ?slug=eq.<slug>, tests/fixtures/<view>/_all.json for a
+// serves tests/fixtures/<view>/<slug>.json for ?slug=eq.<slug> (each one for ?slug=in.(a,b)), tests/fixtures/<view>/_all.json for a
 // list without a slug (filtered by kind=eq.<kind> when given), tests/fixtures/rpc/<name>__<scope>__<value>.json
 // or tests/fixtures/rpc/<name>.json for /rpc/<name>, and an empty list otherwise.
 // Usage: node tests/mock-supabase.mjs [port]   then SUPABASE_URL=http://127.0.0.1:<port> in .dev.vars
@@ -26,7 +26,13 @@ createServer(async (req, res) => {
     const slug = (url.searchParams.get('slug') || '').replace(/^eq\./, '');
     const kind = (url.searchParams.get('kind') || '').replace(/^eq\./, '');
     if (m[1] === 'site_stats_v') body = JSON.stringify([{ price_count_text: '5,000+', prices_updated_at: new Date().toISOString() }]);
-    else if (slug) body = await readFile(new URL(`./fixtures/${m[1]}/${slug}.json`, import.meta.url), 'utf8').catch(() => '[]');
+    else if (slug.startsWith('in.(')) {
+      const rows = [];
+      for (const one of slug.slice(4, -1).split(',')) {
+        rows.push(...JSON.parse(await readFile(new URL(`./fixtures/${m[1]}/${one}.json`, import.meta.url), 'utf8').catch(() => '[]')));
+      }
+      body = JSON.stringify(rows);
+    } else if (slug) body = await readFile(new URL(`./fixtures/${m[1]}/${slug}.json`, import.meta.url), 'utf8').catch(() => '[]');
     else {
       const all = await readFile(new URL(`./fixtures/${m[1]}/_all.json`, import.meta.url), 'utf8').catch(() => null);
       if (all) body = kind ? JSON.stringify(JSON.parse(all).filter((r) => r.kind === kind)) : all;

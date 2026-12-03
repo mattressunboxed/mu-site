@@ -1,0 +1,121 @@
+[
+ {
+  "slug": "otty-hybrid-mattress",
+  "name": "Otty Hybrid Mattress",
+  "brand": "Otty",
+  "brand_slug": "otty",
+  "brand_logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff70afdc48750b8c4e4ea05_otty-400x400.jpg",
+  "image_url": "https://images.mattressunboxed.co.uk/mattresses/otty/c64fc429ff746aa3b89f.webp",
+  "image_alt": "Image of Otty Hybrid Mattress",
+  "from_price": 499.99,
+  "from_size": "UK Single",
+  "from_retailer": "Otty",
+  "from_url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL2NyZWFkLnBocD9hd2lubWlkPTI5OTQ3JmF3aW5hZmZpZD04MDc4MzkmdWVkPWh0dHBzJTNBJTJGJTJGb3R0eS5jb20lMkZwcm9kdWN0cyUyRnRoZS1vdHR5LWh5YnJpZC1tYXR0cmVzcyUzRnZhcmlhbnQlM0Q3NjgzMDY3NTEwODM1",
+  "type": "Hybrid",
+  "firmness": "Medium Firm",
+  "depth_cm": 25,
+  "construction": [
+   "Foam",
+   "Memory Foam",
+   "Pocket Spring"
+  ],
+  "layers": [
+   "Thick Knit Cover",
+   "Heat Regulating Memory Foam",
+   "High Density Support Foam",
+   "16cm Encapsulated Pocket Springs",
+   "Side Support",
+   "High Density Base Foam"
+  ],
+  "springs": 2000,
+  "zoned": false,
+  "cooling": false,
+  "certifications": null,
+  "trial": "100 nights",
+  "guarantee": "10 years",
+  "sizes": [
+   {
+    "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL2NyZWFkLnBocD9hd2lubWlkPTI5OTQ3JmF3aW5hZmZpZD04MDc4MzkmdWVkPWh0dHBzJTNBJTJGJTJGb3R0eS5jb20lMkZwcm9kdWN0cyUyRnRoZS1vdHR5LWh5YnJpZC1tYXR0cmVzcyUzRnZhcmlhbnQlM0Q3NjgzMDY3NTEwODM1",
+    "was": null,
+    "size": "UK Single",
+    "sort": 3,
+    "price": 499.99,
+    "retailer": "Otty",
+    "size_slug": "uk-single"
+   },
+   {
+    "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL2NyZWFkLnBocD9hd2lubWlkPTI5OTQ3JmF3aW5hZmZpZD04MDc4MzkmdWVkPWh0dHBzJTNBJTJGJTJGb3R0eS5jb20lMkZwcm9kdWN0cyUyRnRoZS1vdHR5LWh5YnJpZC1tYXR0cmVzcyUzRnZhcmlhbnQlM0Q3NjgzMDY3NzQwMjEx",
+    "was": null,
+    "size": "UK Small Double",
+    "sort": 5,
+    "price": 599.99,
+    "retailer": "Otty",
+    "size_slug": "uk-small-double"
+   },
+   {
+    "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL2NyZWFkLnBocD9hd2lubWlkPTI5OTQ3JmF3aW5hZmZpZD04MDc4MzkmdWVkPWh0dHBzJTNBJTJGJTJGb3R0eS5jb20lMkZwcm9kdWN0cyUyRnRoZS1vdHR5LWh5YnJpZC1tYXR0cmVzcyUzRnZhcmlhbnQlM0Q3NjgzMDY3NjA5MTM5",
+    "was": null,
+    "size": "UK Double",
+    "sort": 7,
+    "price": 624.99,
+    "retailer": "Otty",
+    "size_slug": "uk-double"
+   },
+   {
+    "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL2NyZWFkLnBocD9hd2lubWlkPTI5OTQ3JmF3aW5hZmZpZD04MDc4MzkmdWVkPWh0dHBzJTNBJTJGJTJGb3R0eS5jb20lMkZwcm9kdWN0cyUyRnRoZS1vdHR5LWh5YnJpZC1tYXR0cmVzcyUzRnZhcmlhbnQlM0Q3NjgzMDY3Njc0Njc1",
+    "was": null,
+    "size": "UK King",
+    "sort": 9,
+    "price": 699.99,
+    "retailer": "Otty",
+    "size_slug": "uk-king"
+   },
+   {
+    "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL2NyZWFkLnBocD9hd2lubWlkPTI5OTQ3JmF3aW5hZmZpZD04MDc4MzkmdWVkPWh0dHBzJTNBJTJGJTJGb3R0eS5jb20lMkZwcm9kdWN0cyUyRnRoZS1vdHR5LWh5YnJpZC1tYXR0cmVzcyUzRnZhcmlhbnQlM0Q3NjgzMDY3ODA1NzQ3",
+    "was": null,
+    "size": "UK Super King",
+    "sort": 11,
+    "price": 799.99,
+    "retailer": "Otty",
+    "size_slug": "uk-super-king"
+   },
+   {
+    "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL2NyZWFkLnBocD9hd2lubWlkPTI5OTQ3JmF3aW5hZmZpZD04MDc4MzkmdWVkPWh0dHBzJTNBJTJGJTJGb3R0eS5jb20lMkZwcm9kdWN0cyUyRnRoZS1vdHR5LWh5YnJpZC1tYXR0cmVzcyUzRnZhcmlhbnQlM0Q4MzkyMzg1NTI3ODU5",
+    "was": null,
+    "size": "UK Emperor",
+    "sort": 13,
+    "price": 849.99,
+    "retailer": "Otty",
+    "size_slug": "uk-emperor"
+   },
+   {
+    "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL2NyZWFkLnBocD9hd2lubWlkPTI5OTQ3JmF3aW5hZmZpZD04MDc4MzkmdWVkPWh0dHBzJTNBJTJGJTJGb3R0eS5jb20lMkZwcm9kdWN0cyUyRnRoZS1vdHR5LWh5YnJpZC1tYXR0cmVzcyUzRnZhcmlhbnQlM0Q4MzkyMzE2NzgwNTk1",
+    "was": null,
+    "size": "EU Single",
+    "sort": 16,
+    "price": 524.99,
+    "retailer": "Otty",
+    "size_slug": "eu-single"
+   },
+   {
+    "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL2NyZWFkLnBocD9hd2lubWlkPTI5OTQ3JmF3aW5hZmZpZD04MDc4MzkmdWVkPWh0dHBzJTNBJTJGJTJGb3R0eS5jb20lMkZwcm9kdWN0cyUyRnRoZS1vdHR5LWh5YnJpZC1tYXR0cmVzcyUzRnZhcmlhbnQlM0Q3NjgzMDY3ODcxMjgz",
+    "was": null,
+    "size": "EU Double",
+    "sort": 19,
+    "price": 649.99,
+    "retailer": "Otty",
+    "size_slug": "eu-double"
+   },
+   {
+    "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL2NyZWFkLnBocD9hd2lubWlkPTI5OTQ3JmF3aW5hZmZpZD04MDc4MzkmdWVkPWh0dHBzJTNBJTJGJTJGb3R0eS5jb20lMkZwcm9kdWN0cyUyRnRoZS1vdHR5LWh5YnJpZC1tYXR0cmVzcyUzRnZhcmlhbnQlM0Q3NjgzMDY3OTM2ODE5",
+    "was": null,
+    "size": "EU King",
+    "sort": 21,
+    "price": 724.99,
+    "retailer": "Otty",
+    "size_slug": "eu-king"
+   }
+  ],
+  "from_was": null
+ }
+]

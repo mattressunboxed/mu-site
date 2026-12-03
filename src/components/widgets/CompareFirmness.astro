@@ -1,0 +1,60 @@
+---
+// Two-mattress firmness scale (live: "MU Firmness Compare" on comparison articles). Both mattresses on
+// the 7-point scale, from 1 (Extra Soft) to 7 (Extra Firm), with solid markers of the same size.
+import WidgetCard from './WidgetCard.astro';
+interface Item { name: string; firmness: string | null | undefined }
+interface Props { items: [Item, Item] }
+const SCALE = ['Extra Soft', 'Soft', 'Medium Soft', 'Medium', 'Medium Firm', 'Firm', 'Extra Firm'];
+const STEPS = ['', 'one step', 'two steps', 'three steps', 'four steps', 'five steps', 'six steps'];
+const m = Astro.props.items
+  .map((x, k) => ({ k: k + 1, name: x.name, n: SCALE.findIndex((s) => s.toLowerCase() === (x.firmness ?? '').trim().toLowerCase()) + 1 }))
+  .filter((x) => x.n > 0);
+const pct = (v: number) => ((v - 1) / 6) * 100;
+const lower = (n: number) => SCALE[n - 1].toLowerCase();
+const art = (w: string) => (/^[aeiou]/.test(w) ? 'an' : 'a');
+let line = '';
+if (m.length === 1) line = `The ${m[0].name} is ${art(lower(m[0].n))} ${lower(m[0].n)} mattress.`;
+else if (m.length === 2 && m[0].n === m[1].n) line = `Both are ${lower(m[0].n)} mattresses.`;
+else if (m.length === 2) {
+  const [a, b] = m[0].n > m[1].n ? [m[0], m[1]] : [m[1], m[0]];
+  line = `The ${a.name} is ${lower(a.n)}, ${STEPS[a.n - b.n]} firmer than the ${lower(b.n)} ${b.name}.`;
+}
+const label = m.map((x) => `${x.name}: ${x.n} out of 7, ${SCALE[x.n - 1]}`).join('. ');
+---
+{m.length > 0 && (
+  <WidgetCard eyebrow="Mattress firmness" title={m.length > 1 ? 'How firm do they feel?' : 'How firm does it feel?'} intro={line} note="Firmness is based on a 7-point scale. From 1 (Extra Soft) to 7 (Extra Firm).">
+    <div class="cf" role="img" aria-label={label}>
+      <div class="cf__area">
+        <div class="cf__bar">
+          {m.map((x, i) => (
+            <>
+              <span class="cf__stem" style={`left:${pct(x.n)}%;height:${i === 0 ? 1.4 : 4}em`} />
+              <span class="cf__pin p-sm" style={`left:${Math.max(14, Math.min(86, pct(x.n)))}%;bottom:calc(100% + ${i === 0 ? 1.4 : 4}em)`}>
+                <span class:list={['cf__key', `is-m${x.k}`]} />{x.name} <span class="semibold">{SCALE[x.n - 1]}</span>
+              </span>
+              <span class:list={['cf__dot', `is-m${x.k}`]} style={`left:calc(${pct(x.n)}% ${m.length > 1 && m[0].n === m[1].n ? (x.k === 1 ? '- 7px' : '+ 7px') : '+ 0px'})`} />
+            </>
+          ))}
+        </div>
+      </div>
+      <div class="cf__nums p-sm" aria-hidden="true">{SCALE.map((_, i) => <span style={`left:${pct(i + 1)}%`}>{i + 1}</span>)}</div>
+    </div>
+  </WidgetCard>
+)}
+<style>
+  .cf { display: flex; flex-direction: column; gap: 0.5rem; }
+  .cf__area { padding-top: 6.5rem; }
+  .cf__bar { position: relative; height: 8px; border-radius: 4px; background: linear-gradient(90deg, color-mix(in srgb, var(--color-bright-green) 10%, transparent), color-mix(in srgb, var(--color-bright-green) 45%, transparent) 55%, var(--color-bright-green)); }
+  .cf__pin { position: absolute; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 0.375rem; white-space: nowrap; padding: 0.375rem 0.75rem; border: 1px solid var(--color-extra-light-grey); border-radius: var(--radius-pill); background: var(--color-off-white); }
+  .cf__stem { position: absolute; bottom: 50%; width: 2px; transform: translateX(-50%); background: var(--color-light-grey); }
+  .cf__key, .cf__dot { border-radius: 50%; }
+  .cf__key { width: 0.625rem; height: 0.625rem; flex: none; }
+  .cf__dot { position: absolute; top: 50%; width: 14px; height: 14px; transform: translate(-50%, -50%); box-shadow: 0 0 0 2px var(--color-white); }
+  .is-m1 { background: var(--color-black); }
+  .is-m2 { background: var(--color-dark-purple); }
+  .cf__nums { position: relative; height: 1.25rem; color: var(--color-slate-grey); }
+  .cf__nums span { position: absolute; top: 0; transform: translateX(-50%); }
+  .cf__nums span:first-child { transform: none; }
+  .cf__nums span:last-child { transform: translateX(-100%); }
+  @media (max-width: 499px) { .cf__pin { font-size: var(--p-xs-size); } }
+</style>

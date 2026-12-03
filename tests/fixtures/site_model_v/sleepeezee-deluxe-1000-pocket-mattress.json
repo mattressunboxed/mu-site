@@ -1,0 +1,541 @@
+[
+ {
+  "id": "99c1ace4-d95f-44a4-bbf4-6dfc531e9b7f",
+  "slug": "sleepeezee-deluxe-1000-pocket-mattress",
+  "name": "Sleepeezee Deluxe 1000 Pocket Mattress",
+  "short_name": "Sleepeezee Deluxe 1000",
+  "brand": {
+   "name": "Sleepeezee",
+   "slug": "sleepeezee",
+   "logo_alt": null,
+   "logo_url": null
+  },
+  "mattress_type": {
+   "name": "Pocket Spring",
+   "slug": "pocket-spring"
+  },
+  "firmness": {
+   "name": "Firm",
+   "slug": "firm",
+   "order": 6
+  },
+  "firmness_text": "Firm",
+  "depth_cm": 25,
+  "layers_count": 3,
+  "short_summary": "At 25cm deep with soft white fibre layers over the sprung core, the Sleepeezee Deluxe 1000 aims to soften the surface without losing that firm feel underneath. It comes in five UK sizes, from Single to Super King, at a price that's good value for a pocket sprung design from an established British brand. It comes with a 10-year guarantee, and it's double-sided, so you can flip it to help it last.",
+  "hero_intro": "The Sleepeezee Deluxe 1000 Pocket Mattress is a firm pocket spring mattress with 1000 individually pocketed springs, which means each spring reacts on its own to your body rather than pulling on its neighbours.",
+  "hero_highlights": "<ul><li>Firm support that follows your shape</li><li>Flippable design extends its life</li><li>100-night trial &amp; 10-year guarantee</li></ul>",
+  "why_choose_summary": "If you prefer a firm mattress and want traditional pocket springs rather than foam, this is a sensible, affordable route in. The 1000 pocket springs respond independently, which means less partner disturbance and support that follows your shape. The knitted cover is designed for airflow and breathability, a small mercy if you tend to sleep warm. Sleepeezee is a National Bed Federation Approved Brand, and the mattress conforms to BS7177: 2008 fire resistance standards for home use. The double-sided construction lets you flip it, which takes some effort at rotation time but should extend its useful life. Buying through Mattress Online adds a 100-night trial and free delivery options.",
+  "best_for": "<p><strong>Couples</strong><br>Each of the 1000 pocket springs moves independently, which means less motion travels across the bed when your partner shifts or gets up.</p><p><strong>Warm sleepers</strong><br>The knitted cover is designed for airflow and breathability, so heat has somewhere to go overnight instead of building up around you.</p><p><strong>Budget buyers</strong><br>Described as good value for a pocket sprung design from an established British brand, it is an affordable way into traditional springs.</p><p><strong>Back sleepers</strong><br>A firm feel from the sprung core, softened slightly by white fibre layers, gives steady support that follows your shape while you lie flat.</p><p><strong>Heavier sleepers</strong><br>The firm feel and independently moving springs give support tailored to where your body needs it, with a 25cm depth to work with.</p>",
+  "not_right_for": "This is a firm mattress, so lightweight side sleepers may find it puts a little too much pressure on shoulders and hips. If you want the contouring hug of memory foam or a hybrid, the fibre-and-spring build here feels more traditional and springy. Owner feedback also suggests firmness perception varies, so cautious buyers should use the trial.",
+  "layer_details": "<p><strong>Knitted cover</strong><br>A soft knitted finish that adds a little cosiness and warmth to the sleep surface. It's built with enhanced airflow and breathability in mind, which means heat has somewhere to go overnight.</p><p><strong>Soft White Fibres</strong><br>Layers of synthetic soft white fibres sit on top of the sprung core. These add surface comfort while keeping the overall feel firm and supportive.</p><p><strong>Pocket Springs</strong><br>The core holds 1000 pocket springs, each in its own fabric pocket. Because every spring moves independently, you get support tailored to where your body needs it, with less motion transferring across the bed.</p><p><em>Layer details from mattressonline.co.uk product page, September 2026.</em></p>",
+  "assessment_basis": "<p>Assessed from the specification published by Mattress Online, captured September 2026, and from regular price comparison across our UK retail partners.</p>",
+  "mu_score": null,
+  "comfort_score": null,
+  "support_score": null,
+  "cooling_score": null,
+  "value_score": null,
+  "trial_nights": 100,
+  "guarantee_years": 10,
+  "certifications_display": "BS 7177",
+  "image_url": "https://cdn.mattressonline.co.uk/content/products/full/sleepeezee-mo-deluxe-1000-lifestyle-new.webp",
+  "image_alt": null,
+  "updated_at": "2026-12-03T13:35:23.659189+00:00",
+  "is_available": true,
+  "from_price": 390,
+  "from_price_text": "£390",
+  "from_price_before_sale_text": "£599",
+  "from_price_saving_text": "Save £209",
+  "on_sale": true,
+  "sale_sizes_text": "All sizes on sale",
+  "more_sizes_text": null,
+  "price_range_text": "£308 to £564",
+  "sizes_available_count": 5,
+  "price_band_label": "£301-£400",
+  "prices_checked_label": "3 December 2026",
+  "buy_url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL3BjbGljay5waHA_cD00MTg0NzgyODY1MCZhPTgwNzgzOSZtPTE4Njc",
+  "best_retailer_name": "Mattress Online",
+  "best_retailer_slug": "mattress-online",
+  "best_retailer_logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/60057f813c9a4b3bcd48caa1_mattress-online-400x400.png",
+  "best_price_size_short_name": "Small Double",
+  "best_price_variant_slug": "sleepeezee-deluxe-1000-pocket-mattress-uk-small-double",
+  "direct_url": null,
+  "direct_price_text": null,
+  "direct_size_short_name": null,
+  "last_price_label": null,
+  "schema_price": 390,
+  "schema_high_price": 564,
+  "schema_offer_count": 5,
+  "schema_availability": "https://schema.org/InStock",
+  "gallery": [],
+  "sizes": [
+   {
+    "size": "Single",
+    "slug": "sleepeezee-deluxe-1000-pocket-mattress-uk-single",
+    "on_sale": true,
+    "dimensions": "3ft x 6ft 3in",
+    "price_text": "£308",
+    "is_available": true,
+    "before_sale_text": "£449"
+   },
+   {
+    "size": "Small Double",
+    "slug": "sleepeezee-deluxe-1000-pocket-mattress-uk-small-double",
+    "on_sale": true,
+    "dimensions": "4ft x 6ft 3in",
+    "price_text": "£390",
+    "is_available": true,
+    "before_sale_text": "£599"
+   },
+   {
+    "size": "Double",
+    "slug": "sleepeezee-deluxe-1000-pocket-mattress-uk-double",
+    "on_sale": true,
+    "dimensions": "4ft 6in x 6ft 3in",
+    "price_text": "£390",
+    "is_available": true,
+    "before_sale_text": "£599"
+   },
+   {
+    "size": "King Size",
+    "slug": "sleepeezee-deluxe-1000-pocket-mattress-uk-king",
+    "on_sale": true,
+    "dimensions": "5ft x 6ft 6in",
+    "price_text": "£495",
+    "is_available": true,
+    "before_sale_text": "£699"
+   },
+   {
+    "size": "Super King",
+    "slug": "sleepeezee-deluxe-1000-pocket-mattress-uk-super-king",
+    "on_sale": true,
+    "dimensions": "6ft x 6ft 6in",
+    "price_text": "£564",
+    "is_available": true,
+    "before_sale_text": "£799"
+   }
+  ],
+  "faqs": [
+   {
+    "a": "It's rated firm, with 1000 pocket springs providing the support and soft white fibre layers adding some surface comfort. Bear in mind that firmness is subjective: across owner reviews, some found it spot on while others felt it was too soft or too firm for them.",
+    "q": "How firm is the Sleepeezee Deluxe 1000 Pocket Mattress?"
+   },
+   {
+    "a": "Mattress Online lists a 100-night trial with this mattress. That trial is the retailer's own offer rather than a Sleepeezee guarantee, so if you buy elsewhere, check that retailer's returns terms before ordering.",
+    "q": "Does the Sleepeezee Deluxe 1000 come with a trial?"
+   },
+   {
+    "a": "It comes with a 10-year guarantee, which appears to be the manufacturer's own cover. That's a reassuring span for a mattress at a mid-range starting price, and the double-sided design means you can flip it to spread the wear.",
+    "q": "How long is the guarantee on the Sleepeezee Deluxe 1000?"
+   },
+   {
+    "a": "Yes. It's a double-sided design, so you can flip it as well as rotate it. Flipping evens out wear across both sleep surfaces, which should help the mattress keep its firm feel for longer.",
+    "q": "Can you flip the Sleepeezee Deluxe 1000 mattress?"
+   },
+   {
+    "a": "It's available in UK Single, Small Double, Double, King and Super King. The mattress is 25cm deep, so standard fitted sheets should work fine.",
+    "q": "What sizes does the Sleepeezee Deluxe 1000 come in?"
+   }
+  ],
+  "sleeping_positions": [
+   {
+    "name": "Back Sleeping",
+    "slug": "back-sleeping"
+   },
+   {
+    "name": "Stomach Sleeping",
+    "slug": "stomach-sleeping"
+   }
+  ],
+  "related_articles": [],
+  "comparisons": [
+   {
+    "slug": "firm-vs-medium-firm-mattress",
+    "title": "Firm vs Medium Firm Mattress Comparison",
+    "logo_1": null,
+    "logo_2": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff4a3fca5f09f8591115ea4_simba-400x400.jpg",
+    "image_1": "https://cdn.mattressonline.co.uk/content/products/full/sleepeezee-mo-deluxe-1000-lifestyle-new.webp",
+    "image_2": "https://images.mattressunboxed.co.uk/mattresses/simba/c6a7beeb017d09b9c783.webp"
+   },
+   {
+    "slug": "foam-vs-spring-mattress",
+    "title": "Foam vs Spring Mattress Comparison",
+    "logo_1": "https://uploads-ssl.webflow.com/5db6ec436711da5d3cff367e/5ff4cb872b3496902f469979_ergoflex-400x400.jpeg",
+    "logo_2": null,
+    "image_1": "https://www.ergoflex.co.uk/graphics/Facebook-og-1200-630.jpg",
+    "image_2": "https://cdn.mattressonline.co.uk/content/products/full/sleepeezee-mo-deluxe-1000-lifestyle-new.webp"
+   },
+   {
+    "slug": "memory-foam-vs-spring-mattress",
+    "title": "Memory Foam vs Spring Mattress Comparison",
+    "logo_1": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff4cb971355560ccf041d3e_nectar-400x400.jpg",
+    "logo_2": null,
+    "image_1": "https://images.mattressunboxed.co.uk/mattresses/nectar/a29a10a06ae35e415a8f.webp",
+    "image_2": "https://cdn.mattressonline.co.uk/content/products/full/sleepeezee-mo-deluxe-1000-lifestyle-new.webp"
+   },
+   {
+    "slug": "open-coil-vs-pocket-sprung-mattress",
+    "title": "Open Coil vs Pocket Sprung Mattress Comparison",
+    "logo_1": null,
+    "logo_2": null,
+    "image_1": "https://media.furniturevillage.co.uk/i/fv/PRODZFRSP000000000066165_ryze_comfort-mattress_3ft?$large$",
+    "image_2": "https://cdn.mattressonline.co.uk/content/products/full/sleepeezee-mo-deluxe-1000-lifestyle-new.webp"
+   },
+   {
+    "slug": "pocket-sprung-vs-memory-foam-mattress",
+    "title": "Pocket Sprung vs Memory Foam Mattress Comparison",
+    "logo_1": null,
+    "logo_2": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff4cb971355560ccf041d3e_nectar-400x400.jpg",
+    "image_1": "https://cdn.mattressonline.co.uk/content/products/full/sleepeezee-mo-deluxe-1000-lifestyle-new.webp",
+    "image_2": "https://images.mattressunboxed.co.uk/mattresses/nectar/a29a10a06ae35e415a8f.webp"
+   }
+  ],
+  "previous_models": [],
+  "price_sizes": [
+   {
+    "best": false,
+    "size": "Single",
+    "slug": "sleepeezee-deluxe-1000-pocket-mattress-uk-single",
+    "prices": [
+     {
+      "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL3BjbGljay5waHA_cD00MTg0NzgyODY0OSZhPTgwNzgzOSZtPTE4Njc",
+      "best": true,
+      "price": 308,
+      "direct": false,
+      "logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/60057f813c9a4b3bcd48caa1_mattress-online-400x400.png",
+      "retailer": "Mattress Online",
+      "price_text": "£308",
+      "saving_text": "Save £141",
+      "retailer_slug": "mattress-online",
+      "before_sale_text": "£449",
+      "direct_link_only": false
+     }
+    ],
+    "width_cm": 90,
+    "length_cm": 190,
+    "size_name": "UK Single"
+   },
+   {
+    "best": true,
+    "size": "Small Double",
+    "slug": "sleepeezee-deluxe-1000-pocket-mattress-uk-small-double",
+    "prices": [
+     {
+      "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL3BjbGljay5waHA_cD00MTg0NzgyODY1MCZhPTgwNzgzOSZtPTE4Njc",
+      "best": true,
+      "price": 390,
+      "direct": false,
+      "logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/60057f813c9a4b3bcd48caa1_mattress-online-400x400.png",
+      "retailer": "Mattress Online",
+      "price_text": "£390",
+      "saving_text": "Save £209",
+      "retailer_slug": "mattress-online",
+      "before_sale_text": "£599",
+      "direct_link_only": false
+     }
+    ],
+    "width_cm": 120,
+    "length_cm": 190,
+    "size_name": "UK Small Double"
+   },
+   {
+    "best": false,
+    "size": "Double",
+    "slug": "sleepeezee-deluxe-1000-pocket-mattress-uk-double",
+    "prices": [
+     {
+      "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL3BjbGljay5waHA_cD00MTg0NzgyODY1MSZhPTgwNzgzOSZtPTE4Njc",
+      "best": true,
+      "price": 390,
+      "direct": false,
+      "logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/60057f813c9a4b3bcd48caa1_mattress-online-400x400.png",
+      "retailer": "Mattress Online",
+      "price_text": "£390",
+      "saving_text": "Save £209",
+      "retailer_slug": "mattress-online",
+      "before_sale_text": "£599",
+      "direct_link_only": false
+     }
+    ],
+    "width_cm": 135,
+    "length_cm": 190,
+    "size_name": "UK Double"
+   },
+   {
+    "best": false,
+    "size": "King Size",
+    "slug": "sleepeezee-deluxe-1000-pocket-mattress-uk-king",
+    "prices": [
+     {
+      "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL3BjbGljay5waHA_cD00MTg0NzgyODY1MiZhPTgwNzgzOSZtPTE4Njc",
+      "best": true,
+      "price": 495,
+      "direct": false,
+      "logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/60057f813c9a4b3bcd48caa1_mattress-online-400x400.png",
+      "retailer": "Mattress Online",
+      "price_text": "£495",
+      "saving_text": "Save £204",
+      "retailer_slug": "mattress-online",
+      "before_sale_text": "£699",
+      "direct_link_only": false
+     }
+    ],
+    "width_cm": 150,
+    "length_cm": 200,
+    "size_name": "UK King"
+   },
+   {
+    "best": false,
+    "size": "Super King",
+    "slug": "sleepeezee-deluxe-1000-pocket-mattress-uk-super-king",
+    "prices": [
+     {
+      "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL3BjbGljay5waHA_cD0yMjA5NTk4MzgzNyZhPTgwNzgzOSZtPTE4Njc",
+      "best": true,
+      "price": 564,
+      "direct": false,
+      "logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/60057f813c9a4b3bcd48caa1_mattress-online-400x400.png",
+      "retailer": "Mattress Online",
+      "price_text": "£564",
+      "saving_text": "Save £235",
+      "retailer_slug": "mattress-online",
+      "before_sale_text": "£799",
+      "direct_link_only": false
+     }
+    ],
+    "width_cm": 180,
+    "length_cm": 200,
+    "size_name": "UK Super King"
+   }
+  ],
+  "brand_cards": [
+   {
+    "name": "Sleepeezee Classic Ortho 800 Pocket Mattress",
+    "size": "Single",
+    "slug": "sleepeezee-classic-ortho-800-pocket-mattress",
+    "brand": "Sleepeezee",
+    "offers": [
+     {
+      "best": true,
+      "direct": false,
+      "retailer": "Mattress Online",
+      "price_text": "£278",
+      "before_sale_text": "£399"
+     }
+    ],
+    "on_sale": true,
+    "depth_cm": 24,
+    "firmness": "Medium Firm",
+    "image_alt": null,
+    "image_url": "https://cdn.mattressonline.co.uk/content/products/full/sleepeezee-classic-800-pocket-mattress-lifestyle.jpg",
+    "best_price": 278,
+    "saving_text": "Save £121",
+    "trial_nights": 100,
+    "variant_slug": "sleepeezee-classic-ortho-800-pocket-mattress-uk-single",
+    "mattress_type": "Pocket Spring",
+    "brand_logo_url": null,
+    "retailer_count": 1,
+    "direct_price_text": null
+   },
+   {
+    "name": "Sleepeezee Jessica 800 Pocket Support Mattress",
+    "size": "Single",
+    "slug": "sleepeezee-jessica-800-pocket-support-mattress",
+    "brand": "Sleepeezee",
+    "offers": [
+     {
+      "best": true,
+      "direct": false,
+      "retailer": "Mattress Online",
+      "price_text": "£306",
+      "before_sale_text": "£659"
+     }
+    ],
+    "on_sale": true,
+    "depth_cm": 27,
+    "firmness": "Medium Firm",
+    "image_alt": null,
+    "image_url": "https://cdn.mattressonline.co.uk/content/products/full/sleepeezee-jessica-support-front-semidressed.jpg",
+    "best_price": 306,
+    "saving_text": "Save £353",
+    "trial_nights": 100,
+    "variant_slug": "sleepeezee-jessica-800-pocket-support-mattress-uk-single",
+    "mattress_type": "Hybrid",
+    "brand_logo_url": null,
+    "retailer_count": 1,
+    "direct_price_text": null
+   },
+   {
+    "name": "Sleepeezee In-Motion Eco Pocket 1000 Adjustable Bed Mattress",
+    "size": "Small Single",
+    "slug": "sleepeezee-in-motion-eco-pocket-1000-adjustable-bed-mattress",
+    "brand": "Sleepeezee",
+    "offers": [
+     {
+      "best": true,
+      "direct": false,
+      "retailer": "Archers Sleepcentre",
+      "price_text": "£321.67",
+      "before_sale_text": null
+     }
+    ],
+    "on_sale": false,
+    "depth_cm": null,
+    "firmness": "Medium Soft",
+    "image_alt": null,
+    "image_url": "https://sleepeezee.com/wp-content/uploads/2026/05/1-67-1024x1024.png",
+    "best_price": 321.67,
+    "saving_text": null,
+    "trial_nights": null,
+    "variant_slug": "sleepeezee-in-motion-eco-pocket-1000-adjustable-bed-mattress-uk-small-single",
+    "mattress_type": "Pocket Spring",
+    "brand_logo_url": null,
+    "retailer_count": 1,
+    "direct_price_text": null
+   },
+   {
+    "name": "Sleepeezee In-Motion Natural Pocket 1000 Adjustable Bed Mattress",
+    "size": "Small Single",
+    "slug": "sleepeezee-in-motion-natural-pocket-1000-adjustable-bed-mattress",
+    "brand": "Sleepeezee",
+    "offers": [
+     {
+      "best": true,
+      "direct": false,
+      "retailer": "Archers Sleepcentre",
+      "price_text": "£366.55",
+      "before_sale_text": null
+     }
+    ],
+    "on_sale": false,
+    "depth_cm": null,
+    "firmness": "Medium Soft",
+    "image_alt": null,
+    "image_url": "https://sleepeezee.com/wp-content/uploads/2026/05/1-69-1024x1024.png",
+    "best_price": 366.55,
+    "saving_text": null,
+    "trial_nights": null,
+    "variant_slug": "sleepeezee-in-motion-natural-pocket-1000-adjustable-bed-mattress-uk-small-single",
+    "mattress_type": "Pocket Spring",
+    "brand_logo_url": null,
+    "retailer_count": 1,
+    "direct_price_text": null
+   }
+  ],
+  "similar_cards": [
+   {
+    "name": "Sweet Dreams Waldorf Memory Pocket 3000 Mattress",
+    "size": "Double",
+    "slug": "sweet-dreams-waldorf-memory-pocket-3000-mattress",
+    "brand": "Sweet Dreams",
+    "offers": [
+     {
+      "best": true,
+      "direct": false,
+      "retailer": "Archers Sleepcentre",
+      "price_text": "£388.82",
+      "before_sale_text": null
+     }
+    ],
+    "on_sale": false,
+    "depth_cm": null,
+    "firmness": null,
+    "image_alt": null,
+    "image_url": "https://www.archerssleepcentre.co.uk/images/products/standard/_80979.jpg",
+    "best_price": 388.82,
+    "saving_text": null,
+    "trial_nights": null,
+    "variant_slug": "sweet-dreams-waldorf-memory-pocket-3000-mattress-uk-double",
+    "mattress_type": "Pocket Spring",
+    "brand_logo_url": null,
+    "retailer_count": 1,
+    "direct_price_text": null
+   },
+   {
+    "name": "Silentnight Athens 1400 Mirapocket Ortho Mattress",
+    "size": "Single",
+    "slug": "silentnight-athens-1400-mirapocket-ortho-mattress",
+    "brand": "Silentnight",
+    "offers": [
+     {
+      "best": true,
+      "direct": false,
+      "retailer": "Mattress Online",
+      "price_text": "£388",
+      "before_sale_text": "£449.99"
+     }
+    ],
+    "on_sale": true,
+    "depth_cm": null,
+    "firmness": "Firm",
+    "image_alt": null,
+    "image_url": "https://cdn.mattressonline.co.uk/content/products/full/silentnight-1400-mirapocket-ortho-mattress-corner.jpg",
+    "best_price": 388,
+    "saving_text": "Save £61.99",
+    "trial_nights": null,
+    "variant_slug": "silentnight-athens-1400-mirapocket-ortho-mattress-uk-single",
+    "mattress_type": "Pocket Spring",
+    "brand_logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/609ea185ff409fa0c29599f8_silentnight-logo.jpg",
+    "retailer_count": 1,
+    "direct_price_text": null
+   },
+   {
+    "name": "Highgrove Aloe Vera Memory Pocket 1000 Euro IKEA Size Mattress",
+    "size": "EU Single",
+    "slug": "highgrove-aloe-vera-memory-pocket-1000-euro-ikea-size-mattress",
+    "brand": "Highgrove",
+    "offers": [
+     {
+      "best": true,
+      "direct": false,
+      "retailer": "Archers Sleepcentre",
+      "price_text": "£392.08",
+      "before_sale_text": null
+     }
+    ],
+    "on_sale": false,
+    "depth_cm": null,
+    "firmness": "Medium",
+    "image_alt": null,
+    "image_url": "https://www.archerssleepcentre.co.uk/images/products/standard/_79146.jpg",
+    "best_price": 392.08,
+    "saving_text": null,
+    "trial_nights": null,
+    "variant_slug": "highgrove-aloe-vera-memory-pocket-1000-euro-ikea-size-mattress-eu-single",
+    "mattress_type": "Pocket Spring",
+    "brand_logo_url": null,
+    "retailer_count": 1,
+    "direct_price_text": null
+   },
+   {
+    "name": "Relyon Prairie 1000 Pocket Mattress",
+    "size": "Single",
+    "slug": "relyon-prairie-1000-pocket-mattress",
+    "brand": "Relyon",
+    "offers": [
+     {
+      "best": true,
+      "direct": false,
+      "retailer": "Mattress Online",
+      "price_text": "£394",
+      "before_sale_text": "£603"
+     }
+    ],
+    "on_sale": true,
+    "depth_cm": 31,
+    "firmness": "Firm",
+    "image_alt": null,
+    "image_url": "https://cdn.mattressonline.co.uk/content/products/full/relyon-prairie-lifestle-semi-dressed-angle.jpg",
+    "best_price": 394,
+    "saving_text": "Save £209",
+    "trial_nights": 100,
+    "variant_slug": "relyon-prairie-1000-pocket-mattress-uk-single",
+    "mattress_type": "Pocket Spring",
+    "brand_logo_url": null,
+    "retailer_count": 1,
+    "direct_price_text": null
+   }
+  ],
+  "content_updated_at": "2026-10-10T11:00:00+00:00"
+ }
+]

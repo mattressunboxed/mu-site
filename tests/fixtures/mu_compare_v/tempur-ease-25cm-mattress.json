@@ -1,0 +1,111 @@
+[
+ {
+  "slug": "tempur-ease-25cm-mattress",
+  "name": "Tempur Ease 25cm Mattress",
+  "brand": "Tempur",
+  "brand_slug": "tempur",
+  "brand_logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff709cc991bba47fb5c25c0_tempur-400x400.jpg",
+  "image_url": "https://images.mattressunboxed.co.uk/mattresses/tempur/ee02694f3b9a60ed2ca4.webp",
+  "image_alt": null,
+  "from_price": 678.99,
+  "from_size": "UK Long Small Single",
+  "from_retailer": "Bensons For Beds",
+  "from_url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly9pb24uYmVuc29uc2ZvcmJlZHMuY28udWsvdC90P2E9MjEyNzA4ODAyNSZhcz0yMTA4Mzg3NTk1JnQ9MiZ0az0xJmN1cGFfc2t1PVM4NzA3MDAwMDEmZmlkPTMzMDImdXJsPWh0dHBzOi8vd3d3LmJlbnNvbnNmb3JiZWRzLmNvLnVrL3Byb2R1Y3RzL3RlbXB1ci1lYXNlLTI1Y20tbWF0dHJlc3MvUzg3MDcwMDAwMS8",
+  "type": "Foam",
+  "firmness": "Medium Firm",
+  "depth_cm": 25,
+  "construction": [
+   "Foam",
+   "Memory Foam"
+  ],
+  "layers": [
+   "TEMPUR Adapt material",
+   "Memory Foam",
+   "High density foam"
+  ],
+  "springs": null,
+  "zoned": false,
+  "cooling": false,
+  "certifications": [
+   "Certified by The Space Foundation",
+   "Conforms to BS7177: 2008 (Fire Resistant, for use at home)"
+  ],
+  "trial": "100 nights",
+  "guarantee": "10 years",
+  "sizes": [
+   {
+    "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly9wZHQudHJhZGVkb3VibGVyLmNvbS9jbGljaz9hKDMxOTY5MzApcCgzNDY0MjkpcHJvZHVjdCg1MjAxOC1FQVNFMjVNVDI2LTAwMSl0dGlkKDE5KXVybChodHRwcyUzQSUyRiUyRnd3dy5mdXJuaXR1cmV2aWxsYWdlLmNvLnVrJTJGZWFzZS0yNWNtLW1hdHRyZXNzJTJGRUFTRTI1TVQyNi0wMDEuaHRtbCk",
+    "was": null,
+    "size": "UK Small Single",
+    "sort": 1,
+    "price": 679,
+    "retailer": "Furniture Village",
+    "size_slug": "uk-small-single"
+   },
+   {
+    "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly9pb24uYmVuc29uc2ZvcmJlZHMuY28udWsvdC90P2E9MjEyNzA4ODAyNSZhcz0yMTA4Mzg3NTk1JnQ9MiZ0az0xJmN1cGFfc2t1PVM4NzA3MDAwMDEmZmlkPTMzMDImdXJsPWh0dHBzOi8vd3d3LmJlbnNvbnNmb3JiZWRzLmNvLnVrL3Byb2R1Y3RzL3RlbXB1ci1lYXNlLTI1Y20tbWF0dHJlc3MvUzg3MDcwMDAwMS8",
+    "was": null,
+    "size": "UK Long Small Single",
+    "sort": 2,
+    "price": 678.99,
+    "retailer": "Bensons For Beds",
+    "size_slug": "uk-long-small-single"
+   },
+   {
+    "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly9pb24uYmVuc29uc2ZvcmJlZHMuY28udWsvdC90P2E9MjEyNzA4ODAyNSZhcz0yMTA4Mzg3NTk1JnQ9MiZ0az0xJmN1cGFfc2t1PVM4NzA3MDAwMDImZmlkPTMzMDImdXJsPWh0dHBzOi8vd3d3LmJlbnNvbnNmb3JiZWRzLmNvLnVrL3Byb2R1Y3RzL3RlbXB1ci1lYXNlLTI1Y20tbWF0dHJlc3MvUzg3MDcwMDAwMi8",
+    "was": null,
+    "size": "UK Single",
+    "sort": 3,
+    "price": 728.99,
+    "retailer": "Bensons For Beds",
+    "size_slug": "uk-single"
+   },
+   {
+    "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly9wZHQudHJhZGVkb3VibGVyLmNvbS9jbGljaz9hKDMxOTY5MzApcCgzNDY0MjkpcHJvZHVjdCg1MjAxOC1FQVNFMjVNVDMwLTAwMSl0dGlkKDE5KXVybChodHRwcyUzQSUyRiUyRnd3dy5mdXJuaXR1cmV2aWxsYWdlLmNvLnVrJTJGZWFzZS0yNWNtLW1hdHRyZXNzJTJGRUFTRTI1TVQzMC0wMDEuaHRtbCk",
+    "was": null,
+    "size": "UK Long Single",
+    "sort": 4,
+    "price": 729,
+    "retailer": "Furniture Village",
+    "size_slug": "uk-long-single"
+   },
+   {
+    "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL3BjbGljay5waHA_cD00MDkyMDA5NDk4OCZhPTgwNzgzOSZtPTEyOTg",
+    "was": null,
+    "size": "UK Double",
+    "sort": 7,
+    "price": 924.8,
+    "retailer": "Mattress Man",
+    "size_slug": "uk-double"
+   },
+   {
+    "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL3BjbGljay5waHA_cD00MDkyMDA5NDk4OSZhPTgwNzgzOSZtPTEyOTg",
+    "was": null,
+    "size": "UK King",
+    "sort": 9,
+    "price": 1008.95,
+    "retailer": "Mattress Man",
+    "size_slug": "uk-king"
+   },
+   {
+    "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL3BjbGljay5waHA_cD00MDkyMDA5NDk5MCZhPTgwNzgzOSZtPTEyOTg",
+    "was": null,
+    "size": "UK Super King",
+    "sort": 11,
+    "price": 1097.35,
+    "retailer": "Mattress Man",
+    "size_slug": "uk-super-king"
+   },
+   {
+    "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL3BjbGljay5waHA_cD00MzIxNDA0Mjc1MSZhPTgwNzgzOSZtPTEyOTg",
+    "was": null,
+    "size": "EU Single",
+    "sort": 16,
+    "price": 773.1,
+    "retailer": "Mattress Man",
+    "size_slug": "eu-single"
+   }
+  ],
+  "from_was": null
+ }
+]

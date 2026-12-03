@@ -163,9 +163,27 @@ const gtHtml = await (await get('/glossary/pressure-relief')).text();
 check(ldTypes(gtHtml).includes('DefinedTerm') && /Other glossary terms/.test(gtHtml), 'glossary term has DefinedTerm schema and related terms');
 check((await get('/glossary/this-term-does-not-exist')).status === 404, 'unknown glossary term returns 404');
 
+// Comparisons hub, comparison articles and the compare tool (real Supabase data)
+const cmpHubHtml = await (await get('/comparisons')).text();
+check(/<h1[^>]*>Compare and relax\.<\/h1>/.test(cmpHubHtml) && /href="\/comparisons\/compare"/.test(cmpHubHtml) && /href="\/comparisons\/mattress-comparisons"/.test(cmpHubHtml), '/comparisons has the live H1 and both ways to compare');
+const cmpListHtml = await (await get('/comparisons/mattress-comparisons')).text();
+check(/Brand vs Brand/.test(cmpListHtml) && /Mattress types/.test(cmpListHtml) && (cmpListHtml.match(/href="\/comparisons\/mattress-comparisons\/[a-z0-9-]+"/g) || []).length >= 20, 'comparison list shows the groups and every article');
+const cmp = await get('/comparisons/mattress-comparisons/simba-vs-tempur-mattress-review'); const cmpHtml = await cmp.text();
+check(cmp.status === 200 && (cmpHtml.match(/<h1[\s>]/g) || []).length === 1 && /<h1[^>]*>Simba vs Tempur Mattress: Why the Simba Hybrid Wins<\/h1>/.test(cmpHtml), 'comparison article has one H1, its title');
+check(ldTypes(cmpHtml).includes('Article') && /"about":\[\{"@id":"https:\/\/www\.mattressunboxed\.co\.uk\/mattress\/simba-hybrid-mattress#product"/.test(cmpHtml) && !/FAQPage/.test(cmpHtml), 'comparison article has Article schema about both mattresses, and no FAQPage');
+check(/Our winner: the Simba Hybrid/.test(cmpHtml) && /role="tabpanel"/.test(cmpHtml) && /How firm do they feel\?/.test(cmpHtml) && /How they typically feel/.test(cmpHtml) && /which is right for you\?/.test(cmpHtml), 'comparison article has the verdict, prices for both, and the firmness, feel and decision widgets');
+check(/href="https:\/\/go\.mattressunboxed\.co\.uk\/r\/[^"]+"[^>]*rel="sponsored noopener"/.test(cmpHtml) && noWebflow(cmpHtml), 'comparison article buy links are go links, and nothing loads from Webflow');
+check((await get('/comparisons/mattress-comparisons/this-comparison-does-not-exist')).status === 404, 'unknown comparison returns 404');
+const tool = await get('/comparisons/compare?m=simba-hybrid-mattress,tempur-ease-25cm-mattress'); const toolHtml = await tool.text();
+check(tool.status === 200 && /<h1[^>]*>Compare mattresses<\/h1>/.test(toolHtml) && /Tempur Ease 25cm Mattress/.test(toolHtml) && (toolHtml.match(/data-pick="/g) || []).length === 3, 'compare tool shows the mattresses in the address and three columns to change');
+check(/<link rel="canonical" href="https:\/\/www\.mattressunboxed\.co\.uk\/comparisons\/compare"/.test(toolHtml) && /Prices by size/.test(toolHtml) && /Peace of mind/.test(toolHtml), 'compare tool has its sections, with the canonical on the bare page');
+const pickList = await get('/api/compare-list');
+check(pickList.status === 200 && ((await pickList.json()).models || []).length >= 100, 'compare picker list loads');
+
 // The visible breadcrumb matches the BreadcrumbList schema on every template
 const crumbPages = ['/mattress/simba-hybrid-mattress', '/mattresses/simba-hybrid-mattress-uk-king', '/mattresses', '/brands', '/brands/simba', '/retailers', '/retailers/dreams', '/firmness', '/firmness/medium-firm', '/mattress-type', '/mattress-type/hybrid', '/sleeping-positions', '/sleeping-positions/side-sleeping', '/mattress-sizes', '/mattress-sizes/uk-king',
-  '/articles', '/articles/best-mattress-for-back-pain-uk', '/authors', '/authors/richard-plumridge', '/categories', '/categories/buying-guides', '/tags', '/tags/back-pain', '/glossary', '/glossary/pressure-relief'];
+  '/articles', '/articles/best-mattress-for-back-pain-uk', '/authors', '/authors/richard-plumridge', '/categories', '/categories/buying-guides', '/tags', '/tags/back-pain', '/glossary', '/glossary/pressure-relief',
+  '/comparisons', '/comparisons/mattress-comparisons', '/comparisons/mattress-comparisons/simba-vs-tempur-mattress-review', '/comparisons/compare'];
 const unescape = (t) => t.replace(/&amp;/g, '&').replace(/&#39;|&#x27;/g, "'").replace(/&quot;/g, '"').replace(/<[^>]+>/g, '').trim();
 for (const path of crumbPages) {
   const body = await (await get(path)).text();

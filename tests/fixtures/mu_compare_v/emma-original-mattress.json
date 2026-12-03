@@ -1,0 +1,103 @@
+[
+ {
+  "slug": "emma-original-mattress",
+  "name": "Emma Original Mattress",
+  "brand": "Emma",
+  "brand_slug": "emma",
+  "brand_logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff716a19bcaab36ac33f04a_emma-400x400.png",
+  "image_url": "https://eu-images.contentstack.com/v3/assets/blt167b24547e5b1906/bltdfec61ae7f8c5a31/698b9e9779da86820d82283b/EmmaOriginalUK_Feed_2.jpg",
+  "image_alt": "Image of Emma Original Mattress",
+  "from_price": 230,
+  "from_size": "UK Single",
+  "from_retailer": "Mattress Online",
+  "from_url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL3BjbGljay5waHA_cD00NjI0NTg4NDU2MyZhPTgwNzgzOSZtPTE4Njc",
+  "type": "Hybrid",
+  "firmness": "Medium",
+  "depth_cm": 25,
+  "construction": [
+   "Foam",
+   "Memory Foam",
+   "Pocket Spring"
+  ],
+  "layers": [
+   "Removable washable cover",
+   "MemoryAdapt foam",
+   "Soft comfort foam",
+   "SupportBase foam",
+   "5-zone pocket spring core",
+   "Anti-slip bottom cover"
+  ],
+  "springs": null,
+  "zoned": true,
+  "cooling": false,
+  "certifications": null,
+  "trial": "200 nights",
+  "guarantee": "10 years",
+  "sizes": [
+   {
+    "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL3BjbGljay5waHA_cD00NjI0NTg4NDU2MyZhPTgwNzgzOSZtPTE4Njc",
+    "was": 349,
+    "size": "UK Single",
+    "sort": 3,
+    "price": 230,
+    "retailer": "Mattress Online",
+    "size_slug": "uk-single"
+   },
+   {
+    "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL3BjbGljay5waHA_cD00NjI0NTg4NDU2NCZhPTgwNzgzOSZtPTE4Njc",
+    "was": 449,
+    "size": "UK Small Double",
+    "sort": 5,
+    "price": 287,
+    "retailer": "Mattress Online",
+    "size_slug": "uk-small-double"
+   },
+   {
+    "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL3BjbGljay5waHA_cD00NjI0NTg4NDU2NSZhPTgwNzgzOSZtPTE4Njc",
+    "was": 499,
+    "size": "UK Double",
+    "sort": 7,
+    "price": 307,
+    "retailer": "Mattress Online",
+    "size_slug": "uk-double"
+   },
+   {
+    "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL3BjbGljay5waHA_cD00NjI0NTg4NDU2NiZhPTgwNzgzOSZtPTE4Njc",
+    "was": 599,
+    "size": "UK King",
+    "sort": 9,
+    "price": 347,
+    "retailer": "Mattress Online",
+    "size_slug": "uk-king"
+   },
+   {
+    "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL3BjbGljay5waHA_cD00NjI0NTg4NDU2NyZhPTgwNzgzOSZtPTE4Njc",
+    "was": 699,
+    "size": "UK Super King",
+    "sort": 11,
+    "price": 409,
+    "retailer": "Mattress Online",
+    "size_slug": "uk-super-king"
+   },
+   {
+    "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL3BjbGljay5waHA_cD00NjEyNDk4OTY4NCZhPTgwNzgzOSZtPTE5Nzkw",
+    "was": null,
+    "size": "EU Double",
+    "sort": 19,
+    "price": 579,
+    "retailer": "Emma",
+    "size_slug": "eu-double"
+   },
+   {
+    "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL3BjbGljay5waHA_cD00NjEyNDk4OTY4NiZhPTgwNzgzOSZtPTE5Nzkw",
+    "was": null,
+    "size": "EU King",
+    "sort": 21,
+    "price": 739,
+    "retailer": "Emma",
+    "size_slug": "eu-king"
+   }
+  ],
+  "from_was": 349
+ }
+]

@@ -1,0 +1,50 @@
+---
+// /comparisons/mattress-comparisons: every comparison article, grouped Brand vs Brand, Mattress types and
+// Other (one brand's models), newest first, as the live list.
+import ContentLayout from '../../../components/content/ContentLayout.astro';
+import ComparisonCard from '../../../components/product/ComparisonCard.astro';
+import { getComparisons, COMPARISON_GROUPS } from '../../../lib/data/comparisons';
+import { hubSchema, unavailable, SupabaseError } from '../../../lib/listing-page';
+import { SITE } from '../../../config/site';
+
+let all;
+try { all = await getComparisons(); } catch (e) { if (e instanceof SupabaseError) return unavailable(); throw e; }
+const groups = COMPARISON_GROUPS.map((g) => ({ ...g, items: all.filter((c) => c.comparison_type === g.type) })).filter((g) => g.items.length);
+const description = "Browse Mattress Unboxed's mattress comparison articles to see how mattresses from some of the top brands stack up against each other.";
+const O = SITE.origin;
+const base = hubSchema({
+  origin: O, path: '/comparisons/mattress-comparisons', name: 'Mattress Comparison Articles', description,
+  listId: 'comparisonlist', listName: 'Mattress comparison articles', items: groups.flatMap((g) => g.items).map((c) => ({ name: c.title, path: `/comparisons/mattress-comparisons/${c.slug}` })), crumb: 'Comparison articles',
+});
+// Three-level breadcrumb: Home / Comparisons / Comparison articles.
+const schema = base.map((n) => n['@type'] === 'BreadcrumbList'
+  ? { ...n, itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: `${O}/` }, { '@type': 'ListItem', position: 2, name: 'Comparisons', item: `${O}/comparisons` }, { '@type': 'ListItem', position: 3, name: 'Comparison articles' }] }
+  : n);
+---
+<ContentLayout
+  title="Mattress Comparison Articles | Mattress Unboxed"
+  description={description}
+  schema={schema}
+  crumbs={[{ name: 'Home', href: '/' }, { name: 'Comparisons', href: '/comparisons' }, { name: 'Comparison articles' }]}
+>
+  <header class="cpage__head">
+    <h1>Mattress comparison articles</h1>
+    <p class="lead">Searching for the right mattress can feel like an overwhelming task, with countless options available on the market. To simplify your decision-making process, we've curated a collection of in-depth mattress comparisons for you. From Simba mattress vs Emma mattress, to Eve vs Brook + Wilde, check our popular mattress comparison articles to find out which is better.</p>
+  </header>
+  {groups.map((g) => (
+    <section class="group" id={g.id}>
+      <h2>{g.title}</h2>
+      <ul class="cards">
+        {g.items.map((c) => (
+          <li><ComparisonCard item={{ slug: c.slug, title: c.title, image_1: c.model_1_image, image_2: c.model_2_image, logo_1: c.brand_1_logo, logo_2: c.brand_2_logo }} /></li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</ContentLayout>
+<style>
+  .group h2 { margin: 0 0 1rem; }
+  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; list-style: none; margin: 0; padding: 0; }
+  @media (max-width: 991px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 599px) { .cards { grid-template-columns: minmax(0, 1fr); } }
+</style>

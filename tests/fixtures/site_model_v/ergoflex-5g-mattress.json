@@ -1,0 +1,422 @@
+[
+ {
+  "id": "79eb54cc-8bc5-4879-80c5-6e861bf1f6d6",
+  "slug": "ergoflex-5g-mattress",
+  "name": "Ergoflex 5G Mattress",
+  "short_name": "Ergoflex 5G",
+  "brand": {
+   "name": "Ergoflex",
+   "slug": "ergoflex",
+   "logo_alt": "Ergoflex logo",
+   "logo_url": "https://uploads-ssl.webflow.com/5db6ec436711da5d3cff367e/5ff4cb872b3496902f469979_ergoflex-400x400.jpeg"
+  },
+  "mattress_type": {
+   "name": "Memory Foam",
+   "slug": "memory-foam"
+  },
+  "firmness": null,
+  "firmness_text": null,
+  "depth_cm": 23,
+  "layers_count": 5,
+  "short_summary": "The Ergoflex 5G holds a Which? Best Buy award for 2024 to 2026, which offers some independent reassurance. Ergoflex doesn't publish a firmness rating, so if you have a strong preference either way it's worth using the 30-night trial to judge it for yourself. Delivery is free and next-day, and the mattress carries a 10-year guarantee.",
+  "hero_intro": "The Ergoflex 5G is an all-foam memory foam mattress with a 23cm profile, built around a 9cm layer of HD visco-elastic memory foam, which means it moulds closely to your shape and eases pressure on hips and shoulders.",
+  "hero_highlights": "<ul><li>Deep, cradling feel for side sleepers</li><li>Airflow layer moves heat away</li><li>30-night trial &amp; 10-year guarantee</li></ul>",
+  "why_choose_summary": "The main draw here is the depth of the memory foam layer: 9cm of HD visco-elastic foam gives a deep, cradling feel that suits side sleepers and anyone with pressure point pain. Memory foam has a reputation for sleeping warm, but Ergoflex has placed a 5cm Cool-Sleep airflow layer directly beneath it, plus a TENCEL cover, both aimed at moving heat away from your body. The brand also states the mattress is naturally anti-allergenic, useful if dust mites trouble you. Yes, the 30-night trial is on the shorter side, but a slow-response foam like this tends to reveal its character quickly, and the 10-year guarantee covers the long run.",
+  "best_for": "<p><strong>Side sleepers</strong><br>The 9cm layer of HD visco-elastic foam gives a deep, cradling feel, which means shoulders and hips can sink in comfortably.</p><p><strong>Allergy sufferers</strong><br>The brand states the mattress is naturally anti-allergenic, which is useful if dust mites trouble you and you want a calmer sleeping surface.</p><p><strong>Back sleepers</strong><br>Slow-response memory foam over a high resilience foam base gives a hugging, contoured feel that suits those who like to sink in.</p>",
+  "not_right_for": "If you dislike the slow, hugging feel of memory foam and prefer a springy, on-top-of-the-bed sensation, this isn't the mattress for you. Hot sleepers who have struggled with foam before should also weigh it carefully, as the airflow layer helps but can't change the nature of the material.",
+  "layer_details": "<p><strong>Cover</strong><br>Tencel outer cover - natural and breathable</p><p><strong>Top Layer</strong><br>Micro-fine inner protective cover</p><p><strong>Layer 2</strong><br>True high-density visco-elastic memory foam</p><p><strong>Layer 3</strong><br>Cool-Sleep™ airflow system</p><p><strong>Layer 4</strong><br>High resilience foam base</p>",
+  "assessment_basis": "<p>Assessed from Ergoflex's published specification for this mattress, captured September 2026, and from regular price comparison across our UK retail partners.</p>",
+  "mu_score": null,
+  "comfort_score": null,
+  "support_score": null,
+  "cooling_score": null,
+  "value_score": null,
+  "trial_nights": 30,
+  "guarantee_years": 10,
+  "certifications_display": null,
+  "image_url": "https://www.ergoflex.co.uk/graphics/Facebook-og-1200-630.jpg",
+  "image_alt": "Image of Ergoflex 5G Mattress",
+  "updated_at": "2026-12-03T13:35:23.659189+00:00",
+  "is_available": true,
+  "from_price": 369,
+  "from_price_text": "£369",
+  "from_price_before_sale_text": null,
+  "from_price_saving_text": null,
+  "on_sale": false,
+  "sale_sizes_text": null,
+  "more_sizes_text": null,
+  "price_range_text": "£369 to £747",
+  "sizes_available_count": 6,
+  "price_band_label": "£301-£400",
+  "prices_checked_label": "3 December 2026",
+  "buy_url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL3BjbGljay5waHA_cD0yNDA3MDcwMzg4NSZhPTgwNzgzOSZtPTE3MjU0",
+  "best_retailer_name": "Ergoflex",
+  "best_retailer_slug": "ergoflex",
+  "best_retailer_logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff4cb872b3496902f469979_ergoflex-400x400.jpeg",
+  "best_price_size_short_name": "Single",
+  "best_price_variant_slug": "ergoflex-5g-mattress-uk-single",
+  "direct_url": null,
+  "direct_price_text": null,
+  "direct_size_short_name": null,
+  "last_price_label": null,
+  "schema_price": 369,
+  "schema_high_price": 747,
+  "schema_offer_count": 6,
+  "schema_availability": "https://schema.org/InStock",
+  "gallery": [],
+  "sizes": [
+   {
+    "size": "Single",
+    "slug": "ergoflex-5g-mattress-uk-single",
+    "on_sale": false,
+    "dimensions": "3ft x 6ft 3in",
+    "price_text": "£369",
+    "is_available": true,
+    "before_sale_text": null
+   },
+   {
+    "size": "Double",
+    "slug": "ergoflex-5g-mattress-uk-double",
+    "on_sale": false,
+    "dimensions": "4ft 6in x 6ft 3in",
+    "price_text": "£528",
+    "is_available": true,
+    "before_sale_text": null
+   },
+   {
+    "size": "King Size",
+    "slug": "ergoflex-5g-mattress-uk-king",
+    "on_sale": false,
+    "dimensions": "5ft x 6ft 6in",
+    "price_text": "£629",
+    "is_available": true,
+    "before_sale_text": null
+   },
+   {
+    "size": "Super King",
+    "slug": "ergoflex-5g-mattress-uk-super-king",
+    "on_sale": false,
+    "dimensions": "6ft x 6ft 6in",
+    "price_text": "£747",
+    "is_available": true,
+    "before_sale_text": null
+   },
+   {
+    "size": "EU Double",
+    "slug": "ergoflex-5g-mattress-eu-double",
+    "on_sale": false,
+    "dimensions": "4ft 7in x 6ft 6in",
+    "price_text": "£537",
+    "is_available": true,
+    "before_sale_text": null
+   },
+   {
+    "size": "EU King",
+    "slug": "ergoflex-5g-mattress-eu-king",
+    "on_sale": false,
+    "dimensions": "5ft 3in x 6ft 6in",
+    "price_text": "£648",
+    "is_available": true,
+    "before_sale_text": null
+   }
+  ],
+  "faqs": [
+   {
+    "a": "It's 23cm deep in total, made up of five layers: a 9cm memory foam comfort layer, a 5cm airflow layer and a 9cm high-resilience foundation, wrapped in a micro-fine inner cover and a TENCEL outer cover.",
+    "q": "How deep is the Ergoflex 5G mattress?"
+   },
+   {
+    "a": "Yes, Ergoflex offers a 30-night trial, so you can sleep on it at home before committing. That's shorter than many brands offer, although memory foam tends to feel familiar within a few weeks. The mattress is also covered by a 10-year guarantee.",
+    "q": "Does the Ergoflex 5G come with a trial period?"
+   },
+   {
+    "a": "Ergoflex states the mattress is naturally anti-allergenic, and the all-foam construction avoids the hollow spaces where dust mites often gather in sprung mattresses. If allergies are a big factor for you, this is a reasonable choice.",
+    "q": "Is the Ergoflex 5G good for allergy sufferers?"
+   },
+   {
+    "a": "It's available in UK Single, UK Double, UK King and UK Super King, plus EU Double and EU King, which is handy if you have a European bed frame.",
+    "q": "What sizes does the Ergoflex 5G come in?"
+   },
+   {
+    "a": "Memory foam does hold more warmth than springs, but the 5G is built with this in mind. A 5cm Cool-Sleep airflow layer sits directly under the memory foam to circulate air, and the TENCEL cover is a breathable, moisture-managing fibre.",
+    "q": "Does the Ergoflex 5G sleep hot?"
+   }
+  ],
+  "sleeping_positions": [],
+  "related_articles": [],
+  "comparisons": [
+   {
+    "slug": "foam-vs-spring-mattress",
+    "title": "Foam vs Spring Mattress Comparison",
+    "logo_1": "https://uploads-ssl.webflow.com/5db6ec436711da5d3cff367e/5ff4cb872b3496902f469979_ergoflex-400x400.jpeg",
+    "logo_2": null,
+    "image_1": "https://www.ergoflex.co.uk/graphics/Facebook-og-1200-630.jpg",
+    "image_2": "https://cdn.mattressonline.co.uk/content/products/full/sleepeezee-mo-deluxe-1000-lifestyle-new.webp"
+   }
+  ],
+  "previous_models": [],
+  "price_sizes": [
+   {
+    "best": true,
+    "size": "Single",
+    "slug": "ergoflex-5g-mattress-uk-single",
+    "prices": [
+     {
+      "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL3BjbGljay5waHA_cD0yNDA3MDcwMzg4NSZhPTgwNzgzOSZtPTE3MjU0",
+      "best": true,
+      "price": 369,
+      "direct": true,
+      "logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff4cb872b3496902f469979_ergoflex-400x400.jpeg",
+      "retailer": "Ergoflex",
+      "price_text": "£369",
+      "saving_text": null,
+      "retailer_slug": "ergoflex",
+      "before_sale_text": null,
+      "direct_link_only": false
+     }
+    ],
+    "width_cm": 90,
+    "length_cm": 190,
+    "size_name": "UK Single"
+   },
+   {
+    "best": false,
+    "size": "Double",
+    "slug": "ergoflex-5g-mattress-uk-double",
+    "prices": [
+     {
+      "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL3BjbGljay5waHA_cD0yNDA3MDcwMzg4NyZhPTgwNzgzOSZtPTE3MjU0",
+      "best": true,
+      "price": 528,
+      "direct": true,
+      "logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff4cb872b3496902f469979_ergoflex-400x400.jpeg",
+      "retailer": "Ergoflex",
+      "price_text": "£528",
+      "saving_text": null,
+      "retailer_slug": "ergoflex",
+      "before_sale_text": null,
+      "direct_link_only": false
+     }
+    ],
+    "width_cm": 135,
+    "length_cm": 190,
+    "size_name": "UK Double"
+   },
+   {
+    "best": false,
+    "size": "King Size",
+    "slug": "ergoflex-5g-mattress-uk-king",
+    "prices": [
+     {
+      "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL3BjbGljay5waHA_cD0yNDA3MDcwMzg5MSZhPTgwNzgzOSZtPTE3MjU0",
+      "best": true,
+      "price": 629,
+      "direct": true,
+      "logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff4cb872b3496902f469979_ergoflex-400x400.jpeg",
+      "retailer": "Ergoflex",
+      "price_text": "£629",
+      "saving_text": null,
+      "retailer_slug": "ergoflex",
+      "before_sale_text": null,
+      "direct_link_only": false
+     }
+    ],
+    "width_cm": 150,
+    "length_cm": 200,
+    "size_name": "UK King"
+   },
+   {
+    "best": false,
+    "size": "Super King",
+    "slug": "ergoflex-5g-mattress-uk-super-king",
+    "prices": [
+     {
+      "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL3BjbGljay5waHA_cD0yNDA3MDcwMzg5NSZhPTgwNzgzOSZtPTE3MjU0",
+      "best": true,
+      "price": 747,
+      "direct": true,
+      "logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff4cb872b3496902f469979_ergoflex-400x400.jpeg",
+      "retailer": "Ergoflex",
+      "price_text": "£747",
+      "saving_text": null,
+      "retailer_slug": "ergoflex",
+      "before_sale_text": null,
+      "direct_link_only": false
+     }
+    ],
+    "width_cm": 180,
+    "length_cm": 200,
+    "size_name": "UK Super King"
+   },
+   {
+    "best": false,
+    "size": "EU Double",
+    "slug": "ergoflex-5g-mattress-eu-double",
+    "prices": [
+     {
+      "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL3BjbGljay5waHA_cD0yNDA3MDcwMzg4OSZhPTgwNzgzOSZtPTE3MjU0",
+      "best": true,
+      "price": 537,
+      "direct": true,
+      "logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff4cb872b3496902f469979_ergoflex-400x400.jpeg",
+      "retailer": "Ergoflex",
+      "price_text": "£537",
+      "saving_text": null,
+      "retailer_slug": "ergoflex",
+      "before_sale_text": null,
+      "direct_link_only": false
+     }
+    ],
+    "width_cm": 140,
+    "length_cm": 200,
+    "size_name": "EU Double"
+   },
+   {
+    "best": false,
+    "size": "EU King",
+    "slug": "ergoflex-5g-mattress-eu-king",
+    "prices": [
+     {
+      "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly93d3cuYXdpbjEuY29tL3BjbGljay5waHA_cD0yNDA3MDcwMzg5MyZhPTgwNzgzOSZtPTE3MjU0",
+      "best": true,
+      "price": 648,
+      "direct": true,
+      "logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff4cb872b3496902f469979_ergoflex-400x400.jpeg",
+      "retailer": "Ergoflex",
+      "price_text": "£648",
+      "saving_text": null,
+      "retailer_slug": "ergoflex",
+      "before_sale_text": null,
+      "direct_link_only": false
+     }
+    ],
+    "width_cm": 160,
+    "length_cm": 200,
+    "size_name": "EU King"
+   }
+  ],
+  "brand_cards": [],
+  "similar_cards": [
+   {
+    "name": "Eve Original Mattress",
+    "size": "Single",
+    "slug": "eve-original-mattress",
+    "brand": "Eve",
+    "offers": [
+     {
+      "best": true,
+      "direct": true,
+      "retailer": "Eve Sleep",
+      "price_text": "£359",
+      "before_sale_text": "£599"
+     },
+     {
+      "best": false,
+      "direct": false,
+      "retailer": "Bensons For Beds",
+      "price_text": "£599",
+      "before_sale_text": null
+     }
+    ],
+    "on_sale": true,
+    "depth_cm": null,
+    "firmness": "Medium Firm",
+    "image_alt": "Image of Eve Original Mattress",
+    "image_url": "https://images.mattressunboxed.co.uk/mattresses/eve/7ff20a672ce086ac9c52.webp",
+    "best_price": 359,
+    "saving_text": "Save £240",
+    "trial_nights": 200,
+    "variant_slug": "eve-original-mattress-uk-single",
+    "mattress_type": "Memory Foam",
+    "brand_logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff4cb648ca8250b5dddd5e3_eve-400x400.jpg",
+    "retailer_count": 2,
+    "direct_price_text": null
+   },
+   {
+    "name": "Highgrove Vernon Memory Euro IKEA Size Mattress in a Box",
+    "size": "EU Single",
+    "slug": "highgrove-vernon-memory-euro-ikea-size-mattress-in-a-box",
+    "brand": "Highgrove",
+    "offers": [
+     {
+      "best": true,
+      "direct": false,
+      "retailer": "Archers Sleepcentre",
+      "price_text": "£379.84",
+      "before_sale_text": null
+     }
+    ],
+    "on_sale": false,
+    "depth_cm": null,
+    "firmness": "Medium Firm",
+    "image_alt": null,
+    "image_url": "https://www.archerssleepcentre.co.uk/images/products/standard/_73499.jpg",
+    "best_price": 379.84,
+    "saving_text": null,
+    "trial_nights": null,
+    "variant_slug": "highgrove-vernon-memory-euro-ikea-size-mattress-in-a-box-eu-single",
+    "mattress_type": "Memory Foam",
+    "brand_logo_url": null,
+    "retailer_count": 1,
+    "direct_price_text": null
+   },
+   {
+    "name": "Highgrove Vernon Memory Extra Long Mattress",
+    "size": "EU Single",
+    "slug": "highgrove-vernon-memory-extra-long-mattress",
+    "brand": "Highgrove",
+    "offers": [
+     {
+      "best": true,
+      "direct": false,
+      "retailer": "Archers Sleepcentre",
+      "price_text": "£379.84",
+      "before_sale_text": null
+     }
+    ],
+    "on_sale": false,
+    "depth_cm": null,
+    "firmness": null,
+    "image_alt": null,
+    "image_url": "https://www.archerssleepcentre.co.uk/images/products/standard/_73480.jpg",
+    "best_price": 379.84,
+    "saving_text": null,
+    "trial_nights": null,
+    "variant_slug": "highgrove-vernon-memory-extra-long-mattress-eu-single",
+    "mattress_type": "Memory Foam",
+    "brand_logo_url": null,
+    "retailer_count": 1,
+    "direct_price_text": null
+   },
+   {
+    "name": "Nectar Premier Memory Foam Mattress",
+    "size": "Single",
+    "slug": "nectar-premier-memory-foam-mattress",
+    "brand": "Nectar",
+    "offers": [
+     {
+      "best": true,
+      "direct": true,
+      "retailer": "Nectar",
+      "price_text": "£399",
+      "before_sale_text": null
+     }
+    ],
+    "on_sale": false,
+    "depth_cm": 28,
+    "firmness": null,
+    "image_alt": null,
+    "image_url": "https://images.mattressunboxed.co.uk/mattresses/nectar/8518a9cbe32e19fccd63.webp",
+    "best_price": 399,
+    "saving_text": null,
+    "trial_nights": null,
+    "variant_slug": "nectar-premier-memory-foam-mattress-uk-single",
+    "mattress_type": "Memory Foam",
+    "brand_logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff4cb971355560ccf041d3e_nectar-400x400.jpg",
+    "retailer_count": 1,
+    "direct_price_text": null
+   }
+  ],
+  "content_updated_at": "2026-10-10T11:00:00+00:00"
+ }
+]

@@ -1,0 +1,97 @@
+---
+// "Quick decision helper" on comparison articles (live: "MU Comparison Quiz"): three questions point the
+// reader to one of the two mattresses. The first question is in the HTML; the script runs the steps.
+import WidgetCard from './WidgetCard.astro';
+interface Item { name: string; firmness: string | null | undefined; type: string | null | undefined; price: number | null | undefined; url: string | null | undefined }
+interface Props { items: [Item, Item]; tieAnchor: string }
+const { items, tieAnchor } = Astro.props;
+const data = JSON.stringify({ m: items.map((x) => ({ name: x.name, firmness: x.firmness ?? '', type: (x.type ?? '').toLowerCase(), price: x.price ?? null, url: x.url ?? '' })), tie: tieAnchor });
+---
+<WidgetCard eyebrow="Quick decision helper" title={`${items[0].name} or ${items[1].name}: which is right for you?`} intro="Answer three quick questions and we'll point you to the one that fits how you sleep." note="This is a quick guide based on the differences between these two mattresses, not personal advice. The full verdicts above cover the detail. If you buy through our links we may earn a commission, at no extra cost to you.">
+  <div class="quiz" data-quiz={data} aria-live="polite">
+    <div class="quiz__steps" aria-hidden="true"><span class="is-on" /><span /><span /></div>
+    <p class="semibold quiz__q">How firm do you like your mattress?</p>
+    <div class="quiz__opts">
+      <button type="button" class="quiz__opt" data-v="soft"><span>Softer side</span><span class="p-sm grey">I like to sink in and feel cradled</span></button>
+      <button type="button" class="quiz__opt" data-v="med"><span>Medium, balanced</span><span class="p-sm grey">Not too soft, not too firm</span></button>
+      <button type="button" class="quiz__opt" data-v="firm"><span>Firmer side</span><span class="p-sm grey">I want to lie on it, not in it</span></button>
+    </div>
+  </div>
+</WidgetCard>
+<script>
+  const SCALE = ['extra soft', 'soft', 'medium soft', 'medium', 'medium firm', 'firm', 'extra firm'];
+  const num = (t: string) => { const i = SCALE.indexOf(t.trim().toLowerCase()); return i < 0 ? null : i + 1; };
+  const firmOf = (t: string) => { const p = t.split(/\s+to\s+|\s*[-–]\s*/i); const a = num(p[0] ?? ''); if (a == null) return null; const b = p[1] ? num(p[1]) ?? a : a; return (a + b) / 2; };
+  const cool = (t: string) => (/hybrid|spring|latex|coil/.test(t) ? 1 : 0);
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+  const QS = [
+    { q: 'How firm do you like your mattress?', o: [['Softer side', 'I like to sink in and feel cradled', 'soft'], ['Medium, balanced', 'Not too soft, not too firm', 'med'], ['Firmer side', 'I want to lie on it, not in it', 'firm']] },
+    { q: 'Do you tend to sleep hot?', o: [['Yes, I overheat at night', 'Cooling matters to me', 'hot'], ["No, temperature isn't an issue", '', 'cold'], ['Not sure', '', 'na']] },
+    { q: 'If it came down to it, what matters more?', o: [['The lower price', 'Best value wins', 'price'], ['The better feel for me', "I'll pay more for the right fit", 'feel']] },
+  ];
+  for (const root of document.querySelectorAll<HTMLElement>('[data-quiz]')) {
+    const d = JSON.parse(root.dataset.quiz!) as { m: { name: string; firmness: string; type: string; price: number | null; url: string }[]; tie: string };
+    const M = d.m.map((x) => ({ ...x, firm: firmOf(x.firmness) }));
+    let step = 0; let answers: string[] = [];
+    const score = () => {
+      const s = [0, 0]; const why: string[][] = [[], []];
+      answers.forEach((v, qi) => {
+        if (qi === 0) {
+          const t = v === 'soft' ? 2.5 : v === 'med' ? 4 : 5.5;
+          const d0 = Math.abs((M[0].firm ?? 4) - t), d1 = Math.abs((M[1].firm ?? 4) - t);
+          if (d0 !== d1) { const w = d0 < d1 ? 0 : 1; s[w] += 2; why[w].push('its firmness is the closer match to how you like to sleep'); }
+        }
+        if (qi === 1 && v === 'hot') { const c0 = cool(M[0].type), c1 = cool(M[1].type); if (c0 !== c1) { const w = c0 > c1 ? 0 : 1; s[w] += 2; why[w].push('its construction breathes better for hot sleepers'); } }
+        if (qi === 2) {
+          if (v === 'price' && M[0].price && M[1].price && M[0].price !== M[1].price) { const w = M[0].price < M[1].price ? 0 : 1; s[w] += 2; why[w].push("it's the cheaper of the two"); }
+          if (v === 'feel' && s[0] !== s[1]) s[s[0] > s[1] ? 0 : 1] += 1;
+        }
+      });
+      return { s, why };
+    };
+    const steps = () => `<div class="quiz__steps" aria-hidden="true">${[0, 1, 2].map((i) => `<span class="${i < step || (i === 0 && step === 0) ? 'is-on' : ''}"></span>`).join('')}</div>`;
+    const render = () => {
+      let html: string;
+      if (step < 3) {
+        const q = QS[step];
+        html = `${steps()}<p class="semibold quiz__q">${q.q}</p><div class="quiz__opts">${q.o.map(([t, h, v]) => `<button type="button" class="quiz__opt" data-v="${v}"><span>${t}</span>${h ? `<span class="p-sm grey">${h}</span>` : ''}</button>`).join('')}</div>${step ? '<button type="button" class="quiz__plain p-sm grey" data-back>Back a question</button>' : ''}`;
+      } else {
+        const { s, why } = score();
+        let res: string;
+        if (s[0] === s[1]) res = `<p class="p-lg">Either would suit you</p><p>Based on your answers, the ${esc(M[0].name)} and the ${esc(M[1].name)} are equally good fits. Let the current prices decide.</p><a class="btn btn--primary" href="${esc(d.tie)}">Compare the prices</a>`;
+        else {
+          const w = s[0] > s[1] ? 0 : 1;
+          const line = why[w].length ? `We'd point you to the ${esc(M[w].name)} because ${why[w].join(', and ')}.` : `Based on your answers, the ${esc(M[w].name)} edges it for you.`;
+          const cta = M[w].url ? `<a class="btn btn--primary" href="${esc(M[w].url)}" target="_blank" rel="sponsored noopener">Shop the ${esc(M[w].name)} now</a>` : `<a class="btn btn--primary" href="${esc(d.tie)}">Compare the prices</a>`;
+          res = `<p class="p-lg">The ${esc(M[w].name)}</p><p>${line}</p>${cta}`;
+        }
+        html = `${steps()}<div class="quiz__result"><p class="p-sm grey">Your result</p>${res}<button type="button" class="quiz__plain p-sm grey" data-restart>Start again</button></div>`;
+      }
+      root.innerHTML = html;
+    };
+    root.addEventListener('click', (e) => {
+      const t = (e.target as HTMLElement).closest('button');
+      if (!t || !root.contains(t)) return;
+      if (t.dataset.v) { answers[step] = t.dataset.v; step++; }
+      else if ('back' in t.dataset) { step--; answers = answers.slice(0, step); }
+      else if ('restart' in t.dataset) { step = 0; answers = []; }
+      else return;
+      render();
+      root.querySelector<HTMLElement>('button')?.focus();
+    });
+  }
+</script>
+<style>
+  .quiz { display: flex; flex-direction: column; gap: 0.75rem; }
+  .quiz :global(.quiz__steps) { display: flex; gap: 0.375rem; }
+  .quiz :global(.quiz__steps span) { flex: 1; height: 4px; border-radius: var(--radius-pill); background: var(--color-extra-light-grey); }
+  .quiz :global(.quiz__steps span.is-on) { background: var(--color-black); }
+  .quiz :global(.quiz__q) { margin: 0.5rem 0 0; }
+  .quiz :global(.quiz__opts) { display: flex; flex-direction: column; gap: 0.5rem; }
+  .quiz :global(.quiz__opt) { display: flex; flex-direction: column; align-items: flex-start; gap: 0.125rem; width: 100%; padding: 0.875rem 1rem; text-align: left; font: inherit; color: var(--color-black); background: var(--color-white); border: 1px solid var(--color-light-grey); border-radius: var(--radius-card); cursor: pointer; }
+  .quiz :global(.quiz__opt:hover) { border-color: var(--color-black); }
+  .quiz :global(.quiz__plain) { align-self: flex-start; padding: 0; border: 0; background: none; font: inherit; text-decoration: underline; cursor: pointer; }
+  .quiz :global(.quiz__result) { display: flex; flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+  .quiz :global(.quiz__result p) { margin: 0; }
+  .quiz :global(.grey) { color: var(--color-slate-grey); }
+</style>

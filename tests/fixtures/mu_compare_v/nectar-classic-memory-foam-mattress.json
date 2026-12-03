@@ -1,0 +1,87 @@
+[
+ {
+  "slug": "nectar-classic-memory-foam-mattress",
+  "name": "Nectar Classic Memory Foam Mattress",
+  "brand": "Nectar",
+  "brand_slug": "nectar",
+  "brand_logo_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5ff4cb971355560ccf041d3e_nectar-400x400.jpg",
+  "image_url": "https://images.mattressunboxed.co.uk/mattresses/nectar/a29a10a06ae35e415a8f.webp",
+  "image_alt": null,
+  "from_price": 199,
+  "from_size": "UK Single",
+  "from_retailer": "Nectar",
+  "from_url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly9uZWN0YXJ1ay5hb3I2Lm5ldC9jLzI1OTc4MjIvMTk2OTg1Ni8xMDA0Mj9wcm9kc2t1PTUwNTYzMTYwMDk1NTMmdT1odHRwcyUzQSUyRiUyRm5lY3RhcnNsZWVwLWx0ZC5teXNob3BpZnkuY29tJTJGcHJvZHVjdHMlMkZjbGFzc2ljLW1lbW9yeS1mb2FtLW1hdHRyZXNzJTNGdmFyaWFudCUzRDU3MzQzNzc0NTIzNzc2JmludHNyYz1DQVRGXzE2MDYy",
+  "type": "Memory Foam",
+  "firmness": "Medium Firm",
+  "depth_cm": 25,
+  "construction": [
+   "Foam",
+   "Memory Foam"
+  ],
+  "layers": [
+   "Soft cooling cover",
+   "Dynamic support layer",
+   "Pressure-relieving memory foam",
+   "7-zone supportive base",
+   "Positioning base"
+  ],
+  "springs": null,
+  "zoned": true,
+  "cooling": true,
+  "certifications": [
+   "CertiPUR",
+   "MTick menopause-friendly",
+   "NBF-approved manufacturer"
+  ],
+  "trial": "365 nights",
+  "guarantee": "10 years",
+  "sizes": [
+   {
+    "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly9uZWN0YXJ1ay5hb3I2Lm5ldC9jLzI1OTc4MjIvMTk2OTg1Ni8xMDA0Mj9wcm9kc2t1PTUwNTYzMTYwMDk1NTMmdT1odHRwcyUzQSUyRiUyRm5lY3RhcnNsZWVwLWx0ZC5teXNob3BpZnkuY29tJTJGcHJvZHVjdHMlMkZjbGFzc2ljLW1lbW9yeS1mb2FtLW1hdHRyZXNzJTNGdmFyaWFudCUzRDU3MzQzNzc0NTIzNzc2JmludHNyYz1DQVRGXzE2MDYy",
+    "was": null,
+    "size": "UK Single",
+    "sort": 3,
+    "price": 199,
+    "retailer": "Nectar",
+    "size_slug": "uk-single"
+   },
+   {
+    "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly9uZWN0YXJ1ay5hb3I2Lm5ldC9jLzI1OTc4MjIvMTk2OTg1Ni8xMDA0Mj9wcm9kc2t1PTUwNTYzMTYwMDk1NjAmdT1odHRwcyUzQSUyRiUyRm5lY3RhcnNsZWVwLWx0ZC5teXNob3BpZnkuY29tJTJGcHJvZHVjdHMlMkZjbGFzc2ljLW1lbW9yeS1mb2FtLW1hdHRyZXNzJTNGdmFyaWFudCUzRDU3MzQzNzc0NTU2NTQ0JmludHNyYz1DQVRGXzE2MDYy",
+    "was": null,
+    "size": "UK Small Double",
+    "sort": 5,
+    "price": 449,
+    "retailer": "Nectar",
+    "size_slug": "uk-small-double"
+   },
+   {
+    "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly9uZWN0YXJ1ay5hb3I2Lm5ldC9jLzI1OTc4MjIvMTk2OTg1Ni8xMDA0Mj9wcm9kc2t1PTUwNTYzMTYwMDk1NzcmdT1odHRwcyUzQSUyRiUyRm5lY3RhcnNsZWVwLWx0ZC5teXNob3BpZnkuY29tJTJGcHJvZHVjdHMlMkZjbGFzc2ljLW1lbW9yeS1mb2FtLW1hdHRyZXNzJTNGdmFyaWFudCUzRDU3MzQzNzc0NTg5MzEyJmludHNyYz1DQVRGXzE2MDYy",
+    "was": null,
+    "size": "UK Double",
+    "sort": 7,
+    "price": 449,
+    "retailer": "Nectar",
+    "size_slug": "uk-double"
+   },
+   {
+    "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly9uZWN0YXJ1ay5hb3I2Lm5ldC9jLzI1OTc4MjIvMTk2OTg1Ni8xMDA0Mj9wcm9kc2t1PTUwNTYzMTYwMDk1ODQmdT1odHRwcyUzQSUyRiUyRm5lY3RhcnNsZWVwLWx0ZC5teXNob3BpZnkuY29tJTJGcHJvZHVjdHMlMkZjbGFzc2ljLW1lbW9yeS1mb2FtLW1hdHRyZXNzJTNGdmFyaWFudCUzRDU3MzQzNzc0NjIyMDgwJmludHNyYz1DQVRGXzE2MDYy",
+    "was": null,
+    "size": "UK King",
+    "sort": 9,
+    "price": 549,
+    "retailer": "Nectar",
+    "size_slug": "uk-king"
+   },
+   {
+    "url": "https://go.mattressunboxed.co.uk/r/aHR0cHM6Ly9uZWN0YXJ1ay5hb3I2Lm5ldC9jLzI1OTc4MjIvMTk2OTg1Ni8xMDA0Mj9wcm9kc2t1PTUwNTYzMTYwMDk1OTEmdT1odHRwcyUzQSUyRiUyRm5lY3RhcnNsZWVwLWx0ZC5teXNob3BpZnkuY29tJTJGcHJvZHVjdHMlMkZjbGFzc2ljLW1lbW9yeS1mb2FtLW1hdHRyZXNzJTNGdmFyaWFudCUzRDU3MzQzNzc0NjU0ODQ4JmludHNyYz1DQVRGXzE2MDYy",
+    "was": null,
+    "size": "UK Super King",
+    "sort": 11,
+    "price": 649,
+    "retailer": "Nectar",
+    "size_slug": "uk-super-king"
+   }
+  ],
+  "from_was": null
+ }
+]

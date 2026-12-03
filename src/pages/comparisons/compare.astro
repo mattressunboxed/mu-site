@@ -1,0 +1,370 @@
+---
+// /comparisons/compare: up to three mattresses side by side (the October 2026 redesign of the live tool).
+// Everything is in the HTML for the mattresses in the address (?m=a,b,c), topped up from the defaults;
+// "Change mattress" opens a picker and loads the page with the new choice. Two columns on phones.
+// Info buttons open a panel: a tooltip on larger screens, a bottom drawer on phones.
+import ContentLayout from '../../components/content/ContentLayout.astro';
+import Icon from '../../components/Icon.astro';
+import { getCompareModels, parseSlugs, type CompareModel } from '../../lib/data/compare';
+import { unavailable, SupabaseError } from '../../lib/listing-page';
+import { asset } from '../../lib/assets';
+import { SITE } from '../../config/site';
+
+const wanted = parseSlugs(Astro.url.searchParams.get('m'));
+let models: CompareModel[];
+try { models = await getCompareModels(wanted); } catch (e) { if (e instanceof SupabaseError) return unavailable(); throw e; }
+const cols: (CompareModel | null)[] = [0, 1, 2].map((i) => models[i] ?? null);
+
+const num = (v: unknown) => (v == null || v === '' ? null : Number(v));
+const money = (v: number) => '£' + v.toLocaleString('en-GB', { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 });
+const sizeLabel = (s: string | null) => (s && s.startsWith('UK ') ? s.slice(3) : s ?? '');
+const wasOf = (was: unknown, price: unknown) => { const w = num(was), p = num(price); return w != null && p != null && Math.round(w) > Math.round(p) ? w : null; };
+const hero = cols.map((m) => {
+  if (!m) return null;
+  const price = num(m.from_price);
+  const was = price != null ? wasOf(m.from_was, price) : null;
+  return { m, price, was, size: sizeLabel(m.from_size), url: m.from_url?.startsWith('http') ? m.from_url : null };
+});
+const anyWas = hero.some((h, i) => h?.was != null && i < 3);
+
+type Row = { key: string; label: string; info?: string; values: (string | string[] | null)[] };
+const v = (f: (m: CompareModel) => string | string[] | null | undefined) => cols.map((m) => (m ? f(m) ?? null : null));
+const groups: { title: string; rows: Row[] }[] = [
+  { title: 'At a glance', rows: [
+    { key: 'type', label: 'Type', info: 'type', values: v((m) => m.type) },
+    { key: 'firmness', label: 'Firmness', info: 'firmness', values: v((m) => m.firmness) },
+    { key: 'depth', label: 'Depth', values: v((m) => (m.depth_cm != null ? `${m.depth_cm}cm` : null)) },
+  ] },
+  { title: 'Build', rows: [
+    { key: 'construction', label: 'Construction', values: v((m) => (m.construction?.length ? m.construction.join(', ') : null)) },
+    { key: 'layers', label: 'Layers', values: v((m) => (m.layers?.length ? m.layers : null)) },
+    { key: 'springs', label: 'Spring count', info: 'springs', values: v((m) => (num(m.springs) != null ? num(m.springs)!.toLocaleString('en-GB') : null)) },
+    { key: 'zoned', label: 'Zoned support', info: 'zoned', values: v((m) => (m.zoned ? 'Yes' : null)) },
+    { key: 'cooling', label: 'Cooling features', values: v((m) => (m.cooling ? 'Yes' : null)) },
+    { key: 'certifications', label: 'Certifications', info: 'certs', values: v((m) => (m.certifications?.length ? m.certifications : null)) },
+  ] },
+  { title: 'Peace of mind', rows: [
+    { key: 'trial', label: 'Trial', values: v((m) => m.trial) },
+    { key: 'guarantee', label: 'Guarantee', values: v((m) => m.guarantee) },
+  ] },
+];
+
+// Prices by size: every size any column sells, in size order. A row only column 3 sells is hidden on phones.
+const sizeMap = new Map<string, { name: string; sort: number }>();
+cols.forEach((m) => (m?.sizes ?? []).forEach((o) => { if (!sizeMap.has(o.size_slug)) sizeMap.set(o.size_slug, { name: o.size, sort: o.sort }); }));
+const sizeRows = [...sizeMap.entries()].sort((a, b) => a[1].sort - b[1].sort).map(([slug, s]) => {
+  const cells = cols.map((m) => {
+    const o = m?.sizes?.find((x) => x.size_slug === slug) ?? null;
+    return o ? { o, was: wasOf(o.was, o.price) } : null;
+  });
+  return { slug, name: sizeLabel(s.name), cells, onlyThird: !cells[0] && !cells[1] && Boolean(cells[2]), sale: cells.some((c) => c?.was != null) };
+});
+
+const INFO: Record<string, { title: string; intro?: string; items: [string, string][] }> = {
+  type: { title: 'Mattress types', items: [['Memory foam', 'Moulds to your shape and absorbs movement.'], ['Pocket spring', 'Springs in their own fabric pockets that move independently.'], ['Hybrid', 'Pocket springs with a foam top.'], ['Foam', 'Layers of foam with no springs. Light and often budget friendly.']] },
+  firmness: { title: 'Firmness levels', intro: 'Each brand rates its own mattresses, so the same level can feel a little different between brands.', items: [['Soft', 'Sink-in comfort.'], ['Medium soft', 'Cushioned, with some support.'], ['Medium', 'A balance of give and support.'], ['Medium firm', 'Supportive, with a little give.'], ['Firm', 'Flat, even support.']] },
+  springs: { title: 'Spring count', intro: 'The number of individual springs inside the mattress. More springs usually means the support follows your shape more closely, though spring quality matters as much as the number.', items: [['No springs', 'An all-foam mattress.'], ['Not listed', "The brand doesn't publish a figure."]] },
+  zoned: { title: 'Zoned support', intro: 'The mattress gives different support in different areas. It is usually softer under your shoulders and firmer under your hips, which helps keep your spine straight, especially if you sleep on your side.', items: [] },
+  certs: { title: 'Certifications', items: [['CertiPUR', 'The foams are tested for harmful substances and emissions.'], ['BS 7177', 'The UK fire safety standard for mattresses used at home.'], ['Space Foundation', 'Recognises technology that started in space research.']] },
+};
+
+const description = 'Compare a range of features from top mattress brands side by side and find the perfect mattress for you. Special offers and more at Mattress Unboxed.';
+const O = SITE.origin;
+const schema = [
+  { '@type': 'WebPage', '@id': `${O}/comparisons/compare#webpage`, url: `${O}/comparisons/compare`, name: 'Compare mattresses', description, inLanguage: 'en-GB', isPartOf: { '@id': `${O}/#website` }, publisher: { '@id': `${O}/#organization` }, breadcrumb: { '@id': `${O}/comparisons/compare#breadcrumb` } },
+  { '@type': 'BreadcrumbList', '@id': `${O}/comparisons/compare#breadcrumb`, itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: `${O}/` }, { '@type': 'ListItem', position: 2, name: 'Comparisons', item: `${O}/comparisons` }, { '@type': 'ListItem', position: 3, name: 'Compare mattresses' }] },
+];
+const colClass = (i: number) => ['col', i === 2 && 'col--3'];
+const slugs = cols.map((m) => m?.slug ?? '');
+---
+<ContentLayout
+  title="Mattress Comparison Site UK | Buy Online | Mattress Unboxed"
+  description={description}
+  schema={schema}
+  crumbs={[{ name: 'Home', href: '/' }, { name: 'Comparisons', href: '/comparisons' }, { name: 'Compare mattresses' }]}
+>
+  <header class="cpage__head">
+    <h1>Compare mattresses</h1>
+    <p class="lead">Pick three mattresses and see how their details compare side by side.</p>
+  </header>
+
+  <div class="cmp" data-compare data-slugs={slugs.join(',')}>
+    <div class="grid heads" data-compare-start>
+      {hero.map((h, i) => (
+        <div class:list={colClass(i)}>
+          <button type="button" class="btn btn--light btn--sm change" data-pick={i}>{h ? 'Change mattress' : 'Choose a mattress'}</button>
+          {h && (
+            <>
+              <div class="img">
+                {h.m.image_url && <img src={asset(h.m.image_url)} alt={h.m.image_alt || h.m.name} width="300" height="225" fetchpriority={i === 0 ? 'high' : undefined} />}
+                {h.was != null && <span class="sale-pill p-xs semibold">On sale</span>}
+              </div>
+              <p class="p-sm grey brand">{h.m.brand}</p>
+              <a class="name" href={`/mattress/${h.m.slug}`}>{h.m.name}</a>
+              {h.price != null ? (
+                <div class="price">
+                  {anyWas && <span class:list={['was', h.was == null && 'hold']}>{h.was != null ? money(h.was) : ' '}</span>}
+                  <span class:list={['now', h.was != null && 'sale']}>{money(h.price)}</span>
+                  {h.was != null && <span class="save p-sm semibold">Save {money(h.was - h.price)}</span>}
+                  <p class="p-sm"><span class="semibold">Size:</span> {h.size}{h.m.from_retailer && <>. Available at {h.url ? <a href={h.url} target="_blank" rel="sponsored noopener">{h.m.from_retailer}</a> : h.m.from_retailer}</>}</p>
+                </div>
+              ) : <p class="p-sm">Check prices</p>}
+              {h.url && <a class="btn btn--primary deal" href={h.url} target="_blank" rel="sponsored noopener">Get deal</a>}
+            </>
+          )}
+        </div>
+      ))}
+    </div>
+
+    <div class="mini" data-compare-mini hidden>
+      <div class="container mini__inner">
+        {hero.map((h, i) => h && (
+          <div class:list={['mini__card', i === 2 && 'col--3']}>
+            <span class="p-sm semibold mini__name">{h.m.name}</span>
+            {h.price != null && <span class="p-sm">From <span class:list={[h.was != null && 'sale']}>{money(h.price)}</span></span>}
+          </div>
+        ))}
+      </div>
+    </div>
+
+    {sizeRows.length > 0 && (
+      <section class="block" aria-labelledby="cmp-prices">
+        <h2 id="cmp-prices">Prices by size</h2>
+        <p class="p-sm grey">Each price is the lowest we've found for that size across the retailers we compare.*</p>
+        <div class="rows">
+          {sizeRows.map((r) => (
+            <div class:list={['row', r.onlyThird && 'row--third']}>
+              <p class="label semibold">{r.name}</p>
+              <div class="grid">
+                {r.cells.map((c, i) => (
+                  <div class:list={colClass(i)}>
+                    {c ? (
+                      <a class="offer" href={c.o.url} target="_blank" rel="sponsored noopener">
+                        {r.sale && <span class:list={['was', 'p-sm', c.was == null && 'hold']}>{c.was != null ? money(c.was) : ' '}</span>}
+                        <span class:list={['semibold', c.was != null && 'sale']}>{money(c.o.price)}</span>
+                        {r.sale && <span class:list={['save', 'p-xs', 'semibold', c.was == null && 'hold']}>{c.was != null ? `Save ${money(c.was - c.o.price)}` : ' '}</span>}
+                        <span class="p-sm grey">{c.o.retailer}</span>
+                      </a>
+                    ) : cols[i] ? <span class="p-sm grey">Not available</span> : null}
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {groups.map((g) => (
+      <section class="block" aria-label={g.title}>
+        <h2>{g.title}</h2>
+        <div class="rows">
+          {g.rows.map((r) => (
+            <div class="row" data-row={r.key}>
+              <p class="label semibold">
+                {r.label}
+                {r.info && (
+                  <span class="info-wrap">
+                    <button type="button" class="info" aria-expanded="false" aria-controls={`info-${r.info}`} data-info={r.info}><Icon name="info" /><span class="visually-hidden">About {r.label.toLowerCase()}</span></button>
+                    <span class="tip" id={`info-${r.info}`} role="dialog" aria-label={INFO[r.info].title} hidden>
+                      <span class="tip__head"><span class="semibold">{INFO[r.info].title}</span><button type="button" class="tip__close" data-info-close aria-label="Close">×</button></span>
+                      {INFO[r.info].intro && <span class="p-sm tip__p">{INFO[r.info].intro}</span>}
+                      {INFO[r.info].items.map(([t, d]) => <span class="tip__item p-sm"><span class="semibold">{t}</span><span>{d}</span></span>)}
+                    </span>
+                  </span>
+                )}
+              </p>
+              <div class="grid">
+                {r.values.map((val, i) => (
+                  <div class:list={colClass(i)}>
+                    {!cols[i] ? null : val == null ? <span class="grey">Not listed</span>
+                      : r.key === 'layers' && Array.isArray(val) ? (
+                        <div class="layers">
+                          <span>{val.length} {val.length === 1 ? 'layer' : 'layers'}</span>
+                          <ul class="layers__list p-sm">{val.map((l) => <li>{l}</li>)}</ul>
+                        </div>
+                      )
+                      : Array.isArray(val) ? val.map((x, k) => <>{k > 0 && <br />}{x}</>) : val}
+                  </div>
+                ))}
+              </div>
+              {r.key === 'layers' && <button type="button" class="layers__toggle p-sm" aria-expanded="false" data-layers>See every layer</button>}
+            </div>
+          ))}
+        </div>
+      </section>
+    ))}
+
+    <section class="block" aria-labelledby="cmp-ready" data-compare-end>
+      <h2 id="cmp-ready">Ready to choose?</h2>
+      <div class="grid">
+        {hero.map((h, i) => (
+          <div class:list={colClass(i)}>
+            {h && (
+              <div class="ready">
+                <p class="p-sm grey brand">{h.m.brand}</p>
+                <p class="semibold">{h.m.name}</p>
+                {h.price != null && (
+                  <>
+                    <span class:list={['now', h.was != null && 'sale']}>{money(h.price)}</span>
+                    {h.was != null && <span class="p-sm"><s class="grey">{money(h.was)}</s> <span class="save semibold">Save {money(h.was - h.price)}</span></span>}
+                    <p class="p-sm"><span class="semibold">Size:</span> {h.size}{h.m.from_retailer && `. Available at ${h.m.from_retailer}`}</p>
+                  </>
+                )}
+                {h.url && <a class="btn btn--primary deal" href={h.url} target="_blank" rel="sponsored noopener">Get deal</a>}
+                <a class="details p-sm" href={`/mattress/${h.m.slug}`}>Full details</a>
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+      <p class="p-xs grey">*Prices can change daily, so check the final price on the retailer's site before you buy.</p>
+    </section>
+  </div>
+
+  <dialog class="picker" data-picker aria-labelledby="picker-title">
+    <div class="picker__head">
+      <p id="picker-title" class="semibold">Choose a mattress</p>
+      <button type="button" class="tip__close" data-picker-close aria-label="Close">×</button>
+    </div>
+    <label class="visually-hidden" for="picker-search">Search mattresses</label>
+    <input id="picker-search" class="picker__search" type="search" placeholder="Search by brand or name" autocomplete="off" data-picker-search />
+    <ul class="picker__list" data-picker-list></ul>
+    <p class="p-sm grey" data-picker-empty hidden>No matches. Try a brand name.</p>
+  </dialog>
+</ContentLayout>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-compare]');
+  if (root) {
+    const slugs = (root.dataset.slugs ?? '').split(',');
+    const money = (v: number) => '£' + v.toLocaleString('en-GB', { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 });
+    const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').trim();
+    const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+
+    // Picker: the list loads the first time it opens; choosing loads the page with the new mattress in that column.
+    const dlg = document.querySelector<HTMLDialogElement>('[data-picker]')!;
+    const search = dlg.querySelector<HTMLInputElement>('[data-picker-search]')!;
+    const list = dlg.querySelector<HTMLUListElement>('[data-picker-list]')!;
+    const empty = dlg.querySelector<HTMLElement>('[data-picker-empty]')!;
+    let models: [string, string, string, string, number | null][] | null = null;
+    let col = 0, hits: typeof models = [], shown = 0;
+    const more = () => {
+      list.insertAdjacentHTML('beforeend', hits!.slice(shown, shown + 60).map(([s, n, b, img, p]) =>
+        `<li><a href="?m=${slugs.map((x, i) => (i === col ? s : x)).filter(Boolean).join(',')}" class="pick">${img ? `<img src="${esc(img)}" alt="" width="56" height="42" loading="lazy">` : '<span></span>'}<span><span class="p-xs grey">${esc(b)}</span><span class="pick__name">${esc(n)}</span><span class="p-sm">${p != null ? `From ${money(p)}` : 'Check prices'}</span></span></a></li>`).join(''));
+      shown += 60;
+    };
+    const filter = () => {
+      if (!models) return;
+      const toks = norm(search.value).split(' ').filter(Boolean);
+      const taken = slugs.filter((s, i) => s && i !== col);
+      hits = models.filter((m) => !taken.includes(m[0]) && toks.every((t) => norm(`${m[2]} ${m[1]}`).includes(t)));
+      list.innerHTML = ''; shown = 0; empty.hidden = hits.length > 0; more();
+    };
+    list.addEventListener('scroll', () => { if (list.scrollHeight - list.scrollTop - list.clientHeight < 300) more(); });
+    search.addEventListener('input', filter);
+    search.addEventListener('keydown', (e) => { if (e.key === 'Enter') { const a = list.querySelector('a'); if (a) { e.preventDefault(); location.href = a.href; } } });
+    root.querySelectorAll<HTMLButtonElement>('[data-pick]').forEach((b) => b.addEventListener('click', async () => {
+      col = Number(b.dataset.pick); search.value = ''; list.innerHTML = '<li class="p-sm grey">Loading mattresses…</li>'; empty.hidden = true;
+      dlg.showModal(); search.focus();
+      if (!models) {
+        try { models = (await (await fetch('/api/compare-list')).json()).models; } catch { list.innerHTML = '<li class="p-sm grey">The list is not available right now. Please try again.</li>'; return; }
+      }
+      filter();
+    }));
+    dlg.querySelector('[data-picker-close]')!.addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+
+    // Info panels: tooltip on larger screens, bottom drawer on phones (CSS decides which).
+    let open: HTMLButtonElement | null = null;
+    const close = () => { if (!open) return; open.setAttribute('aria-expanded', 'false'); document.getElementById(open.getAttribute('aria-controls')!)!.hidden = true; document.documentElement.classList.remove('has-drawer'); open = null; };
+    root.addEventListener('click', (e) => {
+      const t = e.target as HTMLElement;
+      const b = t.closest<HTMLButtonElement>('[data-info]');
+      if (b) { const same = open === b; close(); if (!same) { open = b; b.setAttribute('aria-expanded', 'true'); document.getElementById(b.getAttribute('aria-controls')!)!.hidden = false; if (matchMedia('(max-width: 767px)').matches) document.documentElement.classList.add('has-drawer'); } return; }
+      if (t.closest('[data-info-close]') || (open && !t.closest('.tip'))) close();
+      const l = t.closest<HTMLButtonElement>('[data-layers]');
+      if (l) { const row = l.closest('.row')!; const on = row.toggleAttribute('data-open'); l.textContent = on ? 'Hide layers' : 'See every layer'; l.setAttribute('aria-expanded', String(on)); }
+    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+
+    // Mini bar: shows once the mattress cards have scrolled away, until "Ready to choose?".
+    const mini = root.querySelector<HTMLElement>('[data-compare-mini]')!;
+    const start = root.querySelector('[data-compare-start]')!, end = root.querySelector('[data-compare-end]')!;
+    let past = false, atEnd = false;
+    const upd = () => { mini.hidden = !(past && !atEnd); };
+    new IntersectionObserver(([e]) => { past = !e.isIntersecting && e.boundingClientRect.top < 0; upd(); }).observe(start);
+    new IntersectionObserver(([e]) => { atEnd = e.isIntersecting || e.boundingClientRect.top < 0; upd(); }).observe(end);
+  }
+</script>
+
+<style>
+  .cmp { display: flex; flex-direction: column; gap: 2.5rem; }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  .col { min-width: 0; overflow-wrap: anywhere; }
+  .grey { color: var(--color-slate-grey); }
+  .sale { color: var(--color-sale-red); }
+  .hold { visibility: hidden; }
+  .heads .col { display: flex; flex-direction: column; gap: 0.5rem; }
+  .change { align-self: flex-start; }
+  .img { position: relative; aspect-ratio: 4 / 3; border-radius: var(--radius-card); background: var(--color-white); overflow: hidden; }
+  .img img { width: 100%; height: 100%; object-fit: contain; }
+  .sale-pill { position: absolute; left: 0.5rem; top: 0.5rem; padding: 0.125rem 0.5rem; border-radius: var(--radius-pill); background: var(--color-sale-red); color: var(--color-white); }
+  .brand { margin: 0.25rem 0 0; }
+  .name { color: var(--color-black); text-decoration: none; font-size: var(--p-lg-size); font-weight: var(--weight-medium); line-height: var(--lh-subheading); }
+  .name:hover { text-decoration: underline; }
+  .price { display: flex; flex-direction: column; gap: 0.125rem; }
+  .price p { margin: 0.25rem 0 0; }
+  .price a { text-decoration: underline; }
+  .was { color: var(--color-slate-grey); text-decoration: line-through; }
+  .now { font-size: var(--h2-size); font-weight: var(--weight-semibold); line-height: var(--lh-heading); }
+  .save { color: var(--color-sale-red); }
+  .deal { width: 100%; margin-top: auto; }
+  .block { display: flex; flex-direction: column; gap: 0.75rem; }
+  .block h2, .block > p { margin: 0; }
+  .rows { display: flex; flex-direction: column; }
+  .row { display: flex; flex-direction: column; gap: 0.5rem; padding-block: 1rem; border-bottom: 1px solid var(--color-extra-light-grey); }
+  .label { position: relative; display: flex; align-items: center; gap: 0.375rem; margin: 0; }
+  .offer { display: flex; flex-direction: column; gap: 0.125rem; color: var(--color-black); text-decoration: none; }
+  .offer:hover .semibold { text-decoration: underline; }
+  .layers { display: flex; flex-direction: column; gap: 0.375rem; }
+  .layers__list { margin: 0; padding-left: 1.125rem; display: flex; flex-direction: column; gap: 0.25rem; }
+  .layers__toggle { display: none; align-self: flex-start; padding: 0; border: 0; background: none; font: inherit; text-decoration: underline; cursor: pointer; }
+  .ready { display: flex; flex-direction: column; align-items: flex-start; gap: 0.375rem; height: 100%; }
+  .ready p { margin: 0; }
+  .details { text-decoration: underline; align-self: center; }
+  .info-wrap { position: static; display: inline-flex; }
+  .info { display: inline-grid; place-items: center; width: 1.5rem; height: 1.5rem; padding: 0; border: 0; background: none; color: var(--color-slate-grey); cursor: pointer; }
+  .info:hover, .info[aria-expanded='true'] { color: var(--color-black); }
+  .tip { position: absolute; left: 0; top: calc(100% + 0.5rem); z-index: 5; display: flex; flex-direction: column; gap: 0.5rem; width: min(24rem, 90vw); padding: 1rem; border: 1px solid var(--color-extra-light-grey); border-radius: var(--radius-card); background: var(--color-white); box-shadow: 0 8px 24px rgb(8 8 9 / 0.12); font-weight: var(--weight-regular); }
+  .tip[hidden] { display: none; }
+  .tip__head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+  .tip__close { width: 2rem; height: 2rem; padding: 0; border: 0; background: none; font-size: 1.5rem; line-height: 1; cursor: pointer; color: var(--color-black); }
+  .tip__item { display: flex; flex-direction: column; padding-top: 0.5rem; border-top: 1px solid var(--color-extra-light-grey); }
+  .mini { position: fixed; left: 0; right: 0; top: 0; z-index: 20; background: var(--color-white); border-bottom: 1px solid var(--color-extra-light-grey); box-shadow: 0 4px 12px rgb(8 8 9 / 0.06); }
+  .mini[hidden] { display: none; }
+  .mini__inner { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; padding-block: 0.75rem; }
+  .mini__card { display: flex; flex-direction: column; min-width: 0; }
+  .mini__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .picker { position: fixed; inset: 0; margin: auto; width: min(40rem, calc(100vw - 2rem)); max-height: min(44rem, calc(100vh - 2rem)); padding: 1rem; border: 0; border-radius: var(--radius-card); flex-direction: column; gap: 0.75rem; }
+  .picker[open] { display: flex; }
+  .picker::backdrop { background: rgb(8 8 9 / 0.45); }
+  .picker__head { display: flex; justify-content: space-between; align-items: center; }
+  .picker__head p { margin: 0; }
+  .picker__search { width: 100%; padding: 0.75rem 1rem; font: inherit; border: 1px solid var(--color-light-grey); border-radius: var(--radius-button); }
+  .picker__list { flex: 1; min-height: 12rem; overflow-y: auto; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+  .picker__list :global(.pick) { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); align-items: center; gap: 0.75rem; padding: 0.5rem; border-radius: var(--radius-button); color: var(--color-black); text-decoration: none; }
+  .picker__list :global(.pick:hover), .picker__list :global(.pick:focus) { background: var(--color-off-white); }
+  .picker__list :global(.pick img) { width: 3.5rem; height: 2.625rem; object-fit: contain; }
+  .picker__list :global(.pick > span:last-child) { display: flex; flex-direction: column; }
+  .picker__list :global(.pick__name) { font-weight: var(--weight-medium); }
+  @media (max-width: 767px) {
+    .grid, .mini__inner { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+    .col--3, .heads .col--3, .row--third { display: none; }
+    .row[data-row='layers']:not([data-open]) .layers__list { display: none; }
+    .layers__toggle { display: inline-block; }
+    .now { font-size: var(--p-lg-size); }
+    .tip { position: fixed; left: 0; right: 0; bottom: 0; top: auto !important; width: auto; max-height: 75vh; overflow-y: auto; border-radius: var(--radius-card) var(--radius-card) 0 0; padding: 1.5rem max(16px, env(safe-area-inset-right)) max(1.5rem, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); z-index: 30; }
+    :global(html.has-drawer)::after { content: ''; position: fixed; inset: 0; z-index: 25; background: rgb(8 8 9 / 0.45); }
+  }
+</style>

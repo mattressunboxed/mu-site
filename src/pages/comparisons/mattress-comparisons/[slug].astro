@@ -1,0 +1,291 @@
+---
+// Comparison article, as the live template: hero with both mattresses and the winner, the verdict at a
+// glance, a quick comparison table and feel profile, what's inside each, firmness, trials and guarantees,
+// certifications, prices and sizes for both, the full verdict with the decision helper, FAQs with the quick
+// decision helper, then the author and editor. Prices are in the HTML (live loaded them with a script).
+import ContentLayout from '../../../components/content/ContentLayout.astro';
+import Accordion from '../../../components/product/Accordion.astro';
+import Pair from '../../../components/content/PairTable.astro';
+import PriceSwitcher from '../../../components/product/PriceSwitcher.astro';
+import CompareFirmness from '../../../components/widgets/CompareFirmness.astro';
+import CompareFeel from '../../../components/widgets/CompareFeel.astro';
+import CompareQuiz from '../../../components/widgets/CompareQuiz.astro';
+import { getComparison } from '../../../lib/data/comparisons';
+import { getModel, type Model } from '../../../lib/data/model';
+import { unavailable, notFound, SupabaseError } from '../../../lib/listing-page';
+import { asset, assetsInHtml } from '../../../lib/assets';
+import { cleanHtml, plainText, richOrText, ukDate } from '../../../lib/format';
+import { SITE } from '../../../config/site';
+
+const slug = Astro.params.slug ?? '';
+let c, m1: Model | null = null, m2: Model | null = null;
+try {
+  c = await getComparison(slug);
+  if (c) [m1, m2] = await Promise.all([getModel(c.model_1_slug), getModel(c.model_2_slug)]);
+} catch (e) { if (e instanceof SupabaseError) return unavailable(); throw e; }
+if (!c || !m1 || !m2) return notFound();
+
+const M = [m1, m2] as const;
+const short = (m: Model) => m.short_name || m.name.replace(/\s+mattress$/i, '');
+const [s1, s2] = [short(m1), short(m2)];
+const w = c.winner_overall; // 1, 2 or null (it depends)
+const rich = (h: string | null | undefined) => assetsInHtml(richOrText(h));
+const choose = [c.choose_1, c.choose_2].map((h) => assetsInHtml(cleanHtml(h)));
+// "Reasons to choose" at a glance: just the reason headings (h4), as a ticked list.
+const reasons = choose.map((h) => [...h.matchAll(/<h4[^>]*>([\s\S]*?)<\/h4>/g)].map((x) => plainText(x[1])));
+const sizeName = (m: Model) => m.price_sizes.find((p) => p.best)?.size_name ?? m.best_price_size_short_name ?? '';
+const retailerCount = (m: Model) => new Set(m.price_sizes.flatMap((p) => p.prices.map((r) => r.retailer_slug))).size;
+const bestLine = (m: Model) => (m.from_price_text ? `Best price ${m.from_price_text}${sizeName(m) ? `, ${sizeName(m)}` : ''}${m.best_retailer_name ? `, at ${m.best_retailer_name}` : ''}` : '');
+const pill = (k: 1 | 2) => (w === k ? 'Winner' : w ? 'Runner up' : null);
+const table = (rows: [string, string, string][]) => rows.filter(([, a, b]) => a || b);
+const quick = table([
+  ['Firmness', m1.firmness?.name ?? m1.firmness_text ?? '', m2.firmness?.name ?? m2.firmness_text ?? ''],
+  ['Layers', m1.layers_count ? String(m1.layers_count) : '', m2.layers_count ? String(m2.layers_count) : ''],
+  ['Price Range', m1.price_range_text ?? '', m2.price_range_text ?? ''],
+]);
+const terms = table([
+  ['Trial (nights)', m1.trial_nights ? String(m1.trial_nights) : '', m2.trial_nights ? String(m2.trial_nights) : ''],
+  ['Guarantee (years)', m1.guarantee_years ? String(m1.guarantee_years) : '', m2.guarantee_years ? String(m2.guarantee_years) : ''],
+]);
+const eco = table([['Certifications', m1.certifications_display ?? '', m2.certifications_display ?? '']]);
+const people = [{ role: 'Author', p: c.author }, { role: 'Editor', p: c.editor }].filter((x) => x.p);
+const image = asset(m1.image_url) ?? undefined;
+
+const O = SITE.origin;
+const url = `${O}/comparisons/mattress-comparisons/${c.slug}`;
+const person = (p: typeof c.author) => (p ? { '@type': 'Person', '@id': `${O}/authors/${p.slug}#person`, name: p.name, url: `${O}/authors/${p.slug}` } : undefined);
+const schema = [
+  {
+    '@type': 'Article', '@id': '#article', headline: c.title, description: c.subheading ?? undefined, image,
+    datePublished: c.webflow_created_at ?? undefined, dateModified: c.content_updated_at ?? undefined, inLanguage: 'en-GB',
+    author: person(c.author), editor: person(c.editor), publisher: { '@id': `${O}/#organization` },
+    about: M.map((m) => ({ '@id': `${O}/mattress/${m.slug}#product`, name: m.name })),
+    isPartOf: { '@id': '#webpage' }, mainEntityOfPage: { '@id': '#webpage' },
+  },
+  { '@type': 'WebPage', '@id': '#webpage', url, inLanguage: 'en-GB', isPartOf: { '@id': `${O}/#website` }, breadcrumb: { '@id': '#breadcrumb' } },
+  {
+    '@type': 'BreadcrumbList', '@id': '#breadcrumb',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${O}/` },
+      { '@type': 'ListItem', position: 2, name: 'Comparisons', item: `${O}/comparisons` },
+      { '@type': 'ListItem', position: 3, name: 'Comparison articles', item: `${O}/comparisons/mattress-comparisons` },
+      { '@type': 'ListItem', position: 4, name: c.title },
+    ],
+  },
+];
+---
+<ContentLayout
+  title={c.title}
+  description={c.subheading ?? undefined}
+  image={image}
+  schema={schema}
+  crumbs={[{ name: 'Home', href: '/' }, { name: 'Comparisons', href: '/comparisons' }, { name: 'Comparison articles', href: '/comparisons/mattress-comparisons' }, { name: c.title }]}
+>
+  <header class="hero">
+    <p class="p-sm grey">
+      {c.content_updated_at && <>Page updated on <time datetime={c.content_updated_at}>{ukDate(c.content_updated_at)}</time></>}
+      {c.author && <> | By <a href="#author">{c.author.name}</a></>}
+    </p>
+    <h1>{c.title}</h1>
+    {c.subheading && <p class="lead">{c.subheading}</p>}
+    <ul class="ticks p-sm"><li>Independently compared</li><li>Prices checked daily</li></ul>
+  </header>
+
+  <div class="duo">
+    {M.map((m, i) => (
+      <div class:list={['card', w === i + 1 && 'card--win']}>
+        {w === i + 1 && <span class="badge p-sm semibold">Winner</span>}
+        <div class="card__img">{m.image_url && <img src={asset(m.image_url)} alt={m.image_alt || m.name} width="400" height="300" fetchpriority={i === 0 ? 'high' : undefined} />}</div>
+        <div class="card__body">
+          <div>
+            <p class="semibold"><a href={`/mattress/${m.slug}`}>{short(m)}</a></p>
+            {m.from_price_text && <p class="p-sm">From <span class="semibold">{m.from_price_text}</span>{sizeName(m) && ` (${sizeName(m)})`}</p>}
+          </div>
+          {m.buy_url && m.best_retailer_name && <a class="btn btn--primary btn--sm" href={m.buy_url} target="_blank" rel="sponsored noopener">Buy at {m.best_retailer_name}</a>}
+        </div>
+      </div>
+    ))}
+  </div>
+
+  {c.intro && <div class="article-rich" set:html={rich(c.intro)} />}
+  <p class="jumps"><a href="#prices">View all prices &amp; sizes ↓</a><a href="#final-verdict">Skip to verdict ↓</a></p>
+
+  <section id="winner" class="sec">
+    <h2>Our verdict at a glance: which mattress wins?</h2>
+    <p class="semibold">{w ? `Our winner: the ${short(M[w - 1])}` : `Our verdict: it depends on what you need`}</p>
+    {c.winner_rationale && <div class="article-rich" set:html={rich(c.winner_rationale)} />}
+    <div class="verdict">
+      {M.map((m, i) => (
+        <div class="verdict__col">
+          {pill((i + 1) as 1 | 2) && <span class:list={['pill', w !== i + 1 && 'pill--quiet', 'p-sm', 'semibold']}>{pill((i + 1) as 1 | 2)}</span>}
+          <h3>Reasons to choose the {short(m)}</h3>
+          <p>We recommend the {short(m)} if:</p>
+          {reasons[i].length > 0 && <ul class="reasons">{reasons[i].map((r) => <li>{r}</li>)}</ul>}
+          <div class="verdict__cta">
+            {m.buy_url && <a class="btn btn--primary" href={m.buy_url} target="_blank" rel="sponsored noopener">Shop the {short(m)}</a>}
+            {bestLine(m) && <p class="p-sm grey">{bestLine(m)}</p>}
+          </div>
+        </div>
+      ))}
+    </div>
+    <p><a href="#final-verdict">Read our full verdict ↓</a></p>
+  </section>
+
+  <section id="head-to-head" class="sec">
+    <h2>{s1} vs {s2}: A quick comparison.</h2>
+    {quick.length > 0 && <Pair a={s1} b={s2} rows={quick} />}
+    <CompareFeel items={[{ name: s1, type: m1.mattress_type?.name }, { name: s2, type: m2.mattress_type?.name }]} />
+  </section>
+
+  <section id="layers" class="sec">
+    <h2>What's inside the {m1.name} and {m2.name}?</h2>
+    <div>
+      {M.map((m) => m.layer_details && (
+        <Accordion title={`${short(m)} layer details`}><div class="article-rich" set:html={assetsInHtml(richOrText(m.layer_details))} /></Accordion>
+      ))}
+    </div>
+    {c.construction_verdict && (<><h3>Construction verdict: which wins on build?</h3><div class="article-rich" set:html={rich(c.construction_verdict)} /></>)}
+  </section>
+
+  <section id="firmness" class="sec">
+    <h2>How firm are both mattresses?</h2>
+    <CompareFirmness items={[{ name: s1, firmness: m1.firmness?.name }, { name: s2, firmness: m2.firmness?.name }]} />
+    {c.firmness_comparison && (<><h3>Which mattress feels better?</h3><div class="article-rich" set:html={rich(c.firmness_comparison)} /></>)}
+  </section>
+
+  <section id="trials" class="sec">
+    <h2>Trials and guarantees compared.</h2>
+    <p class="semibold">Other important factors to consider before buying.</p>
+    {c.factors_intro && <div class="article-rich" set:html={rich(c.factors_intro)} />}
+    {terms.length > 0 && <Pair a={s1} b={s2} rows={terms} />}
+  </section>
+
+  {eco.length > 0 && (
+    <section id="eco" class="sec">
+      <h2>Which mattress is more eco-friendly?</h2>
+      <p class="semibold">Environmental impact and sustainability</p>
+      <Pair a={s1} b={s2} rows={eco} />
+    </section>
+  )}
+
+  <section id="prices" class="sec">
+    <h2>Prices and sizes for both mattresses</h2>
+    {c.prices_intro && <div class="article-rich" set:html={rich(c.prices_intro)} />}
+    {M.map((m) => (
+      <div class="prices" id={`prices-${m.slug}`}>
+        <h3>Prices &amp; sizes for the {short(m)}.</h3>
+        {m.price_sizes.length > 0 ? (
+          <>
+            <p>The {m.name} is available in <strong>{m.price_sizes.length}</strong> size{m.price_sizes.length === 1 ? '' : 's'} from <strong>{retailerCount(m)}</strong> retailer{retailerCount(m) === 1 ? '' : 's'}. Choose a size to see the latest prices.</p>
+            <PriceSwitcher sizes={m.price_sizes} mattress={m.name} />
+            {m.prices_checked_label && <p class="p-sm grey">Prices last checked: {m.prices_checked_label}</p>}
+          </>
+        ) : <p>We don't have live prices for the {m.name} at the moment.</p>}
+      </div>
+    ))}
+    <div>
+      {M.map((m) => m.sizes.length > 0 && (
+        <Accordion title={`${short(m)} mattresses`}>
+          <ul class="sizes">{m.sizes.map((s) => <li><a href={`/mattresses/${s.slug}`}>{s.size}{s.price_text && ` from: ${s.price_text}`}</a></li>)}</ul>
+        </Accordion>
+      ))}
+    </div>
+  </section>
+
+  <section id="final-verdict" class="sec final">
+    <h2>{s1} vs {s2}: which should you choose?</h2>
+    {c.final_verdict && <div class="article-rich" set:html={rich(c.final_verdict)} />}
+    {c.decision_helper && <div class="helper"><p class="semibold">Decision helper</p><div class="article-rich" set:html={rich(c.decision_helper)} /></div>}
+    <div class="verdict">
+      {M.map((m, i) => (
+        <div class="verdict__col">
+          {pill((i + 1) as 1 | 2) && <span class:list={['pill', w !== i + 1 && 'pill--quiet', 'p-sm', 'semibold']}>{pill((i + 1) as 1 | 2)}</span>}
+          <h3>Reasons to choose the {short(m)}</h3>
+          <p>We recommend the {short(m)} if:</p>
+          {choose[i] && <div class="article-rich reasons-full" set:html={choose[i]} />}
+          <div class="verdict__cta">
+            {m.buy_url && <a class="btn btn--secondary" href={m.buy_url} target="_blank" rel="sponsored noopener">Shop the {short(m)}</a>}
+            {bestLine(m) && <p class="p-sm grey">{bestLine(m)}</p>}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section id="faqs" class="sec">
+    <h2>FAQs on {s1} vs {s2}</h2>
+    <CompareQuiz tieAnchor="#prices" items={[
+      { name: s1, firmness: m1.firmness?.name, type: m1.mattress_type?.name, price: m1.from_price, url: m1.buy_url },
+      { name: s2, firmness: m2.firmness?.name, type: m2.mattress_type?.name, price: m2.from_price, url: m2.buy_url },
+    ]} />
+    <div class="article-rich">
+      {c.faqs.map((f) => (<><h3>{f.q}</h3><Fragment set:html={rich(f.a)} /></>))}
+    </div>
+  </section>
+
+  {people.length > 0 && (
+    <section class="people" id="author">
+      {people.map(({ role, p }) => p && (
+        <div class="person">
+          {p.image_url && <img src={asset(p.image_url)} alt="" width="56" height="56" loading="lazy" />}
+          <div>
+            <p class="p-sm grey">{role}</p>
+            <a class="person__name" href={`/authors/${p.slug}`}><h3>{p.name}</h3></a>
+            {p.credentials && <p class="p-sm">{p.credentials}</p>}
+          </div>
+        </div>
+      ))}
+    </section>
+  )}
+</ContentLayout>
+
+<style>
+  .hero { display: flex; flex-direction: column; gap: 0.75rem; max-width: 50rem; }
+  .hero h1, .hero p { margin: 0; text-wrap: balance; }
+  .hero a { text-decoration: underline; color: inherit; }
+  .grey { color: var(--color-slate-grey); }
+  .ticks { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; list-style: none; margin: 0; padding: 0; }
+  .ticks li::before { content: '✓'; margin-right: 0.375rem; font-weight: var(--weight-semibold); }
+  .duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .card { position: relative; display: flex; flex-direction: column; border: 1px solid var(--color-extra-light-grey); border-radius: var(--radius-card); overflow: hidden; }
+  .card--win { border-color: var(--color-black); }
+  .badge { position: absolute; top: 0.75rem; left: 0.75rem; z-index: 1; padding: 0.25rem 0.75rem; border-radius: var(--radius-pill); background: var(--color-bright-green); text-transform: uppercase; letter-spacing: var(--ls-eyebrow); }
+  .card__img { aspect-ratio: 16 / 10; max-height: 16rem; background: var(--color-white); }
+  .card__img img { width: 100%; height: 100%; object-fit: contain; }
+  .card__body { display: flex; flex-direction: column; gap: 0.75rem; padding: 1rem; flex: 1; justify-content: space-between; }
+  .card__body p { margin: 0; }
+  .card__body a:not(.btn) { color: var(--color-black); text-decoration: none; }
+  .card__body a:not(.btn):hover { text-decoration: underline; }
+  .jumps { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin: 0; font-weight: var(--weight-medium); }
+  .jumps a, .sec > p a { text-decoration: underline; }
+  .sec { display: flex; flex-direction: column; gap: 1rem; padding-top: 2.5rem; border-top: 1px solid var(--color-extra-light-grey); scroll-margin-top: 1rem; }
+  .sec h2, .sec h3, .sec > p { margin: 0; }
+  .sec h3 { margin-top: 0.5rem; }
+  .sec > p, .sec > .article-rich, .final .helper { max-width: 46rem; }
+  .verdict { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .verdict__col { display: flex; flex-direction: column; align-items: flex-start; gap: 0.75rem; padding: var(--card-pad); border: 1px solid var(--color-extra-light-grey); border-radius: var(--radius-card); background: var(--color-white); }
+  .verdict__col h3, .verdict__col p { margin: 0; }
+  .verdict__cta { display: flex; flex-direction: column; align-items: stretch; gap: 0.5rem; width: 100%; margin-top: auto; padding-top: 0.5rem; text-align: center; }
+  .pill { padding: 0.25rem 0.75rem; border-radius: var(--radius-pill); background: var(--color-bright-green); text-transform: uppercase; letter-spacing: var(--ls-eyebrow); }
+  .pill--quiet { background: var(--color-extra-light-grey); }
+  .reasons { display: flex; flex-direction: column; gap: 0.75rem; list-style: none; margin: 0; padding: 0; }
+  .reasons li { position: relative; padding-left: 2rem; font-weight: var(--weight-semibold); }
+  .reasons li::before { content: '✓'; position: absolute; left: 0; top: -0.0625rem; display: grid; place-items: center; width: 1.375rem; height: 1.375rem; border-radius: 50%; background: var(--color-black); color: var(--color-white); font-size: 0.75rem; }
+  .reasons-full :global(h4) { margin: 1rem 0 0.125rem; font-size: var(--p-body-size); font-weight: var(--weight-semibold); }
+  .reasons-full :global(h4:first-child) { margin-top: 0; }
+  .prices { display: flex; flex-direction: column; gap: 0.75rem; scroll-margin-top: 1rem; }
+  .prices p { margin: 0; }
+  .sizes { display: flex; flex-direction: column; gap: 0.375rem; margin: 0; padding-left: 1.25rem; }
+  .sizes a { text-decoration: underline; }
+  .final .helper { display: flex; flex-direction: column; gap: 0.25rem; padding: var(--card-pad); border-radius: var(--radius-card); background: var(--color-pink); }
+  .helper p { margin: 0; }
+  .people { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; padding-top: 2.5rem; border-top: 1px solid var(--color-extra-light-grey); scroll-margin-top: 1rem; }
+  .person { display: flex; gap: 0.75rem; align-items: flex-start; padding: var(--card-pad); border: 1px solid var(--color-extra-light-grey); border-radius: var(--radius-card); }
+  .person img { width: 3.5rem; height: 3.5rem; border-radius: 50%; object-fit: cover; flex: none; }
+  .person p, .person h3 { margin: 0; }
+  .person h3 { font-size: var(--p-body-size); }
+  .person__name { color: var(--color-black); text-decoration: none; }
+  .person__name:hover h3 { text-decoration: underline; }
+  @media (max-width: 767px) { .verdict { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 499px) { .duo { gap: 0.5rem; } .card__body { padding: 0.75rem; } .card__body .btn { white-space: normal; } }
+</style>

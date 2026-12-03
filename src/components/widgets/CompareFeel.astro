@@ -1,0 +1,80 @@
+---
+// Two-mattress feel profile (live: "MU Feel Profile Compare" on comparison articles). How each mattress's
+// type typically feels on five traits, with solid markers of the same size. Typical values by type, not
+// test results. Hidden unless both types have a profile.
+import WidgetCard from './WidgetCard.astro';
+interface Item { name: string; type: string | null | undefined }
+interface Props { items: [Item, Item] }
+const PROFILES: [RegExp, number[]][] = [
+  [/gel/, [8, 3, 8, 5, 6]], [/memory/, [8, 3, 8, 5, 4]], [/hybrid/, [7, 6, 6, 7, 7]], [/pocket/, [6, 7, 6, 7, 8]],
+  [/orthop/, [5, 5, 5, 7, 7]], [/latex/, [7, 7, 6, 6, 7]], [/pillow/, [8, 5, 6, 6, 6]], [/cool/, [7, 4, 7, 5, 8]],
+  [/natural|eco/, [6, 6, 5, 6, 8]], [/spring|coil/, [5, 8, 4, 6, 8]], [/foam|rolled/, [7, 4, 7, 5, 5]],
+];
+const T: [string, string, string, string, [string, string, string]][] = [
+  ['Pressure relief', 'Light', 'Deep', 'cushioning hips and shoulders', ['Light cushioning', 'Moderate cushioning', 'Deep cushioning']],
+  ['Bounce', 'Sink-in', 'Springy', 'a springy feel that is easy to move on', ['Slow, sink-in feel', 'Some bounce', 'Springy']],
+  ['Motion isolation', 'You feel a partner move', 'You barely notice', 'absorbing a partner’s movement', ['Movement travels', 'Some movement felt', 'Movement well absorbed']],
+  ['Edge support', 'Soft edges', 'Firm edges', 'firm, supportive edges', ['Soft edges', 'Fairly firm edges', 'Firm, supportive edges']],
+  ['Temperature', 'Warmer', 'Cooler', 'sleeping cool', ['Can sleep warm', 'Average', 'Sleeps cool']],
+];
+const clean = (s: string | null | undefined) => (s ?? '').trim().toLowerCase().replace(/\s*mattress(es)?\s*/g, ' ').trim();
+const m = Astro.props.items.map((x) => { const type = clean(x.type); return { name: x.name, type, P: PROFILES.find(([re]) => re.test(type))?.[1] }; });
+const ok = m.every((x) => x.name && x.P);
+const band = (v: number) => (v < 5 ? 0 : v < 7 ? 1 : 2);
+const pos = (v: number) => Math.max(4, Math.min(96, ((v - 1) / 9) * 100));
+const joinAnd = (a: string[]) => (a.length > 1 ? `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}` : a[0] ?? '');
+const art = (w: string) => (/^[aeiou]/.test(w) ? 'an ' : 'a ');
+let summary = '';
+if (ok) {
+  const [P1, P2] = [m[0].P!, m[1].P!];
+  if (P1.join() === P2.join()) {
+    summary = `${m[0].type === m[1].type ? `Both are ${m[0].type} mattresses` : 'Both mattresses'}, so they typically feel alike. Choose between them on the other differences on this page.`;
+  } else {
+    const leads: [number, number][][] = [[], []];
+    T.forEach((_, i) => { const d = P1[i] - P2[i]; if (d >= 2) leads[0].push([d, i]); else if (d <= -2) leads[1].push([-d, i]); });
+    const cl = [0, 1].filter((j) => leads[j].length).map((j) => ({ j, t: leads[j].sort((a, b) => b[0] - a[0]).slice(0, 2).map((x) => T[x[1]][3]) }));
+    if (!cl.length) summary = 'They typically feel quite alike, so choose between them on the other differences on this page.';
+    else {
+      const a = cl[0];
+      summary = `Like most ${m[a.j].type} mattresses, the ${m[a.j].name} is typically known for ${joinAnd(a.t)}`;
+      if (cl[1]) summary += `, while the ${m[cl[1].j].name}, as ${art(m[cl[1].j].type)}${m[cl[1].j].type} mattress, is known for ${joinAnd(cl[1].t)}`;
+      summary += '.';
+    }
+  }
+}
+---
+{ok && (
+  <WidgetCard eyebrow="Feel profile" title="How they typically feel" intro={summary} note="Based on how each mattress type typically performs, not first-hand test results. Which end suits you depends on how you sleep.">
+    <div class="key p-sm" aria-hidden="true">{m.map((x, k) => <span><span class:list={['dot', `is-m${k + 1}`]} />{x.name}</span>)}</div>
+    <dl class="fp">
+      {T.map((t, i) => {
+        const v1 = m[0].P![i], v2 = m[1].P![i], off = v1 === v2 ? 7 : 0;
+        return (
+          <div class="fp__row">
+            <dt class="p-sm semibold">{t[0]}</dt>
+            <dd class="visually-hidden">{m[0].name}: {t[4][band(v1)]}. {m[1].name}: {t[4][band(v2)]}.</dd>
+            <div class="fp__track" aria-hidden="true">
+              <span class="fp__mark is-m1" style={`left:calc(${pos(v1)}% - ${off}px)`} />
+              <span class="fp__mark is-m2" style={`left:calc(${pos(v2)}% + ${off}px)`} />
+            </div>
+            <div class="fp__ends p-sm" aria-hidden="true"><span>{t[1]}</span><span>{t[2]}</span></div>
+          </div>
+        );
+      })}
+    </dl>
+  </WidgetCard>
+)}
+<style>
+  .key { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-bottom: 1.5rem; }
+  .key > span { display: inline-flex; align-items: center; gap: 0.5rem; }
+  .dot { width: 0.75rem; height: 0.75rem; border-radius: 50%; flex: none; }
+  .fp { display: flex; flex-direction: column; gap: 1.5rem; margin: 0; }
+  .fp__row { display: flex; flex-direction: column; gap: 0.375rem; }
+  .fp__row dt { margin: 0; }
+  .fp__ends { display: flex; justify-content: space-between; gap: 1rem; color: var(--color-slate-grey); }
+  .fp__track { position: relative; height: 14px; }
+  .fp__track::before { content: ''; position: absolute; left: 0; right: 0; top: 4px; height: 6px; border-radius: var(--radius-pill); background: var(--color-extra-light-grey); }
+  .fp__mark { position: absolute; top: 0; width: 14px; height: 14px; transform: translateX(-50%); border-radius: 50%; box-shadow: 0 0 0 2px var(--color-white); }
+  .is-m1 { background: var(--color-black); }
+  .is-m2 { background: var(--color-dark-purple); }
+</style>

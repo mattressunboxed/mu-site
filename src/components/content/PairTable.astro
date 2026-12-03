@@ -1,0 +1,21 @@
+---
+// Two mattresses side by side, one row per spec (comparison articles): a real table, so each value is
+// read with its row and column headings.
+interface Props { a: string; b: string; rows: [string, string, string][] }
+const { a, b, rows } = Astro.props;
+---
+<div class="pt">
+  <table>
+    <thead><tr><td></td><th scope="col">{a}</th><th scope="col">{b}</th></tr></thead>
+    <tbody>{rows.map(([k, x, y]) => <tr><th scope="row">{k}</th><td>{x || 'Not listed'}</td><td>{y || 'Not listed'}</td></tr>)}</tbody>
+  </table>
+</div>
+<style>
+  .pt { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  th, td { padding: 0.875rem 0.75rem; border-bottom: 1px solid var(--color-extra-light-grey); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+  thead th { font-weight: var(--weight-semibold); background: var(--color-off-white); }
+  tbody th { font-weight: var(--weight-semibold); width: 34%; }
+  tbody tr:last-child > * { border-bottom: 0; }
+  @media (max-width: 499px) { th, td { padding: 0.75rem 0.5rem; font-size: var(--p-sm-size); } }
+</style>

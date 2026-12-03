@@ -1,0 +1,42 @@
+---
+// /comparisons: the two ways to compare, as the live hub.
+import ContentLayout from '../../components/content/ContentLayout.astro';
+import { SITE } from '../../config/site';
+
+const description = 'Pick three mattresses to compare side by side, or read our head-to-head comparison articles by brand, model and mattress type.';
+const O = SITE.origin;
+const schema = [
+  { '@type': 'CollectionPage', '@id': `${O}/comparisons#webpage`, url: `${O}/comparisons`, name: 'Comparisons', description, inLanguage: 'en-GB', isPartOf: { '@id': `${O}/#website` }, publisher: { '@id': `${O}/#organization` }, breadcrumb: { '@id': `${O}/comparisons#breadcrumb` } },
+  { '@type': 'BreadcrumbList', '@id': `${O}/comparisons#breadcrumb`, itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: `${O}/` }, { '@type': 'ListItem', position: 2, name: 'Comparisons' }] },
+];
+const cards = [
+  { href: '/comparisons/compare', title: 'Compare', lead: 'Compare up to 3 mattresses side by side', lines: ['Choose from over 1,000 mattresses. Side by side view.', 'Perfect for someone who wants to see the specs up close.'] },
+  { href: '/comparisons/mattress-comparisons', title: 'Comparison articles', lead: 'Read popular mattress comparison articles', lines: ['Pre-written, popular mattresses comparison articles. See who comes out on top.', "Perfect if you've got 2 mattresses in mind already."] },
+];
+---
+<ContentLayout title="Comparisons" description={description} schema={schema} crumbs={[{ name: 'Home', href: '/' }, { name: 'Comparisons' }]}>
+  <header class="cpage__head">
+    <h1>Compare and relax.</h1>
+    <p class="lead">Choose whether you'd like to compare several mattress model specs side by side, or read a dedicated comparison article.</p>
+  </header>
+  <div class="ways">
+    {cards.map((c) => (
+      <a class="way" href={c.href}>
+        <h2>{c.title}</h2>
+        <div>
+          <p class="semibold">{c.lead}</p>
+          {c.lines.map((l) => <p>{l}</p>)}
+        </div>
+      </a>
+    ))}
+  </div>
+</ContentLayout>
+<style>
+  .ways { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+  .way { display: flex; flex-direction: column; justify-content: space-between; gap: 3rem; padding: var(--card-pad); min-height: 16rem; border: 1px solid var(--color-extra-light-grey); border-radius: var(--radius-card); background: var(--color-off-white); color: var(--color-black); text-decoration: none; }
+  .way:hover { border-color: var(--color-light-grey); }
+  .way:hover h2 { text-decoration: underline; }
+  .way h2, .way p { margin: 0; }
+  .way div { display: flex; flex-direction: column; gap: 0.25rem; }
+  @media (max-width: 767px) { .ways { grid-template-columns: minmax(0, 1fr); } .way { min-height: 0; } }
+</style>
