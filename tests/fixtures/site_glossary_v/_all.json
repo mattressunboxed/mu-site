@@ -1,0 +1,652 @@
+[
+ {
+  "slug": "base-layer",
+  "name": "Base Layer",
+  "description": "The foundational layer that supports the comfort layers.",
+  "body_html": "<h2 id=\"\">Examples and Applications</h2><p id=\"\">The base layer is often made of high-density foam in memory foam mattresses or coils in innerspring mattresses.</p><h2 id=\"\">Benefits and Drawbacks</h2><p id=\"\">The base layer provides foundational support but may add weight to the mattress, making it harder to move.</p>",
+  "webflow_created_at": "2024-07-26T12:59:06.517+00:00",
+  "content_updated_at": "2026-09-19T14:56:02.101+00:00",
+  "related": [
+   {
+    "name": "Foundation",
+    "slug": "foundation",
+    "description": "A solid or slatted structure to support a mattress."
+   },
+   {
+    "name": "Thickness",
+    "slug": "thickness",
+    "description": "The height or depth of a mattress."
+   },
+   {
+    "name": "Foam Density",
+    "slug": "foam-density",
+    "description": "The mass per unit volume of foam used in mattresses."
+   }
+  ]
+ },
+ {
+  "slug": "breathability",
+  "name": "Breathability",
+  "description": "The ability of a mattress to allow air circulation.",
+  "body_html": "<h2 id=\"\">Examples and Applications</h2><p id=\"\">Breathability is a key factor in mattresses designed for hot sleepers, often enhanced by using natural materials like cotton or wool.</p><h2 id=\"\">Benefits and Drawbacks</h2><p id=\"\">Increased breathability can improve comfort but might lead to a less cosy feel in colder climates.</p>",
+  "webflow_created_at": "2024-07-26T12:59:07.088+00:00",
+  "content_updated_at": "2026-09-19T14:56:02.101+00:00",
+  "related": [
+   {
+    "name": "Open-Cell Foam",
+    "slug": "open-cell-foam",
+    "description": "Foam with an open-cell structure to enhance airflow."
+   },
+   {
+    "name": "Phase Change Material",
+    "slug": "phase-change-material",
+    "description": "Materials used to absorb and dissipate heat."
+   },
+   {
+    "name": "Off-Gassing",
+    "slug": "off-gassing",
+    "description": "The release of volatile organic compounds (VOCs) from a new mattress."
+   }
+  ]
+ },
+ {
+  "slug": "certifications",
+  "name": "Certifications",
+  "description": "Certifications verifying the quality and safety of materials.",
+  "body_html": "<h2 id=\"\">Examples and Applications</h2><p id=\"\">Certifications are often required for mattresses sold in certain markets, ensuring they meet safety and environmental standards.</p><h2 id=\"\">Benefits and Drawbacks</h2><p id=\"\">Certifications provide assurance of quality but may increase the cost of the mattress.</p>",
+  "webflow_created_at": "2024-07-26T12:59:07.74+00:00",
+  "content_updated_at": "2026-09-19T14:56:02.102+00:00",
+  "related": [
+   {
+    "name": "Organic",
+    "slug": "organic",
+    "description": "Made from materials grown without pesticides and chemicals."
+   },
+   {
+    "name": "Hypoallergenic",
+    "slug": "hypoallergenic",
+    "description": "Materials or treatments used to prevent allergic reactions."
+   },
+   {
+    "name": "Off-Gassing",
+    "slug": "off-gassing",
+    "description": "The release of volatile organic compounds (VOCs) from a new mattress."
+   }
+  ]
+ },
+ {
+  "slug": "coil-count",
+  "name": "Coil Count",
+  "description": "The number of coils in an innerspring mattress.",
+  "body_html": "<h2 id=\"\">Examples and Applications</h2><p id=\"\">Coil count is an important factor in innerspring mattresses, affecting support and durability.</p><h2 id=\"\">Benefits and Drawbacks</h2><p id=\"\">Higher coil counts usually mean better support but can also increase the mattress's weight and cost.</p>",
+  "webflow_created_at": "2024-07-26T12:59:07.795+00:00",
+  "content_updated_at": "2026-09-19T14:56:02.102+00:00",
+  "related": [
+   {
+    "name": "Gauge",
+    "slug": "gauge",
+    "description": "The thickness of the wire used in mattress coils."
+   },
+   {
+    "name": "Microcoils",
+    "slug": "microcoils",
+    "description": "Small, individually wrapped coils used in the comfort layers of some mattresses for added support and comfort."
+   },
+   {
+    "name": "Zoned Support",
+    "slug": "zoned-support",
+    "description": "Specific areas of a mattress designed to provide targeted support."
+   }
+  ]
+ },
+ {
+  "slug": "durability",
+  "name": "Durability",
+  "description": "The longevity and lifespan of a mattress.",
+  "body_html": "<h2 id=\"\">Examples and Applications</h2><p id=\"\">Durability refers to how long a mattress retains its original shape, support, and comfort over time.</p><h2 id=\"\">Benefits and Drawbacks</h2><p id=\"\">Durable mattresses offer long-term value, though they may come with a higher upfront cost.</p>",
+  "webflow_created_at": "2024-07-26T12:59:08.995+00:00",
+  "content_updated_at": "2026-09-19T14:56:02.103+00:00",
+  "related": [
+   {
+    "name": "Warranty",
+    "slug": "warranty",
+    "description": "A guarantee provided by the manufacturer against defects."
+   },
+   {
+    "name": "Sagging",
+    "slug": "sagging",
+    "description": "The tendency of a mattress to lose its shape and support over time."
+   },
+   {
+    "name": "Coil Count",
+    "slug": "coil-count",
+    "description": "The number of coils in an innerspring mattress."
+   }
+  ]
+ },
+ {
+  "slug": "edge-support",
+  "name": "Edge Support",
+  "description": "The strength of a mattress's edges to support weight without collapsing.",
+  "body_html": "<h2 id=\"\">Examples and Applications</h2><p id=\"\">Edge support is critical for people who sit on the edge of the bed or sleep close to the edge. It’s often reinforced in innerspring and <a href=\"/mattress-type/hybrid\">hybrid mattresses</a>.</p><h2 id=\"\">Benefits and Drawbacks</h2><p id=\"\">Good edge support prevents sagging and increases the usable sleeping area, but it can sometimes be too firm for comfort.</p>",
+  "webflow_created_at": "2024-07-26T12:59:09.694+00:00",
+  "content_updated_at": "2026-10-26T18:01:25.361+00:00",
+  "related": [
+   {
+    "name": "Sagging",
+    "slug": "sagging",
+    "description": "The tendency of a mattress to lose its shape and support over time."
+   },
+   {
+    "name": "Coil Count",
+    "slug": "coil-count",
+    "description": "The number of coils in an innerspring mattress."
+   },
+   {
+    "name": "Durability",
+    "slug": "durability",
+    "description": "The longevity and lifespan of a mattress."
+   }
+  ]
+ },
+ {
+  "slug": "euro-top",
+  "name": "Euro Top",
+  "description": "A mattress with an additional layer of padding sewn into the top.",
+  "body_html": "<h2 id=\"\">Examples and Applications</h2><p id=\"\">Euro tops are often found in high-end mattresses, providing an extra layer of padding sewn flush with the mattress edges.</p><h2 id=\"\">Benefits and Drawbacks</h2><p id=\"\">They offer added comfort without the gap that can form in traditional pillow tops but may increase the overall height of the mattress.</p>",
+  "webflow_created_at": "2024-07-26T12:59:09.635+00:00",
+  "content_updated_at": "2026-09-19T14:56:02.104+00:00",
+  "related": [
+   {
+    "name": "Tufting",
+    "slug": "tufting",
+    "description": "The method of securing layers of fabric with threads or yarns."
+   },
+   {
+    "name": "Thickness",
+    "slug": "thickness",
+    "description": "The height or depth of a mattress."
+   },
+   {
+    "name": "Pressure Relief",
+    "slug": "pressure-relief",
+    "description": "The ability of a mattress to alleviate pressure points on the body."
+   }
+  ]
+ },
+ {
+  "slug": "foam-density",
+  "name": "Foam Density",
+  "description": "The mass per unit volume of foam used in mattresses.",
+  "body_html": "<h2 id=\"\">Examples and Applications</h2><p id=\"\">Foam density measures the weight of foam per cubic foot, affecting durability, support, and comfort.</p><h2 id=\"\">Benefits and Drawbacks</h2><p id=\"\">Higher density foams are more durable and supportive, but they can also be heavier and more expensive.</p>",
+  "webflow_created_at": "2024-07-26T12:59:15.456+00:00",
+  "content_updated_at": "2026-09-19T14:56:02.105+00:00",
+  "related": [
+   {
+    "name": "Durability",
+    "slug": "durability",
+    "description": "The longevity and lifespan of a mattress."
+   },
+   {
+    "name": "Base Layer",
+    "slug": "base-layer",
+    "description": "The foundational layer that supports the comfort layers."
+   },
+   {
+    "name": "Open-Cell Foam",
+    "slug": "open-cell-foam",
+    "description": "Foam with an open-cell structure to enhance airflow."
+   }
+  ]
+ },
+ {
+  "slug": "foundation",
+  "name": "Foundation",
+  "description": "A solid or slatted structure to support a mattress.",
+  "body_html": "<h2 id=\"\">Examples and Applications</h2><p id=\"\">A foundation supports the mattress and provides a flat, stable surface, often used with box springs or platform beds.</p><h2 id=\"\">Benefits and Drawbacks</h2><p id=\"\">Foundations prolong mattress life but may add to the overall cost and weight of the bed.</p>",
+  "webflow_created_at": "2024-07-26T12:59:11.447+00:00",
+  "content_updated_at": "2026-09-19T14:56:02.105+00:00",
+  "related": [
+   {
+    "name": "Base Layer",
+    "slug": "base-layer",
+    "description": "The foundational layer that supports the comfort layers."
+   },
+   {
+    "name": "Sagging",
+    "slug": "sagging",
+    "description": "The tendency of a mattress to lose its shape and support over time."
+   },
+   {
+    "name": "Warranty",
+    "slug": "warranty",
+    "description": "A guarantee provided by the manufacturer against defects."
+   }
+  ]
+ },
+ {
+  "slug": "gauge",
+  "name": "Gauge",
+  "description": "The thickness of the wire used in mattress coils.",
+  "body_html": "<h2 id=\"\">Examples and Applications</h2><p id=\"\">Gauge refers to the thickness of the coils used in innerspring mattresses, with lower numbers indicating thicker coils.</p><h2 id=\"\">Benefits and Drawbacks</h2><p id=\"\">Thicker coils offer more durability and support, while thinner coils provide more give and flexibility.</p>",
+  "webflow_created_at": "2024-07-26T12:59:11.293+00:00",
+  "content_updated_at": "2026-09-19T14:56:02.106+00:00",
+  "related": [
+   {
+    "name": "Coil Count",
+    "slug": "coil-count",
+    "description": "The number of coils in an innerspring mattress."
+   },
+   {
+    "name": "Microcoils",
+    "slug": "microcoils",
+    "description": "Small, individually wrapped coils used in the comfort layers of some mattresses for added support and comfort."
+   },
+   {
+    "name": "Durability",
+    "slug": "durability",
+    "description": "The longevity and lifespan of a mattress."
+   }
+  ]
+ },
+ {
+  "slug": "hypoallergenic",
+  "name": "Hypoallergenic",
+  "description": "Materials or treatments used to prevent allergic reactions.",
+  "body_html": "<h2 id=\"\">Examples and Applications</h2><p id=\"\">Hypoallergenic mattresses are designed to minimise allergic reactions by using materials that resist allergens like dust mites and mould.</p><h2 id=\"\">Benefits and Drawbacks</h2><p id=\"\">These mattresses are ideal for allergy sufferers but may come at a higher cost.</p>",
+  "webflow_created_at": "2024-07-26T12:59:12.332+00:00",
+  "content_updated_at": "2026-09-19T14:56:02.106+00:00",
+  "related": [
+   {
+    "name": "Organic",
+    "slug": "organic",
+    "description": "Made from materials grown without pesticides and chemicals."
+   },
+   {
+    "name": "Certifications",
+    "slug": "certifications",
+    "description": "Certifications verifying the quality and safety of materials."
+   },
+   {
+    "name": "Off-Gassing",
+    "slug": "off-gassing",
+    "description": "The release of volatile organic compounds (VOCs) from a new mattress."
+   }
+  ]
+ },
+ {
+  "slug": "microcoils",
+  "name": "Microcoils",
+  "description": "Small, individually wrapped coils used in the comfort layers of some mattresses for added support and comfort.",
+  "body_html": "<h2 id=\"\">Examples and Applications</h2><p id=\"\">Microcoils are small, individually wrapped coils used in the comfort layers of some mattresses to enhance support and responsiveness.</p><h2 id=\"\">Benefits and Drawbacks</h2><p id=\"\">Microcoils offer improved airflow and targeted support, but they can add to the cost and weight of the mattress.</p>",
+  "webflow_created_at": "2024-08-08T09:24:38.422+00:00",
+  "content_updated_at": "2026-09-19T14:56:02.107+00:00",
+  "related": [
+   {
+    "name": "Coil Count",
+    "slug": "coil-count",
+    "description": "The number of coils in an innerspring mattress."
+   },
+   {
+    "name": "Gauge",
+    "slug": "gauge",
+    "description": "The thickness of the wire used in mattress coils."
+   },
+   {
+    "name": "Pressure Relief",
+    "slug": "pressure-relief",
+    "description": "The ability of a mattress to alleviate pressure points on the body."
+   }
+  ]
+ },
+ {
+  "slug": "motion-isolation",
+  "name": "Motion Isolation",
+  "description": "The ability of a mattress to absorb motion and prevent it from transferring across the bed.",
+  "body_html": "<h2 id=\"\">Examples and Applications</h2><p id=\"\">Motion isolation refers to a mattress's ability to absorb movement, preventing it from transferring across the bed, which is ideal for couples.</p><h2 id=\"\">Benefits and Drawbacks</h2><p id=\"\">Good motion isolation can lead to a better night's sleep for partners, but it may reduce the mattress's bounce.</p>",
+  "webflow_created_at": "2024-07-26T12:59:14.679+00:00",
+  "content_updated_at": "2026-09-19T14:56:02.107+00:00",
+  "related": [
+   {
+    "name": "Microcoils",
+    "slug": "microcoils",
+    "description": "Small, individually wrapped coils used in the comfort layers of some mattresses for added support and comfort."
+   },
+   {
+    "name": "Foam Density",
+    "slug": "foam-density",
+    "description": "The mass per unit volume of foam used in mattresses."
+   },
+   {
+    "name": "Zoned Support",
+    "slug": "zoned-support",
+    "description": "Specific areas of a mattress designed to provide targeted support."
+   }
+  ]
+ },
+ {
+  "slug": "off-gassing",
+  "name": "Off-Gassing",
+  "description": "The release of volatile organic compounds (VOCs) from a new mattress.",
+  "body_html": "<h2 id=\"\">Examples and Applications</h2><p id=\"\">Off-gassing refers to the release of volatile organic compounds (VOCs) from a new mattress, which often produces a noticeable smell.</p><h2 id=\"\">Benefits and Drawbacks</h2><p id=\"\">While off-gassing usually dissipates within a few days, it can be bothersome for sensitive individuals. Choosing a mattress with low-VOC certification can reduce this issue.</p>",
+  "webflow_created_at": "2024-07-26T12:59:15.917+00:00",
+  "content_updated_at": "2026-09-19T14:56:02.108+00:00",
+  "related": [
+   {
+    "name": "Certifications",
+    "slug": "certifications",
+    "description": "Certifications verifying the quality and safety of materials."
+   },
+   {
+    "name": "Organic",
+    "slug": "organic",
+    "description": "Made from materials grown without pesticides and chemicals."
+   },
+   {
+    "name": "Open-Cell Foam",
+    "slug": "open-cell-foam",
+    "description": "Foam with an open-cell structure to enhance airflow."
+   }
+  ]
+ },
+ {
+  "slug": "open-cell-foam",
+  "name": "Open-Cell Foam",
+  "description": "Foam with an open-cell structure to enhance airflow.",
+  "body_html": "<h2 id=\"\">Examples and Applications</h2><p id=\"\">Open-cell foam is a type of foam used in mattresses that allows for better airflow, helping to keep the mattress cool.</p><h2 id=\"\">Benefits and Drawbacks</h2><p id=\"\">Open-cell foam improves breathability and comfort but may be less durable than closed-cell foam.</p>",
+  "webflow_created_at": "2024-07-26T12:59:15.462+00:00",
+  "content_updated_at": "2026-09-19T14:56:02.108+00:00",
+  "related": [
+   {
+    "name": "Breathability",
+    "slug": "breathability",
+    "description": "The ability of a mattress to allow air circulation."
+   },
+   {
+    "name": "Foam Density",
+    "slug": "foam-density",
+    "description": "The mass per unit volume of foam used in mattresses."
+   },
+   {
+    "name": "Off-Gassing",
+    "slug": "off-gassing",
+    "description": "The release of volatile organic compounds (VOCs) from a new mattress."
+   }
+  ]
+ },
+ {
+  "slug": "organic",
+  "name": "Organic",
+  "description": "Made from materials grown without pesticides and chemicals.",
+  "body_html": "<h2 id=\"\">Examples and Applications</h2><p id=\"\">Organic mattresses are made from natural materials such as organic cotton, wool, or latex, without the use of synthetic chemicals or pesticides.</p><h2 id=\"\">Benefits and Drawbacks</h2><p id=\"\">Organic mattresses are environmentally friendly and hypoallergenic, but they can be more expensive and less widely available.</p>",
+  "webflow_created_at": "2024-07-26T12:59:15.501+00:00",
+  "content_updated_at": "2026-09-19T14:56:02.109+00:00",
+  "related": [
+   {
+    "name": "Certifications",
+    "slug": "certifications",
+    "description": "Certifications verifying the quality and safety of materials."
+   },
+   {
+    "name": "Hypoallergenic",
+    "slug": "hypoallergenic",
+    "description": "Materials or treatments used to prevent allergic reactions."
+   },
+   {
+    "name": "Off-Gassing",
+    "slug": "off-gassing",
+    "description": "The release of volatile organic compounds (VOCs) from a new mattress."
+   }
+  ]
+ },
+ {
+  "slug": "phase-change-material",
+  "name": "Phase Change Material",
+  "description": "Materials used to absorb and dissipate heat.",
+  "body_html": "<h2 id=\"\">Examples and Applications</h2><p id=\"\">Phase change materials (PCM) are used in some mattresses to regulate temperature by absorbing and releasing heat.</p><h2 id=\"\">Benefits and Drawbacks</h2><p id=\"\">PCMs provide effective temperature regulation, enhancing comfort, but may add to the mattress's cost.</p>",
+  "webflow_created_at": "2024-07-26T12:59:16.074+00:00",
+  "content_updated_at": "2026-09-19T14:56:02.109+00:00",
+  "related": [
+   {
+    "name": "Breathability",
+    "slug": "breathability",
+    "description": "The ability of a mattress to allow air circulation."
+   },
+   {
+    "name": "Open-Cell Foam",
+    "slug": "open-cell-foam",
+    "description": "Foam with an open-cell structure to enhance airflow."
+   },
+   {
+    "name": "Foam Density",
+    "slug": "foam-density",
+    "description": "The mass per unit volume of foam used in mattresses."
+   }
+  ]
+ },
+ {
+  "slug": "pressure-relief",
+  "name": "Pressure Relief",
+  "description": "The ability of a mattress to alleviate pressure points on the body.",
+  "body_html": "<h2 id=\"\">Examples and Applications</h2><p id=\"\">Pressure relief is a key factor in mattress design, ensuring that the mattress reduces pressure on sensitive areas like hips and shoulders.</p><h2 id=\"\">Benefits and Drawbacks</h2><p id=\"\">Good pressure relief can prevent pain and discomfort, especially for <a href=\"/sleeping-positions/side-sleeping\">side sleepers</a>, but may require softer materials that lack support.</p>",
+  "webflow_created_at": "2024-07-26T12:59:17.406+00:00",
+  "content_updated_at": "2026-11-03T10:07:40.522+00:00",
+  "related": [
+   {
+    "name": "Spinal Alignment",
+    "slug": "spinal-alignment",
+    "description": "The alignment of the spine while lying down."
+   },
+   {
+    "name": "Foam Density",
+    "slug": "foam-density",
+    "description": "The mass per unit volume of foam used in mattresses."
+   },
+   {
+    "name": "Zoned Support",
+    "slug": "zoned-support",
+    "description": "Specific areas of a mattress designed to provide targeted support."
+   }
+  ]
+ },
+ {
+  "slug": "refunds",
+  "name": "Refunds",
+  "description": "The money returned to a customer after a return.",
+  "body_html": "<h2 id=\"\">Examples and Applications</h2><p id=\"\">Refunds are often offered by mattress companies during trial periods, allowing customers to return the mattress if it doesn’t meet their expectations.</p><h2 id=\"\">Benefits and Drawbacks</h2><p id=\"\">Refunds provide peace of mind and risk-free trials, though some policies may have hidden fees or conditions.</p>",
+  "webflow_created_at": "2024-07-26T12:59:18.965+00:00",
+  "content_updated_at": "2026-09-19T14:56:02.111+00:00",
+  "related": [
+   {
+    "name": "Sleep Trial",
+    "slug": "sleep-trial",
+    "description": "A period during which a customer can try a mattress before committing."
+   },
+   {
+    "name": "Warranty",
+    "slug": "warranty",
+    "description": "A guarantee provided by the manufacturer against defects."
+   },
+   {
+    "name": "Durability",
+    "slug": "durability",
+    "description": "The longevity and lifespan of a mattress."
+   }
+  ]
+ },
+ {
+  "slug": "sagging",
+  "name": "Sagging",
+  "description": "The tendency of a mattress to lose its shape and support over time.",
+  "body_html": "<h2 id=\"\">Examples and Applications</h2><p id=\"\">Sagging refers to the mattress losing its shape and support over time, often resulting in discomfort and poor sleep quality.</p><h2 id=\"\">Benefits and Drawbacks</h2><p id=\"\">While all mattresses may sag eventually, choosing a high-quality, durable mattress can delay this issue. Sagging reduces support and can lead to <a href=\"/articles/best-mattress-for-back-pain-uk\">back pain</a>.</p>",
+  "webflow_created_at": "2024-07-26T12:59:19.024+00:00",
+  "content_updated_at": "2026-10-26T18:01:54.313+00:00",
+  "related": [
+   {
+    "name": "Durability",
+    "slug": "durability",
+    "description": "The longevity and lifespan of a mattress."
+   },
+   {
+    "name": "Warranty",
+    "slug": "warranty",
+    "description": "A guarantee provided by the manufacturer against defects."
+   },
+   {
+    "name": "Coil Count",
+    "slug": "coil-count",
+    "description": "The number of coils in an innerspring mattress."
+   }
+  ]
+ },
+ {
+  "slug": "sleep-trial",
+  "name": "Sleep Trial",
+  "description": "A period during which a customer can try a mattress before committing.",
+  "body_html": "<h2 id=\"\">Examples and Applications</h2><p id=\"\">A sleep trial allows customers to try a mattress for a specific period (often 100 nights) before deciding whether to keep it.</p><h2 id=\"\">Benefits and Drawbacks</h2><p id=\"\">Sleep trials provide a risk-free way to test a mattress, but returning a mattress during the trial can sometimes involve hassles.</p>",
+  "webflow_created_at": "2024-07-26T12:59:19.7+00:00",
+  "content_updated_at": "2026-09-19T14:56:02.112+00:00",
+  "related": [
+   {
+    "name": "Refunds",
+    "slug": "refunds",
+    "description": "The money returned to a customer after a return."
+   },
+   {
+    "name": "Warranty",
+    "slug": "warranty",
+    "description": "A guarantee provided by the manufacturer against defects."
+   },
+   {
+    "name": "Durability",
+    "slug": "durability",
+    "description": "The longevity and lifespan of a mattress."
+   }
+  ]
+ },
+ {
+  "slug": "spinal-alignment",
+  "name": "Spinal Alignment",
+  "description": "The alignment of the spine while lying down.",
+  "body_html": "<h2 id=\"\">Examples and Applications</h2><p id=\"\">Spinal alignment refers to the correct positioning of the spine during sleep, which is essential for preventing back and neck pain.</p><h2 id=\"\">Benefits and Drawbacks</h2><p id=\"\">Good spinal alignment can improve sleep quality and reduce pain, but poor alignment may lead to discomfort and long-term health issues.</p>",
+  "webflow_created_at": "2024-07-26T12:59:21.917+00:00",
+  "content_updated_at": "2026-09-19T14:56:02.112+00:00",
+  "related": [
+   {
+    "name": "Pressure Relief",
+    "slug": "pressure-relief",
+    "description": "The ability of a mattress to alleviate pressure points on the body."
+   },
+   {
+    "name": "Zoned Support",
+    "slug": "zoned-support",
+    "description": "Specific areas of a mattress designed to provide targeted support."
+   },
+   {
+    "name": "Sagging",
+    "slug": "sagging",
+    "description": "The tendency of a mattress to lose its shape and support over time."
+   }
+  ]
+ },
+ {
+  "slug": "thickness",
+  "name": "Thickness",
+  "description": "The height or depth of a mattress.",
+  "body_html": "<h2 id=\"\">Examples and Applications</h2><p id=\"\">Thickness refers to the overall height of the mattress, which can affect comfort, support, and the type of foundation needed.</p><h2 id=\"\">Benefits and Drawbacks</h2><p id=\"\">A thicker mattress can offer more cushioning and support layers, but it may require special bedding and be harder to move.</p>",
+  "webflow_created_at": "2024-07-26T12:59:23.121+00:00",
+  "content_updated_at": "2026-09-19T14:56:02.113+00:00",
+  "related": [
+   {
+    "name": "Base Layer",
+    "slug": "base-layer",
+    "description": "The foundational layer that supports the comfort layers."
+   },
+   {
+    "name": "Foam Density",
+    "slug": "foam-density",
+    "description": "The mass per unit volume of foam used in mattresses."
+   },
+   {
+    "name": "Euro Top",
+    "slug": "euro-top",
+    "description": "A mattress with an additional layer of padding sewn into the top."
+   }
+  ]
+ },
+ {
+  "slug": "tufting",
+  "name": "Tufting",
+  "description": "The method of securing layers of fabric with threads or yarns.",
+  "body_html": "<h2 id=\"\">Examples and Applications</h2><p id=\"\">Tufting is a method used in mattress construction to secure the layers together, often with buttons or stitches, preventing them from shifting over time.</p><h2 id=\"\">Benefits and Drawbacks</h2><p id=\"\">Tufting adds durability and a traditional aesthetic to the mattress but can create pressure points if not done correctly.</p>",
+  "webflow_created_at": "2024-07-26T12:59:23.821+00:00",
+  "content_updated_at": "2026-09-19T14:56:02.113+00:00",
+  "related": [
+   {
+    "name": "Euro Top",
+    "slug": "euro-top",
+    "description": "A mattress with an additional layer of padding sewn into the top."
+   },
+   {
+    "name": "Thickness",
+    "slug": "thickness",
+    "description": "The height or depth of a mattress."
+   },
+   {
+    "name": "Durability",
+    "slug": "durability",
+    "description": "The longevity and lifespan of a mattress."
+   }
+  ]
+ },
+ {
+  "slug": "warranty",
+  "name": "Warranty",
+  "description": "A guarantee provided by the manufacturer against defects.",
+  "body_html": "<h2 id=\"\">Examples and Applications</h2><p id=\"\">A mattress warranty covers defects in materials or workmanship for a specified period, providing customers with protection against premature wear and tear.</p><h2 id=\"\">Benefits and Drawbacks</h2><p id=\"\">Warranties offer peace of mind and protection, but they often come with specific conditions and exclusions.</p>",
+  "webflow_created_at": "2024-07-26T12:59:24.449+00:00",
+  "content_updated_at": "2026-09-19T14:56:02.114+00:00",
+  "related": [
+   {
+    "name": "Durability",
+    "slug": "durability",
+    "description": "The longevity and lifespan of a mattress."
+   },
+   {
+    "name": "Refunds",
+    "slug": "refunds",
+    "description": "The money returned to a customer after a return."
+   },
+   {
+    "name": "Sleep Trial",
+    "slug": "sleep-trial",
+    "description": "A period during which a customer can try a mattress before committing."
+   }
+  ]
+ },
+ {
+  "slug": "zoned-support",
+  "name": "Zoned Support",
+  "description": "Specific areas of a mattress designed to provide targeted support.",
+  "body_html": "<h2 id=\"\">Examples and Applications</h2><p id=\"\">Zoned support in mattresses provides varying levels of firmness across different areas to better support the body's natural curves and pressure points.</p><h2 id=\"\">Benefits and Drawbacks</h2><p id=\"\">Zoned support can enhance comfort and spinal alignment, but it may not be suitable for all sleepers, particularly those who move around a lot during sleep.</p>",
+  "webflow_created_at": "2024-07-26T12:59:24.494+00:00",
+  "content_updated_at": "2026-09-19T14:56:02.114+00:00",
+  "related": [
+   {
+    "name": "Spinal Alignment",
+    "slug": "spinal-alignment",
+    "description": "The alignment of the spine while lying down."
+   },
+   {
+    "name": "Pressure Relief",
+    "slug": "pressure-relief",
+    "description": "The ability of a mattress to alleviate pressure points on the body."
+   },
+   {
+    "name": "Coil Count",
+    "slug": "coil-count",
+    "description": "The number of coils in an innerspring mattress."
+   }
+  ]
+ }
+]

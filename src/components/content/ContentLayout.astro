@@ -1,0 +1,53 @@
+---
+// Articles, authors, categories, tags and glossary pages: breadcrumb, then the page in the default slot,
+// with an optional full-width band after it (slot "after"). Long-form text uses .article-rich.
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../product/Breadcrumbs.astro';
+interface Props {
+  title: string;
+  description?: string;
+  schema: Record<string, unknown>[];
+  crumbs: { name: string; href?: string }[];
+  noindex?: boolean;
+  image?: string;
+  narrow?: boolean;
+}
+const p = Astro.props;
+---
+<Base title={p.title} description={p.description} schema={p.schema} noindex={p.noindex} image={p.image}>
+  <div class:list={['container', 'cpage', p.narrow && 'cpage--narrow']}>
+    <Breadcrumbs items={p.crumbs} />
+    <slot />
+  </div>
+  <slot name="after" />
+</Base>
+<style>
+  .cpage { display: flex; flex-direction: column; gap: 2rem; padding-top: 1rem; padding-bottom: 5rem; }
+  .cpage--narrow > :global(*) { width: 100%; max-width: 50rem; margin-inline: auto; }
+  .cpage :global(.cpage__head) { display: flex; flex-direction: column; gap: 0.75rem; max-width: 46rem; }
+  .cpage :global(.cpage__head h1), .cpage :global(.cpage__head p) { margin: 0; }
+  .cpage :global(.lead) { font-size: var(--p-lg-size); }
+  .cpage :global(.title-list) { display: flex; flex-direction: column; gap: 1rem; list-style: none; margin: 0; padding: 0; }
+  .cpage :global(.title-list a) { color: var(--color-black); text-decoration: none; }
+  .cpage :global(.title-list a:hover) { text-decoration: underline; }
+  .cpage :global(.title-list h2) { margin: 0; font-size: var(--h2-size); }
+
+  /* Long-form article text: headings, lists, tables (scroll sideways on phones), figures and links. */
+  :global(.article-rich) { max-width: 46rem; overflow-wrap: break-word; }
+  :global(.article-rich > :first-child) { margin-top: 0; }
+  :global(.article-rich > :last-child) { margin-bottom: 0; }
+  :global(.article-rich h2) { margin: 2.5rem 0 0.75rem; scroll-margin-top: 5rem; }
+  :global(.article-rich h3) { margin: 1.75rem 0 0.375rem; }
+  :global(.article-rich h2 + h3) { margin-top: 1rem; }
+  :global(.article-rich p) { margin: 0 0 1rem; }
+  :global(.article-rich ul), :global(.article-rich ol) { margin: 0 0 1rem; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; }
+  :global(.article-rich a) { text-decoration: underline; }
+  :global(.article-rich figure) { margin: 1.5rem 0; }
+  :global(.article-rich figure img) { width: 100%; height: auto; border-radius: var(--radius-card); }
+  :global(.article-rich figcaption) { margin-top: 0.5rem; font-size: var(--p-sm-size); color: var(--color-slate-grey); }
+  :global(.article-rich [data-rt-embed-type]) { overflow-x: auto; margin: 0 0 1.5rem; }
+  :global(.article-rich table) { width: 100%; min-width: 36rem; border-collapse: collapse; font-size: var(--p-sm-size); }
+  :global(.article-rich caption) { caption-side: top; text-align: left; padding-bottom: 0.5rem; color: var(--color-slate-grey); }
+  :global(.article-rich th), :global(.article-rich td) { padding: 0.625rem 0.75rem; border-bottom: 1px solid var(--color-extra-light-grey); text-align: left; vertical-align: top; }
+  :global(.article-rich thead th) { background: var(--color-off-white); font-weight: var(--weight-semibold); }
+</style>

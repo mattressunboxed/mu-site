@@ -1,0 +1,27 @@
+[
+ {
+  "slug": "pressure-relief",
+  "name": "Pressure Relief",
+  "description": "The ability of a mattress to alleviate pressure points on the body.",
+  "body_html": "<h2 id=\"\">Examples and Applications</h2><p id=\"\">Pressure relief is a key factor in mattress design, ensuring that the mattress reduces pressure on sensitive areas like hips and shoulders.</p><h2 id=\"\">Benefits and Drawbacks</h2><p id=\"\">Good pressure relief can prevent pain and discomfort, especially for <a href=\"/sleeping-positions/side-sleeping\">side sleepers</a>, but may require softer materials that lack support.</p>",
+  "webflow_created_at": "2024-07-26T12:59:17.406+00:00",
+  "content_updated_at": "2026-11-03T10:07:40.522+00:00",
+  "related": [
+   {
+    "name": "Spinal Alignment",
+    "slug": "spinal-alignment",
+    "description": "The alignment of the spine while lying down."
+   },
+   {
+    "name": "Foam Density",
+    "slug": "foam-density",
+    "description": "The mass per unit volume of foam used in mattresses."
+   },
+   {
+    "name": "Zoned Support",
+    "slug": "zoned-support",
+    "description": "Specific areas of a mattress designed to provide targeted support."
+   }
+  ]
+ }
+]

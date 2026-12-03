@@ -1,0 +1,22 @@
+---
+// /tags: every article tag, as the live hub (noindex, as live).
+import ContentLayout from '../../components/content/ContentLayout.astro';
+import { getTags } from '../../lib/data/articles';
+import { hubSchema, unavailable, SupabaseError } from '../../lib/listing-page';
+import { SITE } from '../../config/site';
+
+let tags;
+try { tags = await getTags(); } catch (e) { if (e instanceof SupabaseError) return unavailable(); throw e; }
+const description = 'Mattress and sleep articles by subject, from firmness, back pain and cooling to bedding, sleep tracking, bedroom design and deals.';
+const schema = hubSchema({
+  origin: SITE.origin, path: '/tags', name: 'Tags', description,
+  listId: 'taglist', listName: 'Mattress Unboxed article tags', items: tags.map((t) => ({ name: t.name, path: `/tags/${t.slug}` })), crumb: 'Tags',
+});
+---
+<ContentLayout title="Tags" description={description} schema={schema} noindex crumbs={[{ name: 'Home', href: '/' }, { name: 'Tags' }]}>
+  <header class="cpage__head">
+    <h1>Popular mattress tags</h1>
+    <p class="lead">Tags are specific topics we give to each article, such as back pain, cooling, budget buys and sleep tracking. Choose a tag to see every article on that topic.</p>
+  </header>
+  <ul class="title-list">{tags.map((t) => <li><a href={`/tags/${t.slug}`}><h2>{t.name}</h2></a></li>)}</ul>
+</ContentLayout>

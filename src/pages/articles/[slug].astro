@@ -1,0 +1,146 @@
+---
+// Article page, as the live template: title, byline and date, main image, intro, key takeaways, body,
+// verdict, FAQs, tags, category, the author and editor, then related articles from the same category.
+// Not carried over: the top banner (a sponsor placement, built with the sponsor slots) and the empty
+// table of contents (the live template has the script but no contents box).
+import ContentLayout from '../../components/content/ContentLayout.astro';
+import { getArticle, type AuthorCard } from '../../lib/data/articles';
+import { articleSchema } from '../../lib/seo/article-schema';
+import { unavailable, notFound, SupabaseError } from '../../lib/listing-page';
+import { asset, assetsInHtml } from '../../lib/assets';
+import { articleHtml, cleanHtml, plainText, ukDate } from '../../lib/format';
+
+const slug = Astro.params.slug ?? '';
+let a;
+try { a = await getArticle(slug); } catch (e) { if (e instanceof SupabaseError) return unavailable(); throw e; }
+if (!a) return notFound();
+
+const title = a.meta_title || a.title;
+const description = a.meta_description || plainText(a.intro_html).slice(0, 160);
+const rich = (h: string | null) => assetsInHtml(articleHtml(h));
+const intro = rich(a.intro_html);
+const takeaways = rich(a.key_takeaways_html);
+const body = rich(a.body_html);
+const verdict = rich(a.verdict_html);
+const faqHeading = rich(a.faq_heading_html);
+const faqs = a.faqs_html ? assetsInHtml(cleanHtml(a.faqs_html)) : a.faqs.map((f) => `<h3>${f.q}</h3><p>${f.a}</p>`).join('');
+const people = [
+  { role: 'Author', p: a.author },
+  { role: 'Edited by', p: a.editor },
+  { role: 'Medically reviewed by', p: a.medical_reviewer },
+].filter((x): x is { role: string; p: AuthorCard } => Boolean(x.p));
+const image = asset(a.main_image_url) ?? undefined;
+---
+<ContentLayout
+  title={title}
+  description={description}
+  image={image}
+  schema={articleSchema(a, description)}
+  crumbs={[{ name: 'Home', href: '/' }, { name: 'Articles', href: '/articles' }, { name: a.title }]}
+  narrow
+>
+  <header class="ahead">
+    <h1>{a.title}</h1>
+    <div class="byline p-sm">
+      {a.author && (
+        <span class="byline__who">
+          {a.author.image_url && <img src={asset(a.author.image_url)} alt="" width="32" height="32" />}
+          <span>By <a href="#author">{a.author.name}</a></span>
+        </span>
+      )}
+      {a.content_updated_at && <span>Article updated on <time datetime={a.content_updated_at}>{ukDate(a.content_updated_at)}</time></span>}
+    </div>
+  </header>
+
+  {image && (
+    <img class="ahero" src={image} alt={a.main_image_alt || ''} width="1200" height="675" fetchpriority="high" decoding="async" />
+  )}
+
+  {intro && <div class="article-rich lead-in" set:html={intro} />}
+  {takeaways && <div class="box box--takeaways article-rich" set:html={takeaways} />}
+  {body && <div class="article-rich" id="content" set:html={body} />}
+  {verdict && <div class="box box--verdict article-rich" set:html={verdict} />}
+
+  {faqs && (
+    <section class="faq" aria-label="Frequently asked questions">
+      {faqHeading && <div class="article-rich" set:html={faqHeading} />}
+      <div class="article-rich" set:html={faqs} />
+    </section>
+  )}
+
+  <footer class="afoot">
+    {a.tags.length > 0 && (
+      <div class="afoot__group">
+        <p class="label">Article tags</p>
+        <ul class="chips">{a.tags.map((t) => <li><a class="chip p-sm" href={`/tags/${t.slug}`}>{t.name}</a></li>)}</ul>
+      </div>
+    )}
+    {a.category && (
+      <div class="afoot__group">
+        <p class="label">Article category</p>
+        <a href={`/categories/${a.category.slug}`}>{a.category.name}</a>
+      </div>
+    )}
+    {people.length > 0 && (
+      <div class="people" id="author">
+        {people.map(({ role, p }) => (
+          <div class="person">
+            <div class="person__top">
+              {p.image_url && <img src={asset(p.image_url)} alt={p.image_alt || `${p.name} profile photo`} width="56" height="56" loading="lazy" />}
+              <div>
+                <p class="p-sm grey">{role}</p>
+                <a class="person__name" href={`/authors/${p.slug}`}><h3>{p.name}</h3></a>
+              </div>
+            </div>
+            {p.credentials && <p class="p-sm">{p.credentials}</p>}
+          </div>
+        ))}
+      </div>
+    )}
+  </footer>
+
+  <section slot="after" class="related">
+    <div class="container related__inner">
+      <h2>Related articles</h2>
+      {a.related.length > 0 && <ul>{a.related.map((r) => <li><a href={`/articles/${r.slug}`}>{r.title}</a></li>)}</ul>}
+      <a class="all" href="/articles">View all articles</a>
+    </div>
+  </section>
+</ContentLayout>
+<style>
+  .ahead { display: flex; flex-direction: column; align-items: center; gap: 1rem; text-align: center; }
+  .ahead h1 { margin: 0; text-wrap: balance; }
+  .byline { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.5rem 1.5rem; color: var(--color-slate-grey); }
+  .byline__who { display: inline-flex; align-items: center; gap: 0.5rem; }
+  .byline__who img { width: 2rem; height: 2rem; border-radius: 50%; object-fit: cover; }
+  .byline a { color: var(--color-black); text-decoration: underline; }
+  .ahero { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius-card); background: var(--color-off-white); }
+  .lead-in { font-size: var(--p-lg-size); }
+  .box { padding: var(--card-pad); border-radius: var(--radius-card); }
+  .box--takeaways { background: var(--color-light-blue); }
+  .box--verdict { background: var(--color-peach); }
+  .faq { display: flex; flex-direction: column; gap: 1rem; padding-top: 2rem; border-top: 1px solid var(--color-extra-light-grey); }
+  .faq :global(h2) { margin-top: 0; }
+  .afoot { display: flex; flex-direction: column; gap: 1.5rem; padding-top: 2rem; border-top: 1px solid var(--color-extra-light-grey); }
+  .afoot__group { display: flex; flex-direction: column; gap: 0.5rem; }
+  .afoot a { text-decoration: underline; }
+  .label { margin: 0; font-weight: var(--weight-semibold); }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; margin: 0; padding: 0; }
+  .chip { display: inline-block; padding: 0.25rem 0.75rem; border: 1px solid var(--color-light-grey); border-radius: var(--radius-pill); color: var(--color-black); text-decoration: none !important; }
+  .chip:hover { border-color: var(--color-black); }
+  .people { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; scroll-margin-top: 5rem; }
+  .person { display: flex; flex-direction: column; gap: 0.75rem; padding: var(--card-pad); border: 1px solid var(--color-extra-light-grey); border-radius: var(--radius-card); }
+  .person p { margin: 0; }
+  .person__top { display: flex; align-items: center; gap: 0.75rem; }
+  .person__top img { width: 3.5rem; height: 3.5rem; border-radius: 50%; object-fit: cover; flex: none; }
+  .person__name { color: var(--color-black); text-decoration: none !important; }
+  .person__name:hover h3 { text-decoration: underline; }
+  .person h3 { margin: 0; font-size: var(--p-body-size); }
+  .grey { color: var(--color-slate-grey); }
+  .related { background: var(--color-off-white); padding-block: var(--section-pad); }
+  .related__inner { display: flex; flex-direction: column; gap: 1rem; max-width: calc(50rem + 2 * var(--gutter)); }
+  .related h2 { margin: 0; }
+  .related ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; }
+  .related a { text-decoration: underline; }
+  .all { font-weight: var(--weight-semibold); }
+</style>

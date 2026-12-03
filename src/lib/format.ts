@@ -42,3 +42,17 @@ export function richOrText(value: string | null | undefined): string {
   if (s.startsWith('<')) return cleanHtml(s);
   return s.split(/\n\s*\n/).map((p) => `<p>${escapeHtml(p.trim()).replace(/\n/g, '<br>')}</p>`).join('');
 }
+
+/** Article rich text: cleaned, empty id attributes dropped, and every H2 given an id so sections can be linked to. */
+export function articleHtml(html: string | null | undefined): string {
+  const used = new Set<string>();
+  return cleanHtml(html)
+    .replace(/\s+id=""/g, '')
+    .replace(/<h2(\s[^>]*)?>([\s\S]*?)<\/h2>/g, (m, attrs = '', inner: string) => {
+      if (/\sid="/.test(attrs)) return m;
+      let id = plainText(inner).toLowerCase().replace(/&[a-z]+;/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'section';
+      for (let n = 2; used.has(id); n++) id = `${id.replace(/-\d+$/, '')}-${n}`;
+      used.add(id);
+      return `<h2${attrs} id="${id}">${inner}</h2>`;
+    });
+}

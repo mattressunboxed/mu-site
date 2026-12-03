@@ -1,0 +1,23 @@
+---
+// /categories: the article categories, as the live hub.
+import ContentLayout from '../../components/content/ContentLayout.astro';
+import { getCategories } from '../../lib/data/articles';
+import { hubSchema, unavailable, SupabaseError } from '../../lib/listing-page';
+import { SITE } from '../../config/site';
+
+let cats;
+try { cats = await getCategories(); } catch (e) { if (e instanceof SupabaseError) return unavailable(); throw e; }
+const description = 'Mattress buying guides, comparisons and sleep advice, grouped by topic: from bedding and sleep tech to bedroom set-up, health and seasonal sleep.';
+const schema = hubSchema({
+  origin: SITE.origin, path: '/categories', name: 'Categories', description,
+  listId: 'categorylist', listName: 'Mattress Unboxed article categories', items: cats.map((c) => ({ name: c.name, path: `/categories/${c.slug}` })), crumb: 'Categories',
+});
+---
+<ContentLayout title="Categories" description={description} schema={schema} crumbs={[{ name: 'Home', href: '/' }, { name: 'Categories' }]}>
+  <header class="cpage__head">
+    <h1>Mattress categories</h1>
+    <p class="lead">Choosing a mattress can feel daunting, and sleeping well once it arrives is a bigger subject still. Our articles are grouped by topic so you can select what matters to you, from picking a mattress and knowing where to buy it to the bedding on top and what the research says about sleep itself.</p>
+    <p class="lead">If you're looking to buy a new mattress, start with Buying Guides. If you already have a mattress and you're looking to improve sleep, start with Sleep &amp; Wellness.</p>
+  </header>
+  <ul class="title-list">{cats.map((c) => <li><a href={`/categories/${c.slug}`}><h2>{c.name}</h2></a></li>)}</ul>
+</ContentLayout>

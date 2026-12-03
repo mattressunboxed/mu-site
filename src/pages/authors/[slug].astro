@@ -1,0 +1,43 @@
+---
+// Author page, as the live template: photo, name, bio, job title and credentials, then their articles.
+import ContentLayout from '../../components/content/ContentLayout.astro';
+import { getAuthor, getArticles } from '../../lib/data/articles';
+import { authorSchema } from '../../lib/seo/article-schema';
+import { unavailable, notFound, SupabaseError } from '../../lib/listing-page';
+import { asset } from '../../lib/assets';
+import { cleanHtml } from '../../lib/format';
+
+const slug = Astro.params.slug ?? '';
+let u, articles;
+try { [u, articles] = await Promise.all([getAuthor(slug), getArticles()]); } catch (e) { if (e instanceof SupabaseError) return unavailable(); throw e; }
+if (!u) return notFound();
+const mine = articles.filter((a) => a.author_slug === u.slug);
+---
+<ContentLayout
+  title={`${u.name} | Author | Mattress Unboxed`}
+  description={u.bio ?? u.schema_bio ?? undefined}
+  schema={authorSchema(u)}
+  crumbs={[{ name: 'Home', href: '/' }, { name: 'Authors', href: '/authors' }, { name: u.name }]}
+>
+  <header class="cpage__head">
+    {u.image_url && <img class="photo" src={asset(u.image_url)} alt={u.image_alt || `${u.name} profile photo`} width="160" height="160" />}
+    <h1>{u.name}</h1>
+    {u.bio && <p class="lead">{u.bio}</p>}
+    {u.job_title && <p class="role">{u.job_title}</p>}
+    {u.credentials && <p>{u.credentials}</p>}
+    {u.also_writes_for_html && <div class="article-rich" set:html={cleanHtml(u.also_writes_for_html)} />}
+  </header>
+  {mine.length > 0 && (
+    <section class="list">
+      <h2>Articles by {u.name}</h2>
+      <ul>{mine.map((a) => <li><a href={`/articles/${a.slug}`}>{a.title}</a></li>)}</ul>
+    </section>
+  )}
+</ContentLayout>
+<style>
+  .photo { width: 10rem; height: 10rem; border-radius: 50%; object-fit: cover; }
+  .role { font-weight: var(--weight-semibold); margin-top: 0.75rem !important; }
+  .list h2 { margin: 0 0 1rem; }
+  .list ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; }
+  .list a { text-decoration: underline; }
+</style>

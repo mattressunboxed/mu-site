@@ -1,0 +1,36 @@
+---
+// /glossary: every term with its one-line definition, A to Z, as the live hub.
+import ContentLayout from '../../components/content/ContentLayout.astro';
+import { getGlossary } from '../../lib/data/articles';
+import { glossaryHubSchema } from '../../lib/seo/article-schema';
+import { unavailable, SupabaseError } from '../../lib/listing-page';
+
+let terms;
+try { terms = await getGlossary(); } catch (e) { if (e instanceof SupabaseError) return unavailable(); throw e; }
+---
+<ContentLayout
+  title="Mattress Glossary | Key Terms Explained | Mattress Unboxed"
+  description="Explore our comprehensive mattress glossary to understand key terms and make informed purchasing decisions. Find definitions for common mattress types, materials, and features."
+  schema={glossaryHubSchema(terms, 'Definitions for common mattress types, materials and features, explained in plain English.')}
+  crumbs={[{ name: 'Home', href: '/' }, { name: 'Glossary' }]}
+>
+  <header class="cpage__head">
+    <h1>Glossary</h1>
+    <p class="lead">Mattress specs are full of jargon, from spring counts to foam density. Knowing what the terms mean makes it easier to compare two mattresses and see what actually differs.</p>
+  </header>
+  <ul class="terms">
+    {terms.map((g) => (
+      <li><a href={`/glossary/${g.slug}`}><h2>{g.name}</h2></a>{g.description && <p class="p-sm">{g.description}</p>}</li>
+    ))}
+  </ul>
+</ContentLayout>
+<style>
+  .terms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; list-style: none; margin: 0; padding: 0; }
+  .terms li { display: flex; flex-direction: column; gap: 0.375rem; padding: var(--card-pad); border: 1px solid var(--color-extra-light-grey); border-radius: var(--radius-card); }
+  .terms h2 { margin: 0; font-size: var(--h3-size); }
+  .terms a { color: var(--color-black); text-decoration: none; }
+  .terms a:hover h2 { text-decoration: underline; }
+  .terms p { margin: 0; color: var(--color-slate-grey); }
+  @media (max-width: 991px) { .terms { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 499px) { .terms { grid-template-columns: minmax(0, 1fr); } }
+</style>

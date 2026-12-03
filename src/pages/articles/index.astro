@@ -1,0 +1,35 @@
+---
+// /articles: every published article, newest first, as the live hub.
+import ContentLayout from '../../components/content/ContentLayout.astro';
+import ArticleCard from '../../components/content/ArticleCard.astro';
+import { getArticles } from '../../lib/data/articles';
+import { hubSchema, unavailable, SupabaseError } from '../../lib/listing-page';
+import { SITE } from '../../config/site';
+
+let articles;
+try { articles = await getArticles(); } catch (e) { if (e instanceof SupabaseError) return unavailable(); throw e; }
+const schema = hubSchema({
+  origin: SITE.origin, path: '/articles', name: 'Mattress and Sleep Articles',
+  description: 'Our collection of articles on mattresses, sleep tips and buying guides.',
+  listId: 'articlelist', listName: 'Mattress Unboxed articles', items: articles.map((a) => ({ name: a.title, path: `/articles/${a.slug}` })), crumb: 'Articles',
+});
+---
+<ContentLayout
+  title="Helpful Mattress & Sleep Articles | Guides, Tips & Overviews"
+  description="Explore our extensive collection of articles on mattresses, sleep tips, buying guides, and more. Discover expert insights to enhance your sleep quality today!"
+  schema={schema}
+  crumbs={[{ name: 'Home', href: '/' }, { name: 'Articles' }]}
+>
+  <header class="cpage__head">
+    <h1>Mattress articles &amp; guides</h1>
+    <p class="lead">From mattress buying guides to understanding sleep, we've got you covered.</p>
+  </header>
+  <ul class="grid">
+    {articles.map((a) => <li><ArticleCard slug={a.slug} title={a.title} image={a.main_image_url} heading="h2" /></li>)}
+  </ul>
+</ContentLayout>
+<style>
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 1.5rem; list-style: none; margin: 0; padding: 0; }
+  @media (max-width: 991px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 499px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+</style>

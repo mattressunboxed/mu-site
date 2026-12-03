@@ -1,0 +1,47 @@
+---
+// /authors: everyone who writes or edits for Mattress Unboxed, as the live hub.
+import ContentLayout from '../../components/content/ContentLayout.astro';
+import { getAuthors } from '../../lib/data/articles';
+import { hubSchema, unavailable, SupabaseError } from '../../lib/listing-page';
+import { asset } from '../../lib/assets';
+import { cleanHtml } from '../../lib/format';
+import { SITE } from '../../config/site';
+
+let authors;
+try { authors = await getAuthors(); } catch (e) { if (e instanceof SupabaseError) return unavailable(); throw e; }
+const description = 'Meet the writers behind Mattress Unboxed. Every article and guide carries a named author, with their experience and published work set out in full.';
+const schema = hubSchema({
+  origin: SITE.origin, path: '/authors', name: 'Our Authors', description,
+  listId: 'authorlist', listName: 'Mattress Unboxed authors', items: authors.map((u) => ({ name: u.name, path: `/authors/${u.slug}` })), crumb: 'Authors',
+});
+---
+<ContentLayout title="Our Authors | Who Writes Mattress Unboxed Articles?" description={description} schema={schema} crumbs={[{ name: 'Home', href: '/' }, { name: 'Authors' }]}>
+  <header class="cpage__head">
+    <h1>Mattress Unboxed authors</h1>
+    <p class="lead">Every guide and comparison on Mattress Unboxed is created by our team. Richard Plumridge writes them, and Jo Plumridge, a consumer journalist with more than 20 years' experience, edits them.</p>
+  </header>
+  <ul class="authors">
+    {authors.map((u) => (
+      <li class="au">
+        {u.image_url && <img src={asset(u.image_url)} alt="" width="120" height="120" loading="lazy" />}
+        <div class="au__text">
+          <p class="p-sm grey">{u.job_title}</p>
+          <a href={`/authors/${u.slug}`}><h2>{u.name}</h2></a>
+          {u.credentials && <p>{u.credentials}</p>}
+          {u.also_writes_for_html && <div class="article-rich" set:html={cleanHtml(u.also_writes_for_html)} />}
+        </div>
+      </li>
+    ))}
+  </ul>
+</ContentLayout>
+<style>
+  .authors { display: flex; flex-direction: column; gap: 2rem; list-style: none; margin: 0; padding: 0; max-width: 46rem; }
+  .au { display: flex; gap: 1.5rem; align-items: flex-start; }
+  .au img { width: 7.5rem; height: 7.5rem; border-radius: 50%; object-fit: cover; flex: none; }
+  .au__text { display: flex; flex-direction: column; gap: 0.5rem; min-width: 0; }
+  .au__text p, .au h2 { margin: 0; }
+  .au a { color: var(--color-black); text-decoration: none; }
+  .au a:hover h2 { text-decoration: underline; }
+  .grey { color: var(--color-slate-grey); }
+  @media (max-width: 499px) { .au { flex-direction: column; } }
+</style>

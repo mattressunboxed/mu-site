@@ -136,8 +136,36 @@ for (const [path, h1, link] of hubs) {
   check(res.status === 200 && body.includes(`>${h1}</h1>`) && body.includes(`href="${link}"`) && /"@type":"ItemList"/.test(body), `${path} hub returns 200 with its H1, links and ItemList`);
 }
 
+// Articles, authors, categories, tags and glossary (real Supabase data)
+const ldTypes = (h) => [...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap((m) => { try { return (JSON.parse(m[1])['@graph'] || []).map((n) => n['@type']); } catch { return ['(bad json)']; } });
+const noWebflow = (h) => !/(cdn\.prod\.website-files\.com|uploads-ssl\.webflow\.com)\//.test(h);
+const ah = await get('/articles'); const ahHtml = await ah.text();
+check(ah.status === 200 && /<h1[^>]*>Mattress articles &amp; guides<\/h1>/.test(ahHtml), '/articles has the live H1');
+check((ahHtml.match(/href="\/articles\/[a-z0-9-]+"/g) || []).length >= 10, '/articles lists the published articles');
+const ap = await get('/articles/best-mattress-for-back-pain-uk'); const apHtml = await ap.text();
+check(ap.status === 200 && (apHtml.match(/<h1[\s>]/g) || []).length === 1 && /<h1[^>]*>Best mattress for back pain \(UK\)<\/h1>/.test(apHtml), 'article page has one H1, the article title');
+check(/<title>Best mattress for back pain UK: picks and evidence<\/title>/.test(apHtml), 'article page title is its SEO title');
+check(ldTypes(apHtml).includes('Article') && /"author":\{"@type":"Person"/.test(apHtml) && !/FAQPage/.test(apHtml), 'article page has Article schema with its author, and no FAQPage');
+check(/Article updated on <time datetime="[^"]+"[^>]*>\d{1,2} [A-Z][a-z]+ \d{4}<\/time>/.test(apHtml), 'article page shows "Article updated on" in the site date style');
+check(/<table/.test(apHtml) && /Frequently asked questions/.test(apHtml) && /id="author"/.test(apHtml) && /Related articles/.test(apHtml), 'article page has its table, FAQs, author and related articles');
+check(/href="\/tags\/back-pain"/.test(apHtml) && /href="\/categories\/buying-guides"/.test(apHtml), 'article page links its tags and category');
+check(noWebflow(apHtml), 'article page loads nothing from Webflow');
+check((await get('/articles/this-article-does-not-exist')).status === 404, 'unknown article returns 404');
+const auHtml = await (await get('/authors/richard-plumridge')).text();
+check(ldTypes(auHtml).includes('ProfilePage') && /href="\/articles\/[a-z0-9-]+"/.test(auHtml), 'author page has ProfilePage schema and lists their articles');
+const caHtml = await (await get('/categories/buying-guides')).text();
+check((caHtml.match(/href="\/articles\/[a-z0-9-]+"/g) || []).length >= 3 && ldTypes(caHtml).includes('CollectionPage'), 'category page lists its articles');
+const tgHtml = await (await get('/tags/back-pain')).text();
+check(/<meta name="robots" content="noindex/.test(tgHtml) && /href="\/articles\/best-mattress-for-back-pain-uk"/.test(tgHtml), 'tag page is noindex (as live) and lists its articles');
+const glHtml = await (await get('/glossary')).text();
+check(ldTypes(glHtml).includes('DefinedTermSet') && (glHtml.match(/href="\/glossary\/[a-z0-9-]+"/g) || []).length >= 20, '/glossary lists every term with DefinedTermSet schema');
+const gtHtml = await (await get('/glossary/pressure-relief')).text();
+check(ldTypes(gtHtml).includes('DefinedTerm') && /Other glossary terms/.test(gtHtml), 'glossary term has DefinedTerm schema and related terms');
+check((await get('/glossary/this-term-does-not-exist')).status === 404, 'unknown glossary term returns 404');
+
 // The visible breadcrumb matches the BreadcrumbList schema on every template
-const crumbPages = ['/mattress/simba-hybrid-mattress', '/mattresses/simba-hybrid-mattress-uk-king', '/mattresses', '/brands', '/brands/simba', '/retailers', '/retailers/dreams', '/firmness', '/firmness/medium-firm', '/mattress-type', '/mattress-type/hybrid', '/sleeping-positions', '/sleeping-positions/side-sleeping', '/mattress-sizes', '/mattress-sizes/uk-king'];
+const crumbPages = ['/mattress/simba-hybrid-mattress', '/mattresses/simba-hybrid-mattress-uk-king', '/mattresses', '/brands', '/brands/simba', '/retailers', '/retailers/dreams', '/firmness', '/firmness/medium-firm', '/mattress-type', '/mattress-type/hybrid', '/sleeping-positions', '/sleeping-positions/side-sleeping', '/mattress-sizes', '/mattress-sizes/uk-king',
+  '/articles', '/articles/best-mattress-for-back-pain-uk', '/authors', '/authors/richard-plumridge', '/categories', '/categories/buying-guides', '/tags', '/tags/back-pain', '/glossary', '/glossary/pressure-relief'];
 const unescape = (t) => t.replace(/&amp;/g, '&').replace(/&#39;|&#x27;/g, "'").replace(/&quot;/g, '"').replace(/<[^>]+>/g, '').trim();
 for (const path of crumbPages) {
   const body = await (await get(path)).text();

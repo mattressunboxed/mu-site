@@ -1,0 +1,184 @@
+[
+ {
+  "slug": "back-pain",
+  "name": "Back Pain",
+  "intro_html": "<p>No mattress cures back pain, whatever the marketing says, but the right one can make it easier to get comfortable. If the pain persists, your GP is the right first stop.</p>",
+  "content_updated_at": "2026-09-23T09:59:51.559+00:00",
+  "article_count": 1
+ },
+ {
+  "slug": "bedding",
+  "name": "Bedding",
+  "intro_html": "<p>The right duvet tog and pillow can make a noticeable difference to comfort, particularly if you tend to run hot or cold. Our bedding articles explain what the labels mean and which details are worth paying for.</p>",
+  "content_updated_at": "2026-09-23T09:40:28.879+00:00",
+  "article_count": 0
+ },
+ {
+  "slug": "bedroom-design",
+  "name": "Bedroom Design",
+  "intro_html": "<p>A restful bedroom comes down to a few basics, and two of the most important are how dark it gets and how quiet it stays. Neither needs a big budget to improve.</p>",
+  "content_updated_at": "2026-09-23T09:40:28.877+00:00",
+  "article_count": 0
+ },
+ {
+  "slug": "best-of",
+  "name": "Best Of",
+  "intro_html": "<p>Best-of lists narrow the field to a handful of mattresses for a particular need or budget. Each pick comes with the reason it made the list and a note on who it won't suit.</p>",
+  "content_updated_at": "2026-09-23T09:40:28.881+00:00",
+  "article_count": 6
+ },
+ {
+  "slug": "brand-comparisons",
+  "name": "Brand Comparisons",
+  "intro_html": "<p>Comparing two brands side by side is often the quickest way to decide between them. For model-against-model match-ups with prices and a clear verdict, head to our <a href=\"/comparisons\">mattress comparisons</a>.</p>",
+  "content_updated_at": "2026-09-23T09:40:28.879+00:00",
+  "article_count": 0
+ },
+ {
+  "slug": "budget-value",
+  "name": "Budget & Value",
+  "intro_html": "<p>A cheaper mattress can be a smart buy, provided you know where the savings come from. We look at what you give up at lower prices and where the real value lies.</p>",
+  "content_updated_at": "2026-09-23T09:40:28.88+00:00",
+  "article_count": 2
+ },
+ {
+  "slug": "buying-advice",
+  "name": "Buying Advice",
+  "intro_html": "<p>Good buying advice covers the details that are easy to overlook, like what a trial period really includes or how to read a specification, so fewer things catch you out after delivery.</p>",
+  "content_updated_at": "2026-09-23T09:40:28.889+00:00",
+  "article_count": 8
+ },
+ {
+  "slug": "cooling-temperature",
+  "name": "Cooling & Temperature",
+  "intro_html": "<p>If you sleep hot, the cause can be the mattress itself or everything around it, from the duvet to the temperature of the room. We look at both, and our guide to <a href=\"/mattress-type/cooling-mattress\">cooling mattresses</a> covers which builds sleep cooler and why.</p>",
+  "content_updated_at": "2026-09-23T09:40:28.879+00:00",
+  "article_count": 0
+ },
+ {
+  "slug": "deals-discounts",
+  "name": "Deals & Discounts",
+  "intro_html": "<p>A sale price is only a deal if the mattress was really priced higher before it. A \"was\" price isn't always what the mattress normally sold for, so it pays to check before you buy.</p>",
+  "content_updated_at": "2026-09-23T09:59:51.557+00:00",
+  "article_count": 2
+ },
+ {
+  "slug": "firmness",
+  "name": "Firmness",
+  "intro_html": "<p>Firmness decides how much a mattress gives beneath you, and the right level depends largely on your weight and how you sleep. You can browse mattresses at every level in our <a href=\"/firmness\">firmness guide</a>.</p>",
+  "content_updated_at": "2026-09-23T09:40:28.88+00:00",
+  "article_count": 3
+ },
+ {
+  "slug": "lifestyle-routines",
+  "name": "Lifestyle & Routines",
+  "intro_html": "<p>Small everyday habits shape how well you sleep, from when you wind down to how you spend the hour before bed, and most of them cost nothing to change.</p>",
+  "content_updated_at": "2026-09-23T09:59:51.557+00:00",
+  "article_count": 0
+ },
+ {
+  "slug": "lighting",
+  "name": "Lighting",
+  "intro_html": "<p>Light is the main cue your body clock uses to tell night from day, so the lighting you use in the evening can affect how easily you fall asleep. Our articles look at blue versus warm light and whether sleep lights and smart bulbs are worth buying.</p>",
+  "content_updated_at": "2026-09-23T09:59:51.558+00:00",
+  "article_count": 0
+ },
+ {
+  "slug": "mattress-sizes",
+  "name": "Mattress Sizes",
+  "intro_html": "<p>UK and EU mattress sizes don't always line up, and a few centimetres can decide whether a mattress fits your bed frame. For every size with its exact dimensions, see our <a href=\"/mattress-sizes\">mattress sizes guide</a>.</p>",
+  "content_updated_at": "2026-09-23T09:40:28.889+00:00",
+  "article_count": 0
+ },
+ {
+  "slug": "mattress-types",
+  "name": "Mattress Types",
+  "intro_html": "<p>Memory foam, pocket sprung, hybrid and latex mattresses feel and behave very differently. For a closer look at each type, with current UK prices, visit our <a href=\"/mattress-type\">mattress types guide</a>.</p>",
+  "content_updated_at": "2026-09-23T09:40:28.88+00:00",
+  "article_count": 3
+ },
+ {
+  "slug": "mental-health",
+  "name": "Mental Health",
+  "intro_html": "<p>Sleep and mental health are closely connected, and a run of bad nights can affect your mood as much as low mood can affect your sleep. If you're struggling, speak to your GP, or call Samaritans free on 116 123, day or night.</p>",
+  "content_updated_at": "2026-09-23T09:59:51.559+00:00",
+  "article_count": 0
+ },
+ {
+  "slug": "retailers",
+  "name": "Retailers",
+  "intro_html": "<p>Where you buy a mattress affects more than the price, since delivery and returns terms vary between retailers too. For a closer look at any of them, browse <a href=\"/retailers\">our UK retail partners</a>.</p>",
+  "content_updated_at": "2026-09-23T09:40:28.876+00:00",
+  "article_count": 3
+ },
+ {
+  "slug": "seasonal",
+  "name": "Seasonal",
+  "intro_html": "<p>Hot summer nights and dark winter mornings each disrupt sleep in their own way. Seasonal articles look at how to adjust your bedding and routine as the year turns.</p>",
+  "content_updated_at": "2026-09-23T09:40:28.876+00:00",
+  "article_count": 1
+ },
+ {
+  "slug": "sleep-accessories",
+  "name": "Sleep Accessories",
+  "intro_html": "<p>Pillows, toppers, eye masks and earplugs can all make a difference to how you sleep. We explain what each one does and whether it's worth the money.</p>",
+  "content_updated_at": "2026-09-23T09:40:28.879+00:00",
+  "article_count": 0
+ },
+ {
+  "slug": "sleep-health",
+  "name": "Sleep Health",
+  "intro_html": "<p>Sleep affects both body and mind, from your mood to how well your body recovers. If it's affecting your health, speak to your GP.</p>",
+  "content_updated_at": "2026-09-23T09:59:51.559+00:00",
+  "article_count": 3
+ },
+ {
+  "slug": "sleep-science",
+  "name": "Sleep Science",
+  "intro_html": "<p>Sleep science looks at what happens in your body and brain overnight and why it matters for the day that follows. Some findings are well established while others are still early, and it helps to know which is which before you change your routine.</p>",
+  "content_updated_at": "2026-09-23T09:59:51.559+00:00",
+  "article_count": 3
+ },
+ {
+  "slug": "sleep-tips",
+  "name": "Sleep Tips",
+  "intro_html": "<p>The most useful sleep tips tend to be the simplest, such as keeping regular hours and a dark, quiet bedroom, and most need nothing more than a change of habit.</p>",
+  "content_updated_at": "2026-09-23T09:40:28.878+00:00",
+  "article_count": 3
+ },
+ {
+  "slug": "sleep-tracking",
+  "name": "Sleep Tracking",
+  "intro_html": "<p>Sleep tracking can be a useful nudge towards better habits, or a source of worry if you take every score to heart. Our articles look at how accurate the numbers are and how to use them sensibly.</p>",
+  "content_updated_at": "2026-09-23T09:59:51.558+00:00",
+  "article_count": 0
+ },
+ {
+  "slug": "sleeping-positions",
+  "name": "Sleeping Positions",
+  "intro_html": "<p>The way you sleep changes what you need from a mattress, particularly how much it should give at the shoulder and hip. Our <a href=\"/sleeping-positions\">sleeping positions guide</a> matches each position to the firmness that tends to suit it.</p>",
+  "content_updated_at": "2026-09-23T09:40:28.88+00:00",
+  "article_count": 1
+ },
+ {
+  "slug": "smart-home",
+  "name": "Smart Home",
+  "intro_html": "<p>Smart bulbs and thermostats can automate parts of a bedtime routine, such as dimming the lights and cooling the room. We look at which gadgets genuinely help and which just add another screen to the bedroom.</p>",
+  "content_updated_at": "2026-09-23T09:40:28.877+00:00",
+  "article_count": 0
+ },
+ {
+  "slug": "smart-mattresses",
+  "name": "Smart Mattresses",
+  "intro_html": "<p>Smart mattresses can adjust their temperature and report on your sleep, often at a steep price. We look at what they actually measure and who would get enough from one to justify the cost.</p>",
+  "content_updated_at": "2026-09-23T09:40:28.878+00:00",
+  "article_count": 0
+ },
+ {
+  "slug": "wearables",
+  "name": "Wearables",
+  "intro_html": "<p>Smart rings and watches now estimate how long and how well you sleep. How far to trust those estimates depends on the device, and some are a lot closer to the mark than others.</p>",
+  "content_updated_at": "2026-09-23T09:59:51.558+00:00",
+  "article_count": 0
+ }
+]

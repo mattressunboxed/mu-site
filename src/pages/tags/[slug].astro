@@ -1,0 +1,31 @@
+---
+// Tag page, as the live template (noindex, as live): name, intro, then its articles, newest first.
+import ContentLayout from '../../components/content/ContentLayout.astro';
+import { getTag, getArticles } from '../../lib/data/articles';
+import { collectionSchema, unavailable, notFound, SupabaseError } from '../../lib/listing-page';
+import { cleanHtml } from '../../lib/format';
+import { SITE } from '../../config/site';
+
+const slug = Astro.params.slug ?? '';
+let t, articles;
+try { [t, articles] = await Promise.all([getTag(slug), getArticles()]); } catch (e) { if (e instanceof SupabaseError) return unavailable(); throw e; }
+if (!t) return notFound();
+const list = articles.filter((a) => a.tag_slugs.includes(t.slug));
+const schema = collectionSchema({
+  origin: SITE.origin, path: `/tags/${t.slug}`, name: t.name, dateModified: t.content_updated_at,
+  crumbs: [{ name: 'Home', path: '/' }, { name: 'Tags', path: '/tags' }, { name: t.name }],
+});
+---
+<ContentLayout
+  title={`${t.name} Articles | Mattress Unboxed`}
+  description={`Every Mattress Unboxed article tagged ${t.name}`}
+  schema={schema}
+  noindex
+  crumbs={[{ name: 'Home', href: '/' }, { name: 'Tags', href: '/tags' }, { name: t.name }]}
+>
+  <header class="cpage__head">
+    <h1>{t.name}</h1>
+    {t.intro_html && <div class="article-rich" set:html={cleanHtml(t.intro_html)} />}
+  </header>
+  <ul class="title-list">{list.map((a) => <li><a href={`/articles/${a.slug}`}><h2>{a.title}</h2></a></li>)}</ul>
+</ContentLayout>

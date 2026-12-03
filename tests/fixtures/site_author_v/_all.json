@@ -1,0 +1,50 @@
+[
+ {
+  "slug": "jo-plumridge",
+  "name": "Jo Plumridge",
+  "job_title": "Contributing Editor",
+  "credentials": "Consumer journalist, 20 years. Writes on sleep and home for The Telegraph, TechRadar and Expert Reviews.",
+  "bio": "Jo Plumridge is a freelance journalist and photographer with more than 20 years of experience writing for magazines, books and websites. She covers sleep and interior design alongside home and technology product reviews, and her mattress and sleep writing appears in The Telegraph, TechRadar and Expert Reviews. Her published work includes buying guides to organic, luxury and large-size mattresses, mattress toppers and pillows, alongside individual mattress reviews and sleep science explainers.",
+  "schema_bio": "Freelance consumer journalist with over 20 years of experience covering sleep, mattresses, interior design and home technology for The Telegraph, TechRadar and Expert Reviews.",
+  "image_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/6a71de45852573898ceb1c6a_jo-plumridge.jpg",
+  "image_alt": "Jo Plumridge profile photo",
+  "same_as": [
+   "https://www.telegraph.co.uk/authors/j/jk-jo/jo-plumridge/",
+   "https://www.techradar.com/author/jo-plumridge",
+   "https://www.expertreviews.co.uk/author/jo-plumridge",
+   "https://www.linkedin.com/in/jo-plumridge-2067bb/"
+  ],
+  "knows_about": [
+   "Mattresses",
+   "Sleep",
+   "Bedding",
+   "Interior design",
+   "Consumer product testing"
+  ],
+  "also_writes_for_html": "<ul><li><a href=\"https://www.telegraph.co.uk/authors/j/jk-jo/jo-plumridge/\" rel=\"noopener\" target=\"_blank\">The Telegraph</a></li><li><a href=\"https://www.techradar.com/author/jo-plumridge\" rel=\"noopener\" target=\"_blank\">TechRadar</a></li><li><a href=\"https://www.expertreviews.co.uk/author/jo-plumridge\" rel=\"noopener\" target=\"_blank\">Expert Reviews</a></li></ul>",
+  "webflow_created_at": "2026-08-04T09:40:36.621+00:00",
+  "content_updated_at": "2026-08-04T16:26:29.588+00:00"
+ },
+ {
+  "slug": "richard-plumridge",
+  "name": "Richard Plumridge",
+  "job_title": "Co-founder",
+  "credentials": "Co-founder of Mattress Unboxed. Researches and compares UK mattress brands.",
+  "bio": "Richard Plumridge is the co-founder of Mattress Unboxed. He has been researching and comparing mattresses since 2018, and started Mattress Unboxed in 2020 to give buyers the independent, jargon-free comparison he couldn't find when shopping for his own. He has no commercial ties to any mattress manufacturer. Richard isn't a medical professional, so where our articles touch on health we cite recognised sources and recommend speaking to your GP.",
+  "schema_bio": "Co-founder of Mattress Unboxed. Researches and compares UK mattress brands to help buyers find the right mattress, with no commercial ties to any manufacturer.",
+  "image_url": "https://cdn.prod.website-files.com/5db6ec436711da5d3cff367e/5e297ce5ff92075c10991229_Rich_profile.jpg",
+  "image_alt": "Richard Plumridge profile photo",
+  "same_as": [
+   "https://www.linkedin.com/in/richard-plumridge-b395a72/"
+  ],
+  "knows_about": [
+   "Mattresses",
+   "Sleep",
+   "Mattress brands",
+   "Bedding"
+  ],
+  "also_writes_for_html": null,
+  "webflow_created_at": "2019-11-01T15:03:39.866+00:00",
+  "content_updated_at": "2026-10-16T19:47:36.499+00:00"
+ }
+]
