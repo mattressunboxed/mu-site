@@ -79,6 +79,8 @@ export interface Variant {
   who_for: string | null;
   who_not: string | null;
   updated_at: string;
+  /** When the page's own copy last changed; never moved by price runs. Shown as "last updated" and used as dateModified. */
+  content_updated_at: string | null;
   model: {
     id: string; slug: string; name: string; short_name: string | null; hero_intro: string | null;
     hero_highlights: string | null; image_url: string | null; image_alt: string | null; mu_score: number | null;

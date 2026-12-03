@@ -65,6 +65,10 @@ check(/How firm does it feel\?/.test(mpHtml) && /typically feels/.test(mpHtml) &
 check(/Other mattresses from Simba/.test(mpHtml) && /Similar mattresses to the Simba Hybrid Mattress/.test(mpHtml), 'model page has brand and similar mattress cards');
 check(!/(cdn\.prod\.website-files\.com|uploads-ssl\.webflow\.com)\//.test(mpHtml), 'model page loads nothing from Webflow');
 check(!/FAQPage/.test(mpHtml), 'model page has no FAQPage schema');
+// Task 189: the "last updated" date is the content date, not the price run, and matches dateModified.
+const mpUpdated = mpHtml.match(/This page was last updated on <time datetime="([^"]+)">(\d{1,2} [A-Z][a-z]+ \d{4})<\/time>/);
+check(Boolean(mpUpdated), 'model page shows "This page was last updated on" in the site date style');
+check(Boolean(mpUpdated) && mpHtml.includes(`"dateModified":"${mpUpdated[1]}"`), 'model page dateModified is the same content date');
 const mnope = await get('/mattress/this-mattress-does-not-exist');
 check(mnope.status === 404, 'unknown model page returns 404');
 

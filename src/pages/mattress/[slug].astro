@@ -23,7 +23,7 @@ import type { SizeLink } from '../../lib/data/variant';
 import { SupabaseError } from '../../lib/supabase';
 import { modelSchema } from '../../lib/seo/model-schema';
 import { asset, assetsInHtml } from '../../lib/assets';
-import { cleanHtml, richOrText } from '../../lib/format';
+import { cleanHtml, richOrText, ukDate } from '../../lib/format';
 
 const slug = Astro.params.slug ?? '';
 let m;
@@ -253,6 +253,8 @@ const notFor = assetsInHtml(richOrText(m.not_right_for));
             <p class="p-sm ask">Couldn't find an answer to your question? <a href="/contact-us">Send us a message</a></p>
           </Accordion>
         )}
+
+        {m.content_updated_at && <p class="p-sm updated">This page was last updated on <time datetime={m.content_updated_at}>{ukDate(m.content_updated_at)}</time></p>}
       </div>
 
       {available && (
@@ -334,4 +336,5 @@ const notFor = assetsInHtml(richOrText(m.not_right_for));
     .content { gap: 2.5rem; }
     .cards, .cmp-grid { grid-template-columns: minmax(0, 1fr); }
   }
+  .updated { margin: 0; color: var(--color-slate-grey); }
 </style>

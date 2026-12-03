@@ -24,6 +24,14 @@ export function gbp(n: number | null | undefined): string {
   return '£' + n.toLocaleString('en-GB', { minimumFractionDigits: pence ? 2 : 0, maximumFractionDigits: 2 });
 }
 
+/** "16 November 2026" (the site date style) from an ISO timestamp, in UK time. */
+export function ukDate(iso: string | null | undefined): string {
+  if (!iso) return '';
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return '';
+  return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/London' });
+}
+
 const escapeHtml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 /** A CMS field that may be rich text or plain text: rich text is cleaned, plain text is escaped

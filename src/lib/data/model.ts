@@ -56,6 +56,8 @@ export interface Model {
   image_url: string | null;
   image_alt: string | null;
   updated_at: string;
+  /** When the page's own copy last changed; never moved by price runs. Shown as "last updated" and used as dateModified. */
+  content_updated_at: string | null;
   is_available: boolean;
   from_price: number | null;
   from_price_text: string | null;

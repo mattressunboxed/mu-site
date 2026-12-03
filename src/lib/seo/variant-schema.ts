@@ -36,7 +36,7 @@ export function variantSchema(v: Variant): Record<string, unknown>[] {
       '@type': 'WebPage',
       '@id': '#webpage',
       url,
-      dateModified: v.updated_at,
+      dateModified: v.content_updated_at ?? undefined,
       inLanguage: 'en-GB',
       isPartOf: { '@id': WEBSITE_ID },
       publisher: { '@id': ORGANIZATION_ID },

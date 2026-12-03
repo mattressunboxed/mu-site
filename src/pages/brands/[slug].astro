@@ -37,7 +37,7 @@ const schema = collectionSchema({
   path: base,
   name: `${name} mattresses`,
   description: b.meta_description,
-  dateModified: b.updated_at,
+  dateModified: b.content_updated_at,
   crumbs: [{ name: 'Home', path: '/' }, { name: 'Brands', path: '/brands' }, { name }],
   about: { '@type': 'Brand', '@id': `${O}${base}#brand`, name },
 });

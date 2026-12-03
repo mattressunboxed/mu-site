@@ -18,6 +18,7 @@ export interface BrandPage {
   delivery_text: string | null;
   faqs: { q: string; a: string }[];
   updated_at: string | null;
+  content_updated_at: string | null;
   model_count: number;
   similar_brands: { slug: string; name: string; logo_url: string | null }[];
   comparisons: ComparisonLink[];
@@ -35,6 +36,7 @@ export interface RetailerPage {
   about_html: string | null;
   visit_url: string | null;
   updated_at: string | null;
+  content_updated_at: string | null;
   model_count: number;
 }
 

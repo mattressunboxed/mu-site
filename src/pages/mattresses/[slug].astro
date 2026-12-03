@@ -17,7 +17,7 @@ import { getVariant } from '../../lib/data/variant';
 import { SupabaseError } from '../../lib/supabase';
 import { variantSchema } from '../../lib/seo/variant-schema';
 import { asset, assetsInHtml } from '../../lib/assets';
-import { cleanHtml } from '../../lib/format';
+import { cleanHtml, ukDate } from '../../lib/format';
 
 const slug = Astro.params.slug ?? '';
 let v;
@@ -215,6 +215,8 @@ const hasDims = Boolean(v.size.width_cm && v.size.length_cm);
             </div>
           </Accordion>
         )}
+
+        {v.content_updated_at && <p class="p-sm updated">This page was last updated on <time datetime={v.content_updated_at}>{ukDate(v.content_updated_at)}</time></p>}
       </div>
 
       <aside class="sidebar" aria-label="Price summary">
@@ -305,4 +307,5 @@ const hasDims = Boolean(v.size.width_cm && v.size.length_cm);
     .content { gap: 2.5rem; }
     .who, .cards, .size-list { grid-template-columns: minmax(0, 1fr); }
   }
+  .updated { margin: 0; color: var(--color-slate-grey); }
 </style>

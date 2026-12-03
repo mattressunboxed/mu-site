@@ -35,7 +35,7 @@ export function modelSchema(m: Model): Record<string, unknown>[] {
       '@type': 'WebPage',
       '@id': '#webpage',
       url,
-      dateModified: m.updated_at,
+      dateModified: m.content_updated_at ?? undefined,
       inLanguage: 'en-GB',
       isPartOf: { '@id': WEBSITE_ID },
       publisher: { '@id': ORGANIZATION_ID },
