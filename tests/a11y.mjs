@@ -13,7 +13,9 @@ const PAGES = ['/', '/mattresses', '/mattress/simba-hybrid-mattress', '/mattress
   '/categories/buying-guides', '/tags/back-pain', '/glossary', '/glossary/pressure-relief', '/comparisons', '/comparisons/mattress-comparisons',
   '/comparisons/mattress-comparisons/simba-vs-tempur-mattress-review', '/comparisons/compare'];
 
-const browser = await chromium.launch();
+// In CI this uses the Google Chrome already installed on GitHub's machines (A11Y_CHANNEL=chrome), so
+// nothing is downloaded; locally it uses Playwright's own Chromium.
+const browser = await chromium.launch(process.env.A11Y_CHANNEL ? { channel: process.env.A11Y_CHANNEL } : {});
 let failed = 0;
 for (const path of PAGES) {
   for (const [w, h, label] of [[1280, 900, 'desktop'], [390, 844, 'phone']]) {

@@ -26,8 +26,15 @@ jobs:
       - name: Accessibility check (axe-core, headings, IDs, alt text on every template)
         run: |
           npm install --no-save playwright@1.49.1 axe-core@4.10.2
-          npx playwright install --with-deps chromium
-          node tests/a11y.mjs http://localhost:4329
+          # Use the runner's own Google Chrome so nothing is downloaded (Ubuntu's mirrors can be very slow).
+          # Only if a runner ever lacks Chrome does it fall back to downloading Playwright's Chromium.
+          if command -v google-chrome >/dev/null; then
+            google-chrome --version
+            A11Y_CHANNEL=chrome node tests/a11y.mjs http://localhost:4329
+          else
+            npx playwright install --with-deps chromium
+            node tests/a11y.mjs http://localhost:4329
+          fi
       - name: Preview log
         if: failure()
         run: cat preview.log | tail -60
