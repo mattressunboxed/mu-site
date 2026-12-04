@@ -1,8 +1,8 @@
 ---
-// Gallery (Figma 91:3451): square, white ground, light border. Desktop: one image at a time with
+// Gallery (Figma 91:3451): square, white ground, light border; each photo fills its card (cover), as live. Desktop: one image at a time with
 // arrows. Phones: swipe (scroll snap); with more than one image the next one peeks in from the
-// screen edge instead of arrows or dots. The box is the same height either way, so pages with one
-// image and pages with several line up the same.
+// screen edge instead of arrows or dots. Every card is square, like live, so on phones a gallery
+// with several images is a little shorter (85% of the width) than one with a single image.
 import Icon from '../Icon.astro';
 import { asset } from '../../lib/assets';
 interface Props { images: { url: string; alt: string }[] }
@@ -29,7 +29,7 @@ const many = images.length > 1;
   .gallery__track { position: relative; display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: var(--radius-card); }
   .gallery__track::-webkit-scrollbar { display: none; }
   .gallery__slide { flex: 0 0 100%; margin: 0; scroll-snap-align: start; display: grid; place-items: center; overflow: hidden; border: 1px solid var(--color-extra-light-grey); border-radius: var(--radius-card); background: var(--color-white); }
-  .gallery__slide img { width: 100%; height: 100%; object-fit: contain; }
+  .gallery__slide img { width: 100%; height: 100%; object-fit: cover; }
   .gallery__nav { position: absolute; top: 50%; translate: 0 -50%; display: grid; place-items: center; width: 2rem; height: 2rem; border: 0; border-radius: 50%; background: var(--color-white); box-shadow: 0 1px 4px rgb(8 8 9 / 0.12); cursor: pointer; }
   .gallery__nav--prev { left: 0.75rem; }
   .gallery__nav--next { right: 0.75rem; }
@@ -37,7 +37,9 @@ const many = images.length > 1;
     .gallery__nav { display: none; }
     /* Several images: the track runs to both screen edges so the next (and previous) image peeks in. */
     .gallery--many .gallery__track { gap: 0.75rem; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); border-radius: 0; }
-    .gallery--many .gallery__slide { flex-basis: 85%; }
+    .gallery--many { aspect-ratio: auto; }
+    .gallery--many .gallery__track { height: auto; }
+    .gallery--many .gallery__slide { flex-basis: 85%; aspect-ratio: 1; }
   }
 </style>
 <script>

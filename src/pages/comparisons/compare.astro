@@ -310,7 +310,7 @@ const WAS = 'Was ';
   .heads .col { display: flex; flex-direction: column; gap: 0.5rem; }
   .change { align-self: flex-start; }
   .img { position: relative; aspect-ratio: 4 / 3; border-radius: var(--radius-card); background: var(--color-white); overflow: hidden; }
-  .img img { width: 100%; height: 100%; object-fit: contain; }
+  .img img { width: 100%; height: 100%; object-fit: cover; }
   .sale-pill { position: absolute; left: 0.5rem; top: 0.5rem; padding: 0.125rem 0.5rem; border-radius: var(--radius-pill); background: var(--color-sale-red); color: var(--color-white); }
   .brand { margin: 0.25rem 0 0; }
   .name { color: var(--color-black); text-decoration: none; font-size: var(--p-lg-size); font-weight: var(--weight-medium); line-height: var(--lh-subheading); }
@@ -357,7 +357,7 @@ const WAS = 'Was ';
   .picker__list { flex: 1; min-height: 12rem; overflow-y: auto; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
   .picker__list :global(.pick) { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); align-items: center; gap: 0.75rem; padding: 0.5rem; border-radius: var(--radius-button); color: var(--color-black); text-decoration: none; }
   .picker__list :global(.pick:hover), .picker__list :global(.pick:focus) { background: var(--color-off-white); }
-  .picker__list :global(.pick img) { width: 3.5rem; height: 2.625rem; object-fit: contain; }
+  .picker__list :global(.pick img) { width: 3.5rem; height: 2.625rem; object-fit: cover; }
   .picker__list :global(.pick > span:last-child) { display: flex; flex-direction: column; }
   .picker__list :global(.pick__name) { font-weight: var(--weight-medium); }
   @media (max-width: 767px) {

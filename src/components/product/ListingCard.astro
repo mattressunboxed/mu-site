@@ -61,7 +61,7 @@ const href = listing ? listing.href : link === 'model' ? `/mattress/${card.slug}
 <style>
   .card { display: flex; flex-direction: column; min-width: 0; }
   .card__media { position: relative; display: block; aspect-ratio: 396 / 210; border-radius: var(--radius-card); overflow: hidden; background: var(--color-off-white); }
-  .card__media > img:first-child { width: 100%; height: 100%; object-fit: contain; }
+  .card__media > img:first-child { width: 100%; height: 100%; object-fit: cover; }
   .card__pills { position: absolute; top: 0.75rem; left: 0.75rem; display: flex; gap: 0.375rem; }
   .pill { padding: 0.125rem 0.375rem; border-radius: var(--radius-button); color: var(--color-white); font-size: var(--p-xs-size); font-weight: var(--weight-medium); line-height: var(--lh-xs); }
   .pill--red { background: var(--color-sale-red); }
