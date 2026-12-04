@@ -1,7 +1,7 @@
 ---
 // Gallery (Figma 91:3451): square, white ground, light border; each photo fills its card (cover), as live. Desktop: one image at a time with
-// arrows. Phones: swipe (scroll snap); with more than one image the next one peeks in from the
-// screen edge instead of arrows or dots. Every card is square, like live, so on phones a gallery
+// arrows. Phones with more than one image: a free-scrolling row (no snapping) running to the screen
+// edges, so the next image peeks in, instead of arrows or dots. Every card is square, like live, so on phones a gallery
 // with several images is a little shorter (85% of the width) than one with a single image.
 import Icon from '../Icon.astro';
 import { asset } from '../../lib/assets';
@@ -38,7 +38,8 @@ const many = images.length > 1;
     /* Several images: the track runs to both screen edges so the next (and previous) image peeks in. */
     .gallery--many .gallery__track { gap: 0.75rem; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); border-radius: 0; }
     .gallery--many { aspect-ratio: auto; }
-    .gallery--many .gallery__track { height: auto; }
+    /* Free scroll (no snapping): swipe as far as you like and it stops where you let go. */
+    .gallery--many .gallery__track { height: auto; scroll-snap-type: none; }
     .gallery--many .gallery__slide { flex-basis: 85%; aspect-ratio: 1; }
   }
 </style>
